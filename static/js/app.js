@@ -234,9 +234,8 @@ async function deriveFitFromSetup() {
 
 function syncTargetBrandAndModelControls() {
   const brandSel = document.getElementById("target-brand-select");
-  const modelSel = document.getElementById("target-model-select");
   const pillStrip = document.getElementById("target-brand-models-strip");
-  if (!brandSel || !modelSel || !state.catalog.length) return;
+  if (!brandSel || !state.catalog.length) return;
 
   const brands = [...new Set(state.catalog.map((m) => m.brand))].sort((a, b) => a.localeCompare(b));
   const counts = {};
@@ -251,9 +250,6 @@ function syncTargetBrandAndModelControls() {
   brandSel.value = activeBrand;
 
   const brandModels = state.catalog.filter((m) => m.brand === activeBrand);
-  modelSel.innerHTML = brandModels.map((m) => `<option value="${m.model_id}">${m.model} — ${m.brand_category_label}</option>`).join("");
-  modelSel.value = activeModel.model_id;
-
   if (pillStrip) {
     pillStrip.innerHTML = brandModels.map((m) => `
       <button type="button" class="chip ${m.model_id === activeModel.model_id ? "active" : ""}" style="${m.model_id === activeModel.model_id ? "background:var(--ink); color:#fff; border-color:var(--ink);" : ""}" data-brand-model="${m.model_id}">${m.model}</button>
@@ -509,7 +505,6 @@ async function init() {
       runTargetBikeComparison();
     }
   });
-  document.getElementById("target-model-select").addEventListener("change", (e) => { state.targetModelId = e.target.value; state.targetSize = null; runTargetBikeComparison(); });
   document.getElementById("all-brand-filter")?.addEventListener("change", runAllFramesComparison);
   document.getElementById("all-category-filter").addEventListener("change", runAllFramesComparison);
 

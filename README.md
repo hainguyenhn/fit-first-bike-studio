@@ -1,6 +1,6 @@
 # Fit-First Bike Studio
 
-A mobile-friendly web app and 3D/2D road bike fit comparison studio. Enter your current road bike and body measurements—via the Guided Flow, Fitter X/Y Coordinates, or Point-to-Point Tape (A–E) triangulation—then check how you will fit on **60 road bike models across 23 major brands**.
+A mobile-friendly web app and 3D/2D road bike fit comparison studio. Enter your current road bike and body measurements—via the Guided Flow, Fitter X/Y Coordinates, or Point-to-Point Tape (A–E) triangulation—then check how you will fit on **65 road bike models across 24 major brands**.
 
 ## Key Features
 
@@ -8,8 +8,8 @@ A mobile-friendly web app and 3D/2D road bike fit comparison studio. Enter your 
   1. **Guided Measuring Flow** (Body measurements, Brand → Model → Size, saddle height/setback, stem/spacers, cranks/tires)
   2. **Fitter X / Y Coordinates** with a technical road-bicycle CAD diagram
   3. **Point-to-Point Tape Method (A–E)** with circle-intersection triangulation and labeled road-bike diagram
-- **60 Verified Road Bike Models across 23 Brands**:
-  BMC, Bianchi, Cannondale, Canyon, Cervélo, Colnago, Cube, Factor, Giant, Liv, Look, Merida, Orbea, Pinarello, Ridley, Scott, Specialized, Time, Trek, Van Rysel, Wilier Triestina, Winspace, and XDS.
+- **65 Verified Road Bike Models across 24 Brands**:
+  BMC, Bianchi, Cannondale, Canyon, Cervélo, Colnago (including Y1Rs & V5Rs), Cube, ENVE, Factor, Giant, Liv, Look, Merida, Orbea, Pinarello, Ridley, Scott, Specialized, Time, Trek, Van Rysel, Wilier Triestina, Winspace, and XDS.
 - **Posture-Aware Fit Solver & Transparent Step-by-Step Math**:
   - Standover clearance vs. barefoot inseam + cycling shoes
   - Saddle height & seatpost offset check
