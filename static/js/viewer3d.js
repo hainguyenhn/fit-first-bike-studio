@@ -654,10 +654,10 @@ export class FitStage {
     return mesh;
   }
 
-  _buildBike3D(group, pts, style = "solid") {
+  _buildBike3D(group, pts, style = "solid", refFloorY = null) {
     this._clearGroup(group);
     const s = 0.001; // mm -> meters
-    const yOff = -pts.floorY; // Lift so tire bottom touches y=0
+    const yOff = -(refFloorY ?? pts.floorY); // Keep BB & ground reference consistent across sizes
     const P = (pt) => ({ x: pt.x * s, y: (pt.y + yOff) * s });
 
     const isGhost = style === "ghost";
@@ -766,10 +766,10 @@ export class FitStage {
     }
   }
 
-  _buildRider3D(pts, pose) {
+  _buildRider3D(pts, pose, refFloorY = null) {
     this._clearGroup(this.riderGroup);
     const s = 0.001;
-    const yOff = -pts.floorY;
+    const yOff = -(refFloorY ?? pts.floorY);
     const P = (pt) => ({ x: pt.x * s, y: (pt.y + yOff) * s });
 
     const kitMat = new THREE.MeshStandardMaterial({ color: 0x2a323b, roughness: 0.65 });
@@ -837,22 +837,16 @@ export class FitStage {
       kneeJoint.position.set(knee.x, knee.y, zPedal);
       this.riderGroup.add(kneeJoint);
 
-      // Cycling Shoe (anchored to ankle -> shoeTip so it VISIBLY detaches from the pedal if the bike is too tall!)
       const shoeTip = P(leg.shoeTip);
       const shoe = new THREE.Mesh(new THREE.BoxGeometry(pose.shoeLen * s, 0.045, 0.075), shoeMat);
       shoe.position.set((ankle.x + shoeTip.x) / 2 + 0.02, (ankle.y + shoeTip.y) / 2 - 0.01, zPedal);
       shoe.rotation.z = Math.atan2(shoeTip.y - ankle.y, shoeTip.x - ankle.x);
       this.riderGroup.add(shoe);
 
-      // Pedal spindle marker & red gap indicator when leg cannot reach pedal
+      // Pedal spindle marker
       const pedalDot = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.014, 0.06), crankMat);
       pedalDot.position.set(pedal.x, pedal.y, zPedal);
       this.riderGroup.add(pedalDot);
-
-      if (leg.pedalGapMm > 2) {
-        const gapMat = new THREE.MeshBasicMaterial({ color: 0xe11d48 });
-        this.riderGroup.add(this._tube(shoeTip, pedal, 0.006, gapMat, zPedal, zPedal));
-      }
     });
   }
 
@@ -861,17 +855,26 @@ export class FitStage {
     if (this.singleBike || this.mode === "current") return;
 
     const s = 0.001;
-    const yOff = -tgtPts.floorY;
+    const yOff = -curPts.floorY;
     const dx = tgtPts.barClamp.x - curPts.barClamp.x;
     const dy = tgtPts.barClamp.y - curPts.barClamp.y;
     const dist = Math.hypot(dx, dy);
-    if (dist < 2) return;
-
-    const from = new THREE.Vector3(curPts.barClamp.x * s, (curPts.barClamp.y + yOff) * s, 0.24);
-    const to = new THREE.Vector3(tgtPts.barClamp.x * s, (tgtPts.barClamp.y + yOff) * s, 0.24);
-    const dir = new THREE.Vector3().subVectors(to, from);
-    const arrow = new THREE.ArrowHelper(dir.clone().normalize(), from, Math.max(0.035, dir.length()), 0xd94826, 0.03, 0.02);
-    this.deltaGroup.add(arrow);
+    if (dist >= 2) {
+      const from = new THREE.Vector3(curPts.barClamp.x * s, (curPts.barClamp.y + yOff) * s, 0.24);
+      const to = new THREE.Vector3(tgtPts.barClamp.x * s, (tgtPts.barClamp.y + yOff) * s, 0.24);
+      const dir = new THREE.Vector3().subVectors(to, from);
+      const arrow = new THREE.ArrowHelper(dir.clone().normalize(), from, Math.max(0.035, dir.length()), 0xd94826, 0.03, 0.02);
+      this.deltaGroup.add(arrow);
+    }
+    const sdx = tgtPts.saddleTop.x - curPts.saddleTop.x;
+    const sdy = tgtPts.saddleTop.y - curPts.saddleTop.y;
+    if (Math.hypot(sdx, sdy) >= 3) {
+      const fromS = new THREE.Vector3(curPts.saddleTop.x * s, (curPts.saddleTop.y + yOff) * s, 0.12);
+      const toS = new THREE.Vector3(tgtPts.saddleTop.x * s, (tgtPts.saddleTop.y + yOff) * s, 0.12);
+      const dirS = new THREE.Vector3().subVectors(toS, fromS);
+      const arrowS = new THREE.ArrowHelper(dirS.clone().normalize(), fromS, Math.max(0.035, dirS.length()), 0xe11d48, 0.03, 0.02);
+      this.deltaGroup.add(arrowS);
+    }
   }
 
   // ---- 2D SVG Fallback Blueprint Renderer ----
@@ -910,11 +913,16 @@ export class FitStage {
         <line x1="${pose.hip.x}" y1="${svgY(pose.hip.y)}" x2="${leg.knee.x}" y2="${svgY(leg.knee.y)}" stroke="#2A323B" stroke-width="46" stroke-linecap="round"/>
         <line x1="${leg.knee.x}" y1="${svgY(leg.knee.y)}" x2="${leg.ankle.x}" y2="${svgY(leg.ankle.y)}" stroke="#D9B391" stroke-width="32" stroke-linecap="round"/>
         <line x1="${leg.ankle.x}" y1="${svgY(leg.ankle.y)}" x2="${leg.shoeTip.x + 42}" y2="${svgY(leg.shoeTip.y)}" stroke="#D94826" stroke-width="26" stroke-linecap="round"/>
-        ${leg.pedalGapMm > 2 ? `<line x1="${leg.shoeTip.x}" y1="${svgY(leg.shoeTip.y)}" x2="${leg.pedal.x}" y2="${svgY(leg.pedal.y)}" stroke="#E11D48" stroke-width="10" stroke-dasharray="12 8"/>` : ""}
       </g>
     `;
 
-    const floorY = svgY(activePts.floorY);
+    const floorY = svgY((curPts || activePts).floorY);
+    const barDeltaLine = (!this.singleBike && this.mode !== "current" && curPts && Math.hypot(activePts.barClamp.x - curPts.barClamp.x, activePts.barClamp.y - curPts.barClamp.y) > 3)
+      ? `<line x1="${curPts.barClamp.x}" y1="${svgY(curPts.barClamp.y)}" x2="${activePts.barClamp.x}" y2="${svgY(activePts.barClamp.y)}" stroke="#D94826" stroke-width="10" stroke-dasharray="12 8" stroke-linecap="round"/>`
+      : "";
+    const sadDeltaLine = (!this.singleBike && this.mode !== "current" && curPts && Math.hypot(activePts.saddleTop.x - curPts.saddleTop.x, activePts.saddleTop.y - curPts.saddleTop.y) > 3)
+      ? `<line x1="${curPts.saddleTop.x}" y1="${svgY(curPts.saddleTop.y)}" x2="${activePts.saddleTop.x}" y2="${svgY(activePts.saddleTop.y)}" stroke="#E11D48" stroke-width="10" stroke-dasharray="12 8" stroke-linecap="round"/>`
+      : "";
     this.svgEl.innerHTML = `
       <line x1="-800" y1="${floorY}" x2="900" y2="${floorY}" stroke="#CFCBC0" stroke-width="4"/>
       ${showGhost ? drawFrameSvg(curPts, "#2563EB", "#2563EB", true) : ""}
@@ -926,6 +934,8 @@ export class FitStage {
       <line x1="${pose.elbow.x}" y1="${svgY(pose.elbow.y)}" x2="${pose.hand.x}" y2="${svgY(pose.hand.y)}" stroke="#D9B391" stroke-width="24" stroke-linecap="round"/>
       <circle cx="${pose.head.x}" cy="${svgY(pose.head.y)}" r="68" fill="#D9B391"/>
       <path d="M ${pose.head.x - 78} ${svgY(pose.head.y) - 6} A 82 68 0 0 1 ${pose.head.x + 82} ${svgY(pose.head.y) - 10} Z" fill="#F6F5F1" stroke="#181C21" stroke-width="6"/>
+      ${barDeltaLine}
+      ${sadDeltaLine}
     `;
   }
 
@@ -946,17 +956,21 @@ export class FitStage {
 
     const t = this.mode === "current" ? 0 : this.morphT;
     const activePts = t <= 0.001 ? curPts : t >= 0.999 ? tgtPts : lerpObj(curPts, tgtPts, t);
-    const pose = computeRiderPose(activePts, this.riderProfile, this.crankAngle);
+    // Keep the stick figure FIXED in the rider's current bike posture so ONLY the bike changes across target sizes!
+    const pose = computeRiderPose(curPts, this.riderProfile, this.crankAngle);
+    const tgtPose = (!this.singleBike && this.mode !== "current")
+      ? computeRiderPose(tgtPts, this.riderProfile, this.crankAngle)
+      : pose;
 
     if (this.kneeEl) this.kneeEl.textContent = `${pose.kneeDeg}°`;
     if (this.backEl) this.backEl.textContent = `${pose.torsoDeg}°`;
 
     if (this.deltaPill && !this.singleBike && this.mode !== "current") {
-      if (pose.maxPedalGapMm > 3) {
-        this.deltaPill.textContent = `⚠ Leg too short — foot misses pedal by ${pose.maxPedalGapMm} mm at bottom of stroke!`;
+      if (tgtPose.maxPedalGapMm > 3) {
+        this.deltaPill.textContent = `⚠ Leg too short — foot misses pedal by ${tgtPose.maxPedalGapMm} mm at bottom of stroke!`;
         this.deltaPill.className = "stage-delta-pill warn";
-      } else if (pose.handGapMm > 3) {
-        this.deltaPill.textContent = `⚠ Reach too long — hands fall ${pose.handGapMm} mm short of hoods!`;
+      } else if (tgtPose.handGapMm > 3) {
+        this.deltaPill.textContent = `⚠ Reach too long — hands fall ${tgtPose.handGapMm} mm short of hoods!`;
         this.deltaPill.className = "stage-delta-pill warn";
       } else {
         this.deltaPill.textContent = this.meta.nearMissReason || this.meta.deltaText || "Exact position match";
@@ -965,13 +979,13 @@ export class FitStage {
     }
 
     if (this.renderMode === "3d" && this.webglReady) {
-      this._buildBike3D(this.bikeGroup, activePts, "solid");
+      this._buildBike3D(this.bikeGroup, activePts, "solid", curPts.floorY);
       if (!this.singleBike && (this.mode === "compare" || this.morphActive)) {
-        this._buildBike3D(this.ghostGroup, curPts, "ghost");
+        this._buildBike3D(this.ghostGroup, curPts, "ghost", curPts.floorY);
       } else {
         this._clearGroup(this.ghostGroup);
       }
-      this._buildRider3D(activePts, pose);
+      this._buildRider3D(curPts, pose, curPts.floorY);
       this._buildDeltaArrows3D(curPts, tgtPts);
       this.renderer.render(this.scene, this.camera);
     } else {

@@ -921,9 +921,13 @@
   }
 
   class FitCanvasStage {
-    constructor(host) {
-      this.host = host; this.mode = "compare"; this.is3D = true; this.pedaling = true;
-      this.angle = -1.3; this.yaw = 0; this.pitch = 0.06;
+    constructor(host, prevState = null) {
+      this.host = host; this.mode = prevState?.mode || "compare";
+      this.is3D = prevState ? prevState.is3D : true;
+      this.pedaling = prevState ? prevState.pedaling : true;
+      this.angle = prevState ? prevState.angle : -1.3;
+      this.yaw = prevState ? prevState.yaw : 0;
+      this.pitch = prevState ? prevState.pitch : 0.06;
       this.morphT = 1; this.morphing = false; this.morphStart = 0; this.disposed = false;
       this.baseLabel = "";
 
@@ -948,9 +952,9 @@
             </div>
             <div class="flex flex-wrap gap-1">
               <button type="button" data-a="replay" class="px-2 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">↻ Replay</button>
-              <button type="button" data-a="pedal" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">⏸ Pedal</button>
-              <button type="button" data-a="rot" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">3/4 View</button>
-              <button type="button" data-a="dim" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">2D</button>
+              <button type="button" data-a="pedal" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">${this.pedaling ? "⏸ Pedal" : "▶ Pedal"}</button>
+              <button type="button" data-a="rot" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${Math.abs(this.yaw) < 0.1 ? "3/4 View" : "Side"}</button>
+              <button type="button" data-a="dim" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${this.is3D ? "2D" : "3D"}</button>
             </div>
           </div>
         </div>`;
@@ -976,13 +980,16 @@
       let drag = false, lx = 0, ly = 0;
       const down = (x, y) => { if (!this.is3D) return; drag = true; lx = x; ly = y; };
       const move = (x, y) => { if (!drag) return; this.yaw -= (x-lx)*0.01; this.pitch = Math.max(-0.15, Math.min(0.65, this.pitch + (y-ly)*0.008)); lx = x; ly = y; };
+      this._onMouseMove = e => move(e.clientX, e.clientY);
+      this._onMouseUp = () => { drag = false; };
+      this._onThemeChange = () => this.draw();
       this.canvas.addEventListener("mousedown", e => down(e.clientX, e.clientY));
-      window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
-      window.addEventListener("mouseup", () => drag = false);
+      window.addEventListener("mousemove", this._onMouseMove);
+      window.addEventListener("mouseup", this._onMouseUp);
       this.canvas.addEventListener("touchstart", e => { if (e.touches.length===1) down(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       this.canvas.addEventListener("touchmove", e => { if (drag && e.touches.length===1) { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
       this.canvas.addEventListener("touchend", () => drag = false);
-      window.addEventListener("themechange", () => this.draw());
+      window.addEventListener("themechange", this._onThemeChange);
 
       let last = performance.now();
       const loop = (now) => {
@@ -1000,6 +1007,10 @@
       requestAnimationFrame(loop);
     }
 
+    getViewState() {
+      return { angle: this.angle, yaw: this.yaw, pitch: this.pitch, is3D: this.is3D, pedaling: this.pedaling, mode: this.mode };
+    }
+
     _syncBtns() {
       this.host.querySelectorAll("[data-m]").forEach(b => {
         const act = b.dataset.m === this.mode;
@@ -1014,10 +1025,11 @@
       this.host.querySelector('[data-a="replay"]').style.display = single ? "none" : "";
       this.host.querySelector('[data-r="legend"]').style.display = single ? "none" : "flex";
       this.pill.textContent = this.baseLabel;
-      this.mode = single ? "new" : "compare";
+      if (single) this.mode = "new";
+      else if (this.mode !== "new" && this.mode !== "compare" && this.mode !== "current") this.mode = "compare";
       this._syncBtns();
-      if (!single) { this.morphing = true; this.morphT = 0; this.morphStart = performance.now(); }
-      else { this.morphing = false; this.morphT = 1; }
+      if (!single && this.mode !== "current") { this.morphing = true; this.morphT = 0; this.morphStart = performance.now(); }
+      else { this.morphing = false; this.morphT = this.mode === "current" ? 0 : 1; }
     }
 
     draw() {
@@ -1039,15 +1051,18 @@
       const tgtP = bikePts(this.tgt.g, this.tgt.c, this.fp.tire_width_mm);
       const t = this.mode === "current" ? 0 : this.morphT;
       const p = t <= 0.001 ? curP : t >= 0.999 ? tgtP : lerpPts(curP, tgtP, t);
-      const pose = riderPose(p, this.fp, this.angle);
+      // Keep the stick figure FIXED in the rider's current bike posture so ONLY the bike changes across target sizes!
+      const pose = riderPose(curP, this.fp, this.angle);
+      const tgtPose = (!this.single && this.mode !== "current") ? riderPose(tgtP, this.fp, this.angle) : pose;
+      this.lastPose = pose;
       this.kneeEl.textContent = pose.kneeDeg + "°"; this.backEl.textContent = pose.backDeg + "°";
 
       if (!this.single && this.mode !== "current") {
-        if (pose.maxPedalGapMm > 3) {
-          this.pill.textContent = `⚠ Leg too short — foot misses pedal by ${pose.maxPedalGapMm} mm at bottom of stroke!`;
+        if (tgtPose.maxPedalGapMm > 3) {
+          this.pill.textContent = `⚠ Leg too short — foot misses pedal by ${tgtPose.maxPedalGapMm} mm at bottom of stroke!`;
           this.pill.style.color = alertCol;
-        } else if (pose.handGapMm > 3) {
-          this.pill.textContent = `⚠ Reach too long — hands fall ${pose.handGapMm} mm short of hoods!`;
+        } else if (tgtPose.handGapMm > 3) {
+          this.pill.textContent = `⚠ Reach too long — hands fall ${tgtPose.handGapMm} mm short of hoods!`;
           this.pill.style.color = alertCol;
         } else {
           this.pill.textContent = this.baseLabel;
@@ -1087,7 +1102,7 @@
         ctx.stroke(); ctx.restore();
       };
 
-      seg({ x: -820, y: p.floorY }, { x: 960, y: p.floorY }, 3, muted + "55");
+      seg({ x: -820, y: curP.floorY }, { x: 960, y: curP.floorY }, 3, muted + "55");
       const drawBike = (bp, col, acc, ghost = false) => {
         ctx.save(); if (ghost) ctx.globalAlpha = 0.36;
         const d = ghost ? [6, 5] : null;
@@ -1107,17 +1122,13 @@
 
       const drawLeg = (legObj, zHip, zPed, alpha) => {
         ctx.save(); ctx.globalAlpha = alpha;
-        seg(p.bb, legObj.p, 13, muted, zHip * 0.8, zPed);
+        seg(curP.bb, legObj.p, 13, muted, zHip * 0.8, zPed);
         // Pedal spindle dot
         const pp = proj(legObj.p.x, legObj.p.y, zPed);
         ctx.fillStyle = muted; ctx.beginPath(); ctx.arc(pp.x, pp.y, 12 * pp.s, 0, Math.PI*2); ctx.fill();
         seg(pose.hip, legObj.k, 47, alpha < 0.7 ? "#334155" : "#26303B", zHip, zPed);
         seg(legObj.k, legObj.a, 33, "#D4A882", zPed, zPed);
-        // Cycling shoe anchored strictly to actual ankle -> shoeTip (detaches from pedal when leg is too short!)
         seg(legObj.a, { x: legObj.tip.x + 42, y: legObj.tip.y }, 27, accent, zPed, zPed);
-        if (legObj.gap > 2) {
-          seg(legObj.tip, legObj.p, 10, alertCol, zPed, zPed, [5, 4]);
-        }
         ctx.restore();
       };
 
@@ -1128,16 +1139,28 @@
       [-165, 165].forEach(z => {
         seg(pose.sh, pose.elb, 28, "#3B4856", z, z);
         seg(pose.elb, pose.hand, 22, "#D4A882", z, z > 0 ? 185 : -185);
-        if (pose.handGapMm > 2) seg(pose.hand, pose.hoodTgt, 8, alertCol, z > 0 ? 185 : -185, z > 0 ? 185 : -185, [4, 4]);
       });
       const hp = proj(pose.head.x, pose.head.y, 0);
       ctx.fillStyle = "#D4A882"; ctx.beginPath(); ctx.arc(hp.x, hp.y, 64 * hp.s, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle = "#F6F5F1"; ctx.strokeStyle = "#14171A"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(hp.x, hp.y - 4*hp.s, 72 * hp.s, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
       drawLeg(pose.rLeg, 70, 85, 1.0);
-      if (!this.single && this.mode !== "current" && Math.hypot(tgtP.bar.x - curP.bar.x, tgtP.bar.y - curP.bar.y) > 3) seg(curP.bar, tgtP.bar, 10, accent, 200, 200);
+      // Visual delta markers between fixed rider contact points and target bike contact points
+      if (!this.single && this.mode !== "current") {
+        if (Math.hypot(p.bar.x - curP.bar.x, p.bar.y - curP.bar.y) > 3) {
+          seg(curP.bar, p.bar, 10, accent, 200, 200, [6, 5]);
+        }
+        if (Math.hypot(p.sadT.x - curP.sadT.x, p.sadT.y - curP.sadT.y) > 3) {
+          seg(curP.sadT, p.sadT, 10, alertCol, 0, 0, [6, 5]);
+        }
+      }
     }
-    dispose() { this.disposed = true; }
+    dispose() {
+      this.disposed = true;
+      window.removeEventListener("mousemove", this._onMouseMove);
+      window.removeEventListener("mouseup", this._onMouseUp);
+      window.removeEventListener("themechange", this._onThemeChange);
+    }
   }
 
   // =========================================================================
@@ -1412,8 +1435,9 @@
       </div>
     `;
 
+    const prevState = targetStage ? targetStage.getViewState() : null;
     if (targetStage) targetStage.dispose();
-    targetStage = new FitCanvasStage(document.getElementById("target-stage-host"));
+    targetStage = new FitCanvasStage(document.getElementById("target-stage-host"), prevState);
     targetStage.setData({
       cur: { g: curSz, c: curBikeCoords() },
       tgt: { g: r.sz, c: { saddle_x: r.coords.achieved_saddle_x, saddle_y: r.coords.achieved_saddle_y, bar_x: r.coords.achieved_bar_x, bar_y: r.coords.achieved_bar_y, steerer_clamp_x: r.coords.steerer_clamp_x, steerer_clamp_y: r.coords.steerer_clamp_y } },

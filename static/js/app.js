@@ -366,8 +366,12 @@ async function runTargetBikeComparison() {
     </div>
   `;
 
+  const prevAngle = targetStage ? targetStage.crankAngle : null;
+  const prevPedal = targetStage ? targetStage.pedaling : null;
   if (targetStage) targetStage.dispose();
   targetStage = new FitStage(document.getElementById("target-bike-stage"));
+  if (prevAngle !== null) targetStage.crankAngle = prevAngle;
+  if (prevPedal !== null) targetStage.pedaling = prevPedal;
   targetStage.setComparison({
     currentBike: buildCurrentBikeStageObj(),
     targetBike: {
