@@ -1,0 +1,38 @@
+# Fit-First Bike Studio
+
+A mobile-friendly web app and 3D/2D road bike fit comparison studio. Enter your current road bike and body measurements—via the Guided Flow, Fitter X/Y Coordinates, or Point-to-Point Tape (A–E) triangulation—then check how you will fit on **60 road bike models across 23 major brands**.
+
+## Key Features
+
+- **3 Ways to Enter Your Current Position**:
+  1. **Guided Measuring Flow** (Body measurements, Brand → Model → Size, saddle height/setback, stem/spacers, cranks/tires)
+  2. **Fitter X / Y Coordinates** with a technical road-bicycle CAD diagram
+  3. **Point-to-Point Tape Method (A–E)** with circle-intersection triangulation and labeled road-bike diagram
+- **60 Verified Road Bike Models across 23 Brands**:
+  BMC, Bianchi, Cannondale, Canyon, Cervélo, Colnago, Cube, Factor, Giant, Liv, Look, Merida, Orbea, Pinarello, Ridley, Scott, Specialized, Time, Trek, Van Rysel, Wilier Triestina, Winspace, and XDS.
+- **Posture-Aware Fit Solver & Transparent Step-by-Step Math**:
+  - Standover clearance vs. barefoot inseam + cycling shoes
+  - Saddle height & seatpost offset check
+  - Exact stem length, stem angle, and headset spacer optimization respecting each frame's real cockpit limits
+  - Back angle & saddle-to-bar drop comparison (`Exact Fit`, `Fits — More Aero`, `Fits — More Upright`, `Close`, `Too Big`, `Too Small`)
+  - Toe overlap & steering trail comparison
+- **Interactive 3D & 2D Slow-Motion Pedaling Animation**:
+  - Non-stretching anatomical limb inverse kinematics (visually flags pedal-reach gaps or arm-reach shortfalls on oversized frames)
+  - Supports mm / inches and English / Vietnamese
+
+## Quick Start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Or open `standalone.html` directly in any modern browser (zero server required).
+
+## Running Tests
+
+```bash
+pytest -q
+```

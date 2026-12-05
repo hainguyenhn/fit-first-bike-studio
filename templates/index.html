@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14171A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Fit-First Bike Studio: enter your current road bike and body measurements, then see how you will fit on any target bike and size with 3D animations and transparent fit math." />
+  <title>Fit-First Bike Studio — Road Bike Fit Comparison</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="#check" class="brand-mark" id="brand-home-link">
+        <img src="/static/icon.svg" alt="" width="30" height="30" />
+        <span data-i18n="appTitle">Fit-First Bike Studio</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button type="button" class="nav-tab" data-view="fit">1. My Current Bike</button>
+        <button type="button" class="nav-tab active" data-view="check">2. Check a Target Bike</button>
+        <button type="button" class="nav-tab" data-view="all">Compare All 60 Frames</button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" class="active" data-unit="mm">mm</button>
+          <button type="button" data-unit="in">in</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" class="active" data-lang="en">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- VIEW 1: MY CURRENT BIKE & MEASUREMENTS -->
+    <section class="view-panel" id="view-fit" aria-labelledby="fit-heading">
+      <div class="fit-header-row">
+        <div>
+          <h1 id="fit-heading">Enter your current bike &amp; measurements.</h1>
+          <p class="muted" style="margin:0; max-width:660px;">
+            Start from your current setup, fitter X/Y coordinates, or Colnago A–E tape measurements — then test how you fit on any target bike and size.
+          </p>
+        </div>
+      </div>
+
+      <div class="mode-pills" role="tablist">
+        <button type="button" class="mode-pill active" data-fit-mode="guide">1. Guided Measuring Flow</button>
+        <button type="button" class="mode-pill" data-fit-mode="coords">2. Fitter X / Y Coordinates</button>
+        <button type="button" class="mode-pill" data-fit-mode="ae">3. Point-to-Point Tape (A–E)</button>
+        <button type="button" class="mode-pill" id="btn-open-custom-frame">+ Add Custom Frame</button>
+      </div>
+
+      <div class="guide-shell">
+        <div>
+          <div class="card" id="fit-panel-guide">
+            <div class="guide-progress" id="guide-progress"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-neutral" id="guide-step-counter">Step 1 of 7</span>
+              <span class="small muted" id="guide-step-plain"></span>
+            </div>
+            <h2 id="guide-step-title"></h2>
+            <div class="guide-anim-box" id="guide-anim-box"></div>
+            <p class="small muted" id="guide-step-tip" style="margin:0 0 14px;"></p>
+            <div id="guide-step-fields"></div>
+            <div class="guide-check-msg" id="guide-check-msg" role="status"></div>
+            <div class="guide-nav-row">
+              <button type="button" class="btn" id="guide-prev-btn">← Back</button>
+              <button type="button" class="btn btn-primary" id="guide-next-btn">Next Step →</button>
+            </div>
+          </div>
+
+          <div class="card" id="fit-panel-coords" style="display:none;">
+            <h2>Direct Fitter X / Y Coordinates</h2>
+            <p class="small muted" style="margin-top:0;">Use numbers from a pro bike fit sheet (Retül / GURU / IDMatch), or measure against a flat wall from the crank center <strong>(0, 0)</strong>.</p>
+            <div class="guide-anim-box" style="flex-direction:column; align-items:stretch; gap:10px; padding:12px;">
+              <svg viewBox="0 0 540 276" style="width:100%; max-width:540px; margin:0 auto; display:block;" role="img" aria-label="Technical road bicycle diagram showing BB origin (0,0), Saddle Rail (-X, +Y), and Handlebar Clamp (+X, +Y)">
+                <defs>
+                  <marker id="xy-arr-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#137A48"/></marker>
+                  <marker id="xy-arr-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#D94826"/></marker>
+                </defs>
+                <!-- Ground shadow -->
+                <line x1="60" y1="244" x2="468" y2="244" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- === DETAILED ROAD BICYCLE ILLUSTRATION === -->
+                <!-- Rear Wheel: Tire, Deep Carbon Rim, Spokes, Disc Rotor, Hub -->
+                <g stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="148" cy="174" r="67" fill="none" stroke="#334155" stroke-width="5.5"/>
+                  <circle cx="148" cy="174" r="61.5" fill="none" stroke="#94A3B8" stroke-width="4.5"/>
+                  <circle cx="148" cy="174" r="57" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+                  <g stroke="#CBD5E1" stroke-width="0.9">
+                    <line x1="148" y1="117" x2="148" y2="231"/><line x1="91" y1="174" x2="205" y2="174"/>
+                    <line x1="108" y1="134" x2="188" y2="214"/><line x1="188" y1="134" x2="108" y2="214"/>
+                    <line x1="126" y1="121" x2="170" y2="227"/><line x1="170" y1="121" x2="126" y2="227"/>
+                    <line x1="95" y1="152" x2="201" y2="196"/><line x1="201" y1="152" x2="95" y2="196"/>
+                  </g>
+                  <circle cx="148" cy="174" r="14" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <circle cx="148" cy="174" r="8.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+                  <circle cx="148" cy="174" r="3" fill="#475569"/>
+
+                  <!-- Front Wheel: Tire, Deep Carbon Rim, Spokes, Disc Rotor, Hub -->
+                  <circle cx="380" cy="174" r="67" fill="none" stroke="#334155" stroke-width="5.5"/>
+                  <circle cx="380" cy="174" r="61.5" fill="none" stroke="#94A3B8" stroke-width="4.5"/>
+                  <circle cx="380" cy="174" r="57" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+                  <g stroke="#CBD5E1" stroke-width="0.9">
+                    <line x1="380" y1="117" x2="380" y2="231"/><line x1="323" y1="174" x2="437" y2="174"/>
+                    <line x1="340" y1="134" x2="420" y2="214"/><line x1="420" y1="134" x2="340" y2="214"/>
+                    <line x1="358" y1="121" x2="402" y2="227"/><line x1="402" y1="121" x2="358" y2="227"/>
+                    <line x1="327" y1="152" x2="433" y2="196"/><line x1="433" y1="152" x2="327" y2="196"/>
+                  </g>
+                  <circle cx="380" cy="174" r="14" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <circle cx="380" cy="174" r="5" fill="#475569"/>
+
+                  <!-- Drivetrain Chain -->
+                  <line x1="148" y1="166" x2="244" y2="174" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2.5 1.5"/>
+                  <line x1="148" y1="182" x2="244" y2="206" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2.5 1.5"/>
+
+                  <!-- Carbon Road Frame Tubes -->
+                  <line x1="148" y1="174" x2="244" y2="190" stroke="#64748B" stroke-width="4"/> <!-- Chainstay -->
+                  <line x1="148" y1="174" x2="218" y2="103" stroke="#64748B" stroke-width="2.8"/> <!-- Dropped Seatstay -->
+                  <line x1="244" y1="190" x2="213" y2="86" stroke="#475569" stroke-width="5.5"/> <!-- Seat Tube -->
+                  <line x1="213" y1="86" x2="332" y2="68" stroke="#475569" stroke-width="5.2"/> <!-- Top Tube -->
+                  <line x1="244" y1="190" x2="338" y2="92" stroke="#475569" stroke-width="7"/> <!-- Down Tube -->
+                  <line x1="332" y1="68" x2="340" y2="95" stroke="#334155" stroke-width="7.5"/> <!-- Head Tube -->
+                  <!-- Aero Fork -->
+                  <path d="M 340 94 Q 354 134 380 174" fill="none" stroke="#475569" stroke-width="5.5"/>
+
+                  <!-- Crankset, Chainring & Pedal -->
+                  <circle cx="244" cy="190" r="16" fill="#F1F5F9" stroke="#475569" stroke-width="2.5"/>
+                  <circle cx="244" cy="190" r="11" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+                  <line x1="244" y1="190" x2="266" y2="219" stroke="#334155" stroke-width="4"/>
+                  <line x1="259" y1="220" x2="274" y2="220" stroke="#1E293B" stroke-width="3.5"/>
+
+                  <!-- Seatpost + Visible Saddle Rails + Road Saddle -->
+                  <line x1="213" y1="86" x2="203" y2="54" stroke="#64748B" stroke-width="4.2"/>
+                  <!-- Twin saddle rails under shell -->
+                  <path d="M 183 54 L 222 54 L 226 48 M 183 54 L 178 48" fill="none" stroke="#475569" stroke-width="2"/>
+                  <path d="M 169 44 Q 186 48 206 46 L 235 47 Q 239 48 235 50 L 204 50 Q 182 51 168 47 Z" fill="#1E293B"/>
+
+                  <!-- Steerer Spacers, Stem, Drop Handlebar & STI Brake Hoods -->
+                  <line x1="332" y1="68" x2="328" y2="54" stroke="#64748B" stroke-width="5"/>
+                  <line x1="328" y1="54" x2="354" y2="51" stroke="#334155" stroke-width="5"/>
+                  <!-- Drop bar curve -->
+                  <path d="M 354 51 L 377 51 C 392 51 393 77 375 82 L 357 82" fill="none" stroke="#1E293B" stroke-width="4.2"/>
+                  <!-- Brake hood & lever -->
+                  <path d="M 372 51 L 380 36 L 387 38 L 384 53 Z" fill="#1E293B"/>
+                  <path d="M 384 52 Q 388 62 385 72" fill="none" stroke="#475569" stroke-width="2.2"/>
+                </g>
+
+                <!-- === COORDINATE AXES & CAD DIMENSION OVERLAY === -->
+                <!-- Dashed X/Y Axes through BB (244, 190) -->
+                <line x1="34" y1="190" x2="504" y2="190" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <line x1="244" y1="14" x2="244" y2="246" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <text x="249" y="239" font-size="9.5" font-weight="700" fill="#64748B">X = 0</text>
+
+                <!-- Extension Witness Lines -->
+                <line x1="38" y1="54" x2="203" y2="54" stroke="#137A48" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.8"/>
+                <line x1="203" y1="22" x2="203" y2="54" stroke="#137A48" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.8"/>
+                <line x1="354" y1="51" x2="500" y2="51" stroke="#D94826" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.8"/>
+                <line x1="354" y1="22" x2="354" y2="51" stroke="#D94826" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.8"/>
+
+                <!-- Saddle X (−) horizontal dimension -->
+                <line x1="205" y1="25" x2="242" y2="25" stroke="#137A48" stroke-width="2.2" marker-start="url(#xy-arr-g)" marker-end="url(#xy-arr-g)"/>
+                <rect x="122" y="8" width="76" height="19" rx="9.5" fill="#ECFDF5" stroke="#137A48" stroke-width="1.2"/>
+                <text x="160" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48">Saddle X (−)</text>
+
+                <!-- Saddle Y (+) vertical dimension (clean left CAD margin) -->
+                <line x1="44" y1="57" x2="44" y2="187" stroke="#137A48" stroke-width="2.2" marker-start="url(#xy-arr-g)" marker-end="url(#xy-arr-g)"/>
+                <rect x="4" y="112" width="80" height="20" rx="10" fill="#ECFDF5" stroke="#137A48" stroke-width="1.2"/>
+                <text x="44" y="125.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48">Saddle Y (+)</text>
+
+                <!-- Bar X (+) horizontal dimension -->
+                <line x1="247" y1="25" x2="351" y2="25" stroke="#D94826" stroke-width="2.2" marker-start="url(#xy-arr-r)" marker-end="url(#xy-arr-r)"/>
+                <rect x="268" y="3" width="64" height="18" rx="9" fill="#FFF7ED" stroke="#D94826" stroke-width="1.2"/>
+                <text x="300" y="15.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Bar X (+)</text>
+
+                <!-- Bar Y (+) vertical dimension (clean right CAD margin) -->
+                <line x1="494" y1="54" x2="494" y2="187" stroke="#D94826" stroke-width="2.2" marker-start="url(#xy-arr-r)" marker-end="url(#xy-arr-r)"/>
+                <rect x="458" y="112" width="72" height="20" rx="10" fill="#FFF7ED" stroke="#D94826" stroke-width="1.2"/>
+                <text x="494" y="125.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Bar Y (+)</text>
+
+                <!-- Target Pins on Bike -->
+                <circle cx="244" cy="190" r="6" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="203" cy="54" r="5.5" fill="#137A48" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="354" cy="51" r="5.5" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
+
+                <!-- BB Origin Pill Callout -->
+                <line x1="244" y1="196" x2="244" y2="250" stroke="#14171A" stroke-width="1.5"/>
+                <rect x="176" y="250" width="136" height="20" rx="10" fill="#14171A"/>
+                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">BB Origin (0, 0) · Crank</text>
+              </svg>
+              <ol class="small muted" style="margin:0; padding-left:18px;">
+                <li><strong>BB Origin (0, 0):</strong> Center of the crank bolt where the chainring mounts.</li>
+                <li><strong style="color:#137A48;">Saddle X / Y:</strong> Center of the <strong>saddle rail clamp</strong> under the seat (X is negative behind BB; Y is vertical height above BB).</li>
+                <li><strong style="color:#D94826;">Bar X / Y:</strong> Center of the <strong>handlebar clamp</strong> inside the stem faceplate (X forward of BB, Y above BB).</li>
+              </ol>
+            </div>
+            <div class="field-grid cols-2">
+              <div class="field"><label for="coord-sx">Saddle Rail X (<span class="unit-label">mm</span>)</label><input type="number" id="coord-sx" step="1" value="-160" /></div>
+              <div class="field"><label for="coord-sy">Saddle Rail Y (<span class="unit-label">mm</span>)</label><input type="number" id="coord-sy" step="1" value="543" /></div>
+              <div class="field"><label for="coord-bx">Bar Clamp X (<span class="unit-label">mm</span>)</label><input type="number" id="coord-bx" step="1" value="438" /></div>
+              <div class="field"><label for="coord-by">Bar Clamp Y (<span class="unit-label">mm</span>)</label><input type="number" id="coord-by" step="1" value="608" /></div>
+              <div class="field"><label for="coord-h">Standing Height (<span class="unit-label">mm</span>)</label><input type="number" id="coord-h" step="1" value="1600" /></div>
+              <div class="field"><label for="coord-ins">Barefoot Inseam (<span class="unit-label">mm</span>)</label><input type="number" id="coord-ins" step="1" value="686" /></div>
+              <div class="field"><label for="coord-crank">Crank Length (mm)</label><input type="number" id="coord-crank" step="2.5" value="165" /></div>
+              <div class="field"><label for="coord-shoe">Shoe Size (US — toe overlap)</label><input type="number" id="coord-shoe" step="0.5" value="7.5" /></div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-apply-coords">Update Fit &amp; Preview</button>
+              <button type="button" class="btn btn-dark" id="btn-coords-check">Check a Target Bike →</button>
+            </div>
+          </div>
+
+          <div class="card" id="fit-panel-ae" style="display:none;">
+            <h2>Point-to-Point Tape Method (A–E)</h2>
+            <p class="small muted" style="margin-top:0;">Don't know your current bike's geometry? Measure these 5 straight-line tape distances and we'll triangulate your exact X/Y coordinates.</p>
+            <div class="guide-anim-box" style="flex-direction:column; align-items:stretch; gap:10px; padding:12px;">
+              <svg viewBox="0 0 540 276" style="width:100%; max-width:540px; margin:0 auto; display:block;" role="img" aria-label="Technical road bicycle diagram showing A-E point-to-point tape measurements between BB, Saddle Rail Clamp, Bar Clamp, and Front Axle">
+                <!-- Ground shadow -->
+                <line x1="60" y1="244" x2="468" y2="244" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- === DETAILED ROAD BICYCLE ILLUSTRATION (MUTED SO A-E TAPE LINES POP) === -->
+                <g stroke-linecap="round" stroke-linejoin="round" opacity="0.62">
+                  <!-- Rear Wheel -->
+                  <circle cx="148" cy="174" r="67" fill="none" stroke="#475569" stroke-width="5"/>
+                  <circle cx="148" cy="174" r="61.5" fill="none" stroke="#94A3B8" stroke-width="4"/>
+                  <g stroke="#CBD5E1" stroke-width="0.9">
+                    <line x1="148" y1="117" x2="148" y2="231"/><line x1="91" y1="174" x2="205" y2="174"/>
+                    <line x1="108" y1="134" x2="188" y2="214"/><line x1="188" y1="134" x2="108" y2="214"/>
+                    <line x1="126" y1="121" x2="170" y2="227"/><line x1="170" y1="121" x2="126" y2="227"/>
+                  </g>
+                  <circle cx="148" cy="174" r="13" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <circle cx="148" cy="174" r="7.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+
+                  <!-- Front Wheel -->
+                  <circle cx="380" cy="174" r="67" fill="none" stroke="#475569" stroke-width="5"/>
+                  <circle cx="380" cy="174" r="61.5" fill="none" stroke="#94A3B8" stroke-width="4"/>
+                  <g stroke="#CBD5E1" stroke-width="0.9">
+                    <line x1="380" y1="117" x2="380" y2="231"/><line x1="323" y1="174" x2="437" y2="174"/>
+                    <line x1="340" y1="134" x2="420" y2="214"/><line x1="420" y1="134" x2="340" y2="214"/>
+                    <line x1="358" y1="121" x2="402" y2="227"/><line x1="402" y1="121" x2="358" y2="227"/>
+                  </g>
+                  <circle cx="380" cy="174" r="13" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+                  <!-- Chain & Carbon Road Frame -->
+                  <line x1="148" y1="166" x2="244" y2="174" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="2.5 1.5"/>
+                  <line x1="148" y1="182" x2="244" y2="206" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="2.5 1.5"/>
+                  <line x1="148" y1="174" x2="244" y2="190" stroke="#64748B" stroke-width="3.8"/>
+                  <line x1="148" y1="174" x2="218" y2="103" stroke="#64748B" stroke-width="2.6"/>
+                  <line x1="244" y1="190" x2="213" y2="86" stroke="#64748B" stroke-width="5"/>
+                  <line x1="213" y1="86" x2="332" y2="68" stroke="#64748B" stroke-width="5"/>
+                  <line x1="244" y1="190" x2="338" y2="92" stroke="#64748B" stroke-width="6.5"/>
+                  <line x1="332" y1="68" x2="340" y2="95" stroke="#475569" stroke-width="7"/>
+                  <path d="M 340 94 Q 354 134 380 174" fill="none" stroke="#64748B" stroke-width="5"/>
+
+                  <!-- Crankset & Pedal -->
+                  <circle cx="244" cy="190" r="15" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+                  <line x1="244" y1="190" x2="266" y2="219" stroke="#475569" stroke-width="3.5"/>
+                  <line x1="259" y1="220" x2="274" y2="220" stroke="#334155" stroke-width="3"/>
+
+                  <!-- Seatpost, Rails & Saddle -->
+                  <line x1="213" y1="86" x2="203" y2="54" stroke="#64748B" stroke-width="4"/>
+                  <path d="M 183 54 L 222 54 L 226 48 M 183 54 L 178 48" fill="none" stroke="#475569" stroke-width="2"/>
+                  <path d="M 169 44 Q 186 48 206 46 L 235 47 Q 239 48 235 50 L 204 50 Q 182 51 168 47 Z" fill="#1E293B"/>
+
+                  <!-- Spacers, Stem, Drop Bar & Brake Hood -->
+                  <line x1="332" y1="68" x2="328" y2="54" stroke="#64748B" stroke-width="4.5"/>
+                  <line x1="328" y1="54" x2="354" y2="51" stroke="#475569" stroke-width="4.5"/>
+                  <path d="M 354 51 L 377 51 C 392 51 393 77 375 82 L 357 82" fill="none" stroke="#1E293B" stroke-width="4"/>
+                  <path d="M 372 51 L 380 36 L 387 38 L 384 53 Z" fill="#1E293B"/>
+                  <path d="M 384 52 Q 388 62 385 72" fill="none" stroke="#475569" stroke-width="2"/>
+                </g>
+
+                <!-- Horizontal Axle Reference Line (for BB Drop) -->
+                <line x1="120" y1="174" x2="405" y2="174" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+                <line x1="244" y1="174" x2="244" y2="190" stroke="#14171A" stroke-width="2"/>
+
+                <!-- === 5 STRAIGHT TAPE-MEASURE SEGMENTS (A-E) === -->
+                <!-- E: Front Axle (380,174) -> Saddle Rail (203,54) -->
+                <line x1="380" y1="174" x2="203" y2="54" stroke="#7C3AED" stroke-width="2.8" stroke-dasharray="6 4"/>
+                <!-- A: BB (244,190) -> Saddle Rail (203,54) -->
+                <line x1="244" y1="190" x2="203" y2="54" stroke="#137A48" stroke-width="3.2"/>
+                <!-- B: Saddle Rail (203,54) -> Bar Clamp (354,51) -->
+                <line x1="203" y1="54" x2="354" y2="51" stroke="#D94826" stroke-width="3.2"/>
+                <!-- C: Bar Clamp (354,51) -> Front Axle (380,174) -->
+                <line x1="354" y1="51" x2="380" y2="174" stroke="#2563EB" stroke-width="3.2"/>
+                <!-- D: BB (244,190) -> Front Axle (380,174) -->
+                <line x1="244" y1="190" x2="380" y2="174" stroke="#D97706" stroke-width="3.2"/>
+
+                <!-- Letter Badges with White Halo -->
+                <g font-size="11.5" font-weight="800" text-anchor="middle">
+                  <circle cx="222" cy="122" r="11" fill="#137A48" stroke="#FFFFFF" stroke-width="2.2"/><text x="222" y="126" fill="#FFFFFF">A</text>
+                  <circle cx="278" cy="52" r="11" fill="#D94826" stroke="#FFFFFF" stroke-width="2.2"/><text x="278" y="56" fill="#FFFFFF">B</text>
+                  <circle cx="367" cy="112" r="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/><text x="367" y="116" fill="#FFFFFF">C</text>
+                  <circle cx="312" cy="182" r="11" fill="#D97706" stroke="#FFFFFF" stroke-width="2.2"/><text x="312" y="186" fill="#FFFFFF">D</text>
+                  <circle cx="292" cy="114" r="11" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.2"/><text x="292" y="118" fill="#FFFFFF">E</text>
+                </g>
+
+                <!-- 4 Anchor Pins on Bike -->
+                <circle cx="244" cy="190" r="6" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="203" cy="54" r="6" fill="#137A48" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="354" cy="51" r="6" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="380" cy="174" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+
+                <!-- Clean Exterior Callout Pills with Pointer Lines -->
+                <line x1="154" y1="22" x2="198" y2="50" stroke="#137A48" stroke-width="1.3"/>
+                <rect x="64" y="6" width="112" height="20" rx="10" fill="#ECFDF5" stroke="#137A48" stroke-width="1.2"/>
+                <text x="120" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48">Saddle Rail Clamp</text>
+
+                <line x1="406" y1="22" x2="359" y2="48" stroke="#D94826" stroke-width="1.3"/>
+                <rect x="364" y="6" width="112" height="20" rx="10" fill="#FFF7ED" stroke="#D94826" stroke-width="1.2"/>
+                <text x="420" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Bar Clamp Center</text>
+
+                <line x1="454" y1="174" x2="387" y2="174" stroke="#2563EB" stroke-width="1.3"/>
+                <rect x="454" y="164" width="76" height="20" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+                <text x="492" y="177.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563EB">Front Axle</text>
+
+                <line x1="244" y1="196" x2="244" y2="250" stroke="#14171A" stroke-width="1.3"/>
+                <rect x="164" y="250" width="160" height="20" rx="10" fill="#14171A"/>
+                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">BB Center (Drop ~70mm)</text>
+              </svg>
+              <ol class="small muted" style="margin:0; padding-left:18px;">
+                <li><strong>Measure in millimeters (mm)</strong>, not whole inches — 1 inch of rounding introduces ~25 mm of error.</li>
+                <li><strong>Center-to-center points:</strong> measure to the <strong>saddle rail clamp center</strong> (not saddle top), crank bolt center, bar clamp center, and front wheel axle center.</li>
+                <li><strong>Keep the front wheel straight</strong> and ask a friend to hold the zero end of the tape steady.</li>
+              </ol>
+            </div>
+            <div class="field-grid cols-2">
+              <div class="field"><label for="ae-a"><strong style="color:#137A48;">A:</strong> BB → Saddle Rail (<span class="unit-label">mm</span>)</label><input type="number" id="ae-a" value="610" /></div>
+              <div class="field"><label for="ae-b"><strong style="color:#D94826;">B:</strong> Saddle Rail → Bar (<span class="unit-label">mm</span>)</label><input type="number" id="ae-b" value="584" /></div>
+              <div class="field"><label for="ae-c"><strong style="color:#2563EB;">C:</strong> Bar → Front Axle (<span class="unit-label">mm</span>)</label><input type="number" id="ae-c" value="584" /></div>
+              <div class="field"><label for="ae-d"><strong style="color:#D97706;">D:</strong> BB → Front Axle (<span class="unit-label">mm</span>)</label><input type="number" id="ae-d" value="584" /></div>
+              <div class="field"><label for="ae-e"><strong style="color:#7C3AED;">E:</strong> Front Axle → Saddle (<span class="unit-label">mm</span>)</label><input type="number" id="ae-e" value="876" /></div>
+              <div class="field"><label for="ae-bbdrop">BB Drop (<span class="unit-label">mm</span>, usually 68–75)</label><input type="number" id="ae-bbdrop" value="70" /></div>
+            </div>
+            <div class="guide-check-msg" id="ae-msg"></div>
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="btn-solve-ae">Solve A–E Coordinates</button>
+              <button type="button" class="btn btn-dark" id="btn-ae-check">Check a Target Bike →</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="padding:14px;">
+            <h3 style="margin:0 0 2px;">Your Current Position Preview</h3>
+            <p class="small muted" style="margin:0 0 10px;">Confirm your rider looks like you on your current bike</p>
+            <div class="stage-wrap" id="current-bike-stage"></div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="small muted">Learn:
+                <button type="button" class="term-link" data-term="stack">Stack</button>
+                <button type="button" class="term-link" data-term="reach">Reach</button>
+                <button type="button" class="term-link" data-term="spacers">Spacers</button>
+              </span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-preview-check">Check a Target Bike →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHECK HOW I FIT ON A TARGET BIKE -->
+    <section class="view-panel active" id="view-check" aria-label="Check fit on a target bike">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="field-grid cols-2" style="align-items:end; margin-bottom:10px;">
+          <div class="field">
+            <label for="target-brand-select">1. Pick a Brand (23 brands)</label>
+            <select id="target-brand-select"></select>
+          </div>
+          <div class="field">
+            <label for="target-model-select">2. Pick a Model</label>
+            <select id="target-model-select"></select>
+          </div>
+        </div>
+        <div class="example-chips" id="target-brand-models-strip" style="margin:0 0 12px;" aria-label="Models for selected brand"></div>
+
+        <div class="small muted" style="margin-bottom:8px;">Every size of this model compared to your body &amp; current bike (tap any size):</div>
+        <div class="size-strip" id="target-size-strip"></div>
+      </div>
+
+      <div id="target-fit-detail" style="display:flex; flex-direction:column; gap:16px;"></div>
+    </section>
+
+    <!-- VIEW 3: COMPARE ALL 60 FRAMES BY FIT -->
+    <section class="view-panel" id="view-all" aria-label="Compare all road frames by fit">
+      <div class="card" style="margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="margin:0;">All 60 Road Frames Ranked Purely by Fit</h2>
+          <p class="small muted" style="margin:2px 0 0;">Best fitting size for your body &amp; current position across 23 brands. Tap any bike for full 3D comparison &amp; math.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="all-brand-filter" style="width:auto; min-width:165px;">
+            <option value="">All 23 brands</option>
+          </select>
+          <select id="all-category-filter" style="width:auto; min-width:165px;">
+            <option value="">All road types</option>
+            <option value="aero">Aero Race</option>
+            <option value="all-round">All-Round Race</option>
+            <option value="climbing">Climbing</option>
+            <option value="endurance">Endurance</option>
+          </select>
+        </div>
+      </div>
+      <div class="results-grid" id="all-frames-grid"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Nav (3 focused tabs) -->
+  <nav class="mobile-nav" style="grid-template-columns:repeat(3,1fr);" aria-label="Mobile navigation">
+    <button type="button" data-view="fit">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+      <span>My Fit</span>
+    </button>
+    <button type="button" class="active" data-view="check">
+      <svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+      <span>Check Bike</span>
+    </button>
+    <button type="button" data-view="all">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>All 60 Bikes</span>
+    </button>
+  </nav>
+
+  <!-- Glossary Modal -->
+  <div class="modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="modal-sheet" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="glossary-title" style="margin:0;">Cycling Term</h3>
+        <button type="button" class="btn btn-sm" id="btn-close-glossary">✕</button>
+      </div>
+      <div class="modal-body" id="glossary-body"></div>
+    </div>
+  </div>
+
+  <!-- Custom Frame Modal -->
+  <div class="modal-backdrop" id="custom-frame-modal" role="dialog" aria-modal="true" aria-labelledby="custom-frame-title">
+    <div class="modal-sheet" style="max-width:580px;">
+      <div class="modal-header">
+        <h3 id="custom-frame-title" style="margin:0;">Add Custom Frame Geometry</h3>
+        <button type="button" class="btn btn-sm" id="btn-close-custom">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="custom-frame-form" class="field-grid cols-2">
+          <div class="field"><label>Brand</label><input type="text" name="brand" required placeholder="e.g. Time" /></div>
+          <div class="field"><label>Model</label><input type="text" name="model" required placeholder="e.g. Alpe d'Huez" /></div>
+          <div class="field"><label>Size Label</label><input type="text" name="size" required placeholder="e.g. XS" /></div>
+          <div class="field"><label>Category</label>
+            <select name="category"><option value="all-round">All-Round</option><option value="aero">Aero</option><option value="climbing">Climbing</option><option value="endurance">Endurance</option></select>
+          </div>
+          <div class="field"><label>Stack (mm)</label><input type="number" name="stack_mm" required step="0.5" placeholder="515" /></div>
+          <div class="field"><label>Reach (mm)</label><input type="number" name="reach_mm" required step="0.5" placeholder="374" /></div>
+          <div class="field"><label>Head Tube Angle (°)</label><input type="number" name="hta_deg" required step="0.1" value="71.5" /></div>
+          <div class="field"><label>Seat Tube Angle (°)</label><input type="number" name="sta_deg" required step="0.1" value="74.5" /></div>
+          <div class="field"><label>Seat Tube Length (mm)</label><input type="number" name="seat_tube_mm" value="450" /></div>
+          <div class="field"><label>Front-Center (mm)</label><input type="number" name="front_center_mm" value="578" /></div>
+          <div class="field" style="grid-column: 1 / -1;"><button type="submit" class="btn btn-primary" style="width:100%;">Validate &amp; Add Frame</button></div>
+        </form>
+        <div class="guide-check-msg" id="custom-frame-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
