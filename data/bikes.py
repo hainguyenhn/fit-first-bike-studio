@@ -26,6 +26,14 @@ def _trail(hta: float, fork_offset: float, tire_mm: float = 28.0) -> float:
     return round((wheel_radius * math.cos(hta_rad) - fork_offset) / math.sin(hta_rad), 1)
 
 
+def _calc_fc(stack: float, reach: float, hta: float, bbd: float, fo: float) -> float:
+    """Compute front-center (mm) from stack, reach, HTA, BB drop, and fork offset."""
+    h = math.radians(hta)
+    steer_len = (stack - bbd + fo * math.cos(h)) / math.sin(h)
+    x_axle = reach + steer_len * math.cos(h) + fo * math.sin(h)
+    return round(math.hypot(x_axle, bbd), 1)
+
+
 def _make_model(
     model_id: str,
     brand: str,
@@ -44,18 +52,30 @@ def _make_model(
     sizes: List[Dict[str, Any]],
     notes: str = "",
 ) -> Dict[str, Any]:
-    """Build a normalized model entry with validated ETT and trail."""
+    """Build a normalized model entry with validated ETT, front-center, wheelbase, and trail."""
     enriched_sizes = []
     for s in sizes:
         sz = dict(s)
+        bbd = float(sz.get("bb_drop_mm", 70.0))
+        cs = float(sz.get("chainstay_mm", 410.0))
+        fo = float(sz.get("fork_offset_mm", 45.0))
+        sz["bb_drop_mm"] = bbd
+        sz["chainstay_mm"] = cs
+        sz["fork_offset_mm"] = fo
         if "ett_mm" not in sz:
             sz["ett_mm"] = _ett(sz["stack_mm"], sz["reach_mm"], sz["sta_deg"])
         if "trail_mm" not in sz:
-            sz["trail_mm"] = _trail(sz["hta_deg"], sz["fork_offset_mm"], 28.0)
+            sz["trail_mm"] = _trail(sz["hta_deg"], fo, 28.0)
+        if "front_center_mm" not in sz:
+            if "wheelbase_mm" in sz:
+                cs_x = math.sqrt(max(1.0, cs ** 2 - bbd ** 2))
+                fc_x = max(100.0, float(sz["wheelbase_mm"]) - cs_x)
+                sz["front_center_mm"] = round(math.hypot(fc_x, bbd), 1)
+            else:
+                sz["front_center_mm"] = _calc_fc(sz["stack_mm"], sz["reach_mm"], sz["hta_deg"], bbd, fo)
         if "wheelbase_mm" not in sz:
-            # Approximate wheelbase from front_center and chainstay accounting for BB drop
-            fc_x = math.sqrt(max(1.0, sz["front_center_mm"] ** 2 - sz["bb_drop_mm"] ** 2))
-            cs_x = math.sqrt(max(1.0, sz["chainstay_mm"] ** 2 - sz["bb_drop_mm"] ** 2))
+            fc_x = math.sqrt(max(1.0, sz["front_center_mm"] ** 2 - bbd ** 2))
+            cs_x = math.sqrt(max(1.0, cs ** 2 - bbd ** 2))
             sz["wheelbase_mm"] = round(fc_x + cs_x, 1)
         enriched_sizes.append(sz)
 
@@ -96,48 +116,50 @@ STANDARD_COCKPIT = {
 
 
 BIKE_MODELS: List[Dict[str, Any]] = [
-    # 1. XDS X-Lab RS7 (Hai's current bike!)
+    # 1. XDS X-Lab RS7 (Official xds.co geometry — Hai's current bike!)
     _make_model(
         model_id="xds-xlab-rs7",
         brand="XDS",
         model="X-Lab RS7",
-        years=[2023, 2024, 2025],
-        category="aero",
-        brand_category_label="Aero Race (X-Lab)",
+        years=[2024, 2025, 2026],
+        category="all-round",
+        brand_category_label="Carbon Performance Road (X-Lab T800)",
         brake_type="disc",
-        max_tire_mm=30,
-        msrp_usd=4200,
-        used_price_min=2600,
-        used_price_max=3600,
-        source_url="https://www.xdsbike.com/x-lab-rs7",
+        max_tire_mm=32,
+        msrp_usd=2099,
+        used_price_min=1500,
+        used_price_max=1950,
+        source_url="https://xds.co/products/rs7#product-geometry",
         cockpit={
-            "type": "semi-integrated",
+            "type": "integrated",
             "verified": True,
-            "name": "X-Lab Integrated Carbon Barstem / DCR Stem",
-            "stem_lengths_mm": [80, 90, 100, 110, 120],
-            "stem_angles_deg": [-10, -6, 6],
+            "name": "Branta Integrated Carbon Barstem (-6°)",
+            "stem_lengths_mm": [90, 100, 110, 120, 130, 140],
+            "stem_angles_deg": [-6],
             "headset_cover_mm": 12.0,
             "stem_clamp_height_mm": 40.0,
             "min_spacers_mm": 0,
-            "max_spacers_mm": 45,
+            "max_spacers_mm": 40,
             "spacer_step_mm": 5,
-            "notes": "Ships with integrated barstem or standard DCR internal-routing stem (allows +6° flip if swapped to two-piece DCR stem).",
+            "notes": "Ships with one-piece Branta carbon integrated handlebar (-6° angle, 7° flare, 90–140 mm lengths, max 40 mm spacers).",
         },
         seatpost={
             "type": "proprietary-aero",
             "offsets_mm": [0, 15],
-            "min_saddle_height_mm": 555,
-            "max_saddle_height_mm": 780,
-            "rail_range_mm": 22,
-            "notes": "D-shaped aero carbon post with reversible clamp (0 mm / 15 mm).",
+            "min_saddle_height_mm": 545,
+            "max_saddle_height_mm": 815,
+            "rail_range_mm": 25,
+            "notes": "Branta aero D-shaped carbon seatpost.",
         },
         sizes=[
-            {"size": "XS", "stack_mm": 506, "reach_mm": 374, "hta_deg": 71.5, "ht_length_mm": 105, "sta_deg": 74.5, "bb_drop_mm": 70, "front_center_mm": 576, "chainstay_mm": 408, "fork_offset_mm": 45, "stock_stem_mm": 90, "stock_bar_width_mm": 380, "stock_crank_mm": 165, "seat_tube_mm": 450},
-            {"size": "S", "stack_mm": 524, "reach_mm": 383, "hta_deg": 72.5, "ht_length_mm": 120, "sta_deg": 74.0, "bb_drop_mm": 70, "front_center_mm": 581, "chainstay_mm": 408, "fork_offset_mm": 45, "stock_stem_mm": 100, "stock_bar_width_mm": 400, "stock_crank_mm": 170, "seat_tube_mm": 475},
-            {"size": "M", "stack_mm": 544, "reach_mm": 391, "hta_deg": 73.0, "ht_length_mm": 140, "sta_deg": 73.5, "bb_drop_mm": 68, "front_center_mm": 588, "chainstay_mm": 410, "fork_offset_mm": 43, "stock_stem_mm": 100, "stock_bar_width_mm": 400, "stock_crank_mm": 170, "seat_tube_mm": 505},
-            {"size": "L", "stack_mm": 566, "reach_mm": 400, "hta_deg": 73.5, "ht_length_mm": 162, "sta_deg": 73.0, "bb_drop_mm": 68, "front_center_mm": 599, "chainstay_mm": 410, "fork_offset_mm": 43, "stock_stem_mm": 110, "stock_bar_width_mm": 420, "stock_crank_mm": 172.5, "seat_tube_mm": 535},
+            {"size": "XS", "stack_mm": 526, "reach_mm": 360, "hta_deg": 70.0, "ht_length_mm": 130, "sta_deg": 75.0, "bb_drop_mm": 72, "front_center_mm": 574, "chainstay_mm": 410, "wheelbase_mm": 973, "fork_offset_mm": 55, "trail_mm": 65, "standover_mm": 737, "stock_stem_mm": 90, "stock_bar_width_mm": 360, "stock_crank_mm": 165, "seat_tube_mm": 420},
+            {"size": "S", "stack_mm": 535, "reach_mm": 370, "hta_deg": 72.0, "ht_length_mm": 135, "sta_deg": 75.0, "bb_drop_mm": 72, "front_center_mm": 577, "chainstay_mm": 410, "wheelbase_mm": 976, "fork_offset_mm": 55, "trail_mm": 58, "standover_mm": 752, "stock_stem_mm": 100, "stock_bar_width_mm": 380, "stock_crank_mm": 165, "seat_tube_mm": 440},
+            {"size": "M", "stack_mm": 546, "reach_mm": 380, "hta_deg": 73.0, "ht_length_mm": 145, "sta_deg": 75.0, "bb_drop_mm": 70, "front_center_mm": 581, "chainstay_mm": 410, "wheelbase_mm": 982, "fork_offset_mm": 45, "trail_mm": 62, "standover_mm": 772, "stock_stem_mm": 110, "stock_bar_width_mm": 380, "stock_crank_mm": 170, "seat_tube_mm": 470},
+            {"size": "L", "stack_mm": 561, "reach_mm": 390, "hta_deg": 73.0, "ht_length_mm": 160, "sta_deg": 74.0, "bb_drop_mm": 70, "front_center_mm": 593, "chainstay_mm": 410, "wheelbase_mm": 993, "fork_offset_mm": 45, "trail_mm": 60, "standover_mm": 789, "stock_stem_mm": 110, "stock_bar_width_mm": 380, "stock_crank_mm": 170, "seat_tube_mm": 490},
+            {"size": "XL", "stack_mm": 574, "reach_mm": 400, "hta_deg": 73.0, "ht_length_mm": 175, "sta_deg": 74.0, "bb_drop_mm": 68, "front_center_mm": 606, "chainstay_mm": 410, "wheelbase_mm": 1006, "fork_offset_mm": 45, "trail_mm": 58, "standover_mm": 807, "stock_stem_mm": 120, "stock_bar_width_mm": 400, "stock_crank_mm": 172.5, "seat_tube_mm": 510},
+            {"size": "XXL", "stack_mm": 602, "reach_mm": 412, "hta_deg": 74.0, "ht_length_mm": 200, "sta_deg": 74.0, "bb_drop_mm": 68, "front_center_mm": 616, "chainstay_mm": 410, "wheelbase_mm": 1016, "fork_offset_mm": 45, "trail_mm": 52, "standover_mm": 830, "stock_stem_mm": 120, "stock_bar_width_mm": 400, "stock_crank_mm": 172.5, "seat_tube_mm": 530},
         ],
-        notes="Lightweight aero race platform popular in Asia and Bay Area clubs.",
+        notes="T800 carbon performance all-round road bike with taller stack, shorter reach, and sloping top tube vs X-Lab AD9.",
     ),
 
     # 2. Cervélo S5 (2022-2025) - Iconic strict integrated V-stem aero cockpit
@@ -1222,8 +1244,10 @@ BIKE_MODELS: List[Dict[str, Any]] = [
 ]
 
 from data.extra_bikes import build_extra_models as _build_extra_models
+from data.expanded_bikes import build_expanded_models as _build_expanded_models
 
 BIKE_MODELS.extend(_build_extra_models(_make_model, STANDARD_COCKPIT))
+BIKE_MODELS.extend(_build_expanded_models(_make_model, STANDARD_COCKPIT))
 
 
 def get_all_models(custom_models: List[Dict[str, Any]] | None = None) -> List[Dict[str, Any]]:

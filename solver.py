@@ -201,8 +201,8 @@ def validate_frame_geometry(frame_size: Dict[str, Any]) -> Dict[str, Any]:
             )
     if not (450 <= stack <= 670):
         issues.append(f"Stack ({stack} mm) is outside typical road range (450–670 mm).")
-    if not (330 <= reach <= 440):
-        issues.append(f"Reach ({reach} mm) is outside typical road range (330–440 mm).")
+    if not (330 <= reach <= 455):
+        issues.append(f"Reach ({reach} mm) is outside typical road range (330–455 mm).")
     if not (68.0 <= hta <= 76.0):
         issues.append(f"Head tube angle ({hta}°) is outside typical road range (68°–76°).")
     if not (70.0 <= sta <= 77.0):
@@ -417,9 +417,15 @@ def solve_frame_fit(
     seatpost = model["seatpost"]
 
     # 1. Standover check (cycling shoes + cleats add ~28 mm to barefoot inseam)
+    standover_is_published = bool(frame_size.get("standover_mm"))
     standover_mm = estimate_standover_mm(frame_size, tire_mm)
     inseam_with_shoes_mm = inseam_mm + 28.0
     standover_clearance_mm = round(inseam_with_shoes_mm - standover_mm, 1)
+    cur_standover_mm = estimate_standover_mm(current_size, tire_mm) if current_size else None
+    # If the rider already rides a bike with the same or taller standover (within 2 mm),
+    # don't downgrade a frame that matches or beats their current bike's standover.
+    standover_ok_vs_current = cur_standover_mm is not None and standover_mm <= cur_standover_mm + 2.0
+    eff_standover_clr = max(standover_clearance_mm, 0.0) if standover_ok_vs_current else standover_clearance_mm
 
     # 2. Saddle reachability
     saddle_res = check_saddle_reachability(target_sx, target_sy, frame_size, seatpost)
@@ -497,7 +503,7 @@ def solve_frame_fit(
     sad_x_err = abs(saddle_res["saddle_error_x_mm"])
 
     # Determine grade & human label
-    if standover_clearance_mm < -30.0:
+    if eff_standover_clr < -30.0:
         grade = "too_big"
         grade_label = "Too Big"
         verdict_summary = f"Frame is too tall for your inseam (top tube ~{abs(standover_clearance_mm):.0f} mm above your standing leg clearance)."
@@ -517,7 +523,7 @@ def solve_frame_fit(
         grade = "too_small"
         grade_label = "Too Short"
         verdict_summary = f"Reach is {abs(best['dx_mm']):.0f} mm too short even with the longest {max(stem_lengths)} mm stem."
-    elif abs_dx <= 12.0 and sad_x_err <= 8.0 and standover_clearance_mm >= -10.0:
+    elif abs_dx <= 12.0 and sad_x_err <= 8.0 and eff_standover_clr >= -10.0:
         # Frame fits your body & reach cleanly! Classify by vertical posture shift:
         if abs(dy) <= 12.0:
             grade = "exact"
@@ -541,9 +547,9 @@ def solve_frame_fit(
             grade = "close"
             grade_label = "Close (Big Height Shift)"
             verdict_summary = f"Reach fits, but bar height shifts by {dy:+.0f} mm — test ride before committing."
-    elif abs_dx <= 20.0 and sad_x_err <= 12.0 and standover_clearance_mm >= -30.0:
+    elif abs_dx <= 20.0 and sad_x_err <= 12.0 and eff_standover_clr >= -30.0:
         grade = "close"
-        if standover_clearance_mm < -10.0:
+        if eff_standover_clr < -10.0:
             grade_label = "Close (Tall Standover)"
             verdict_summary = f"Reach can work, but standover is tight (~{abs(standover_clearance_mm):.0f} mm taller than your inseam + shoes)."
         else:
@@ -555,13 +561,19 @@ def solve_frame_fit(
         verdict_summary = "Cannot comfortably reach your riding position within this frame's cockpit and seatpost limits."
 
     # 6. Transparent Step-by-Step Math Explanation ("How we got this verdict")
+    so_kind = "Published" if standover_is_published else "Estimated"
+    so_note = (
+        f" (Same or lower standover than your current bike's {cur_standover_mm:.0f} mm.)"
+        if standover_ok_vs_current and standover_clearance_mm < -5.0
+        else ""
+    )
     math_steps: List[Dict[str, str]] = [
         {
             "label": "1. Body & Standover Check",
-            "status": "ok" if standover_clearance_mm >= -5 else "warn" if standover_clearance_mm >= -25 else "bad",
+            "status": "ok" if eff_standover_clr >= -5 else "warn" if eff_standover_clr >= -25 else "bad",
             "detail": (
-                f"Estimated standover is {standover_mm:.0f} mm vs your inseam + cycling shoes (~{inseam_with_shoes_mm:.0f} mm) "
-                f"→ {standover_clearance_mm:+.0f} mm clearance."
+                f"{so_kind} standover is {standover_mm:.0f} mm vs your inseam + cycling shoes (~{inseam_with_shoes_mm:.0f} mm) "
+                f"→ {standover_clearance_mm:+.0f} mm clearance.{so_note}"
             ),
         },
         {
@@ -600,10 +612,14 @@ def solve_frame_fit(
     if not cockpit.get("verified", True):
         warnings.append({"severity": "info", "code": "cockpit_unverified", "text": "Cockpit limits not verified — assumed standard stem range. Confirm with a shop."})
     if standover_clearance_mm < -10.0:
+        so_val_str = f"{standover_mm:.0f} mm" if standover_is_published else f"~{standover_mm:.0f} mm"
         warnings.append({
-            "severity": "high" if standover_clearance_mm < -30.0 else "medium",
+            "severity": "info" if standover_ok_vs_current else ("high" if standover_clearance_mm < -30.0 else "medium"),
             "code": "standover",
-            "text": f"Standover height (~{standover_mm:.0f} mm) is {abs(standover_clearance_mm):.0f} mm taller than your inseam + shoes (~{inseam_with_shoes_mm:.0f} mm).",
+            "text": (
+                f"Standover height ({so_val_str}) is {abs(standover_clearance_mm):.0f} mm taller than your inseam + shoes (~{inseam_with_shoes_mm:.0f} mm)"
+                + (f", though it matches or beats your current bike ({cur_standover_mm:.0f} mm)." if standover_ok_vs_current else ".")
+            ),
         })
     if best["dy_mm"] < -12.0 and best["spacers_mm"] == max(spacers_list):
         warnings.append({
@@ -693,6 +709,7 @@ def solve_frame_fit(
             "current_torso_deg": cur_torso_deg,
             "new_torso_deg": new_torso_deg,
             "standover_mm": standover_mm,
+            "standover_is_published": standover_is_published,
             "inseam_with_shoes_mm": inseam_with_shoes_mm,
             "standover_clearance_mm": standover_clearance_mm,
         },

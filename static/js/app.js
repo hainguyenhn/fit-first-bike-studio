@@ -6,12 +6,12 @@ import { GLOSSARY, formatLength, formatSignedLength } from "./i18n.js";
 import { GUIDE_STEPS } from "./guide.js";
 import { FitStage } from "./viewer3d.js";
 
-const STORAGE_KEY = "fitfirst_studio_v3";
+const STORAGE_KEY = "fitfirst_studio_v4";
 
 const state = {
   lang: "en",
   unit: "mm",
-  activeView: "check",
+  activeView: "fit",
   fitMode: "guide",
   guideStep: 0,
   catalog: [],
@@ -24,12 +24,12 @@ const state = {
 
   guideInputs: {
     height_mm: 1600, inseam_mm: 686, arm_span_mm: 1600, shoe_size_us: 7.5,
-    saddle_height_mm: 610, saddle_setback_mm: 25, stem_length_mm: 90, stem_angle_deg: 6,
-    spacers_mm: 40, measured_nose_to_bar_mm: "", measured_bar_drop_mm: "",
+    saddle_height_mm: 610, saddle_setback_mm: 25, stem_length_mm: 90, stem_angle_deg: -6,
+    spacers_mm: 30, measured_nose_to_bar_mm: "", measured_bar_drop_mm: "",
     crank_length_mm: 165, bar_reach_mm: 75, bar_drop_mm: 125, tire_width_mm: 28,
   },
   fitProfile: {
-    saddle_x: -160.0, saddle_y: 543.0, bar_x: 438.0, bar_y: 608.0,
+    saddle_x: -160.0, saddle_y: 544.2, bar_x: 426.1, bar_y: 606.0,
     crank_length_mm: 165.0, bar_reach_mm: 75.0, bar_drop_mm: 125.0,
     shoe_size_us: 7.5, tire_width_mm: 28.0, height_mm: 1600.0, inseam_mm: 686.0, arm_span_mm: 1600.0,
   },
@@ -85,14 +85,27 @@ function mmToDisplay(mm) { if (mm === "" || mm === null || mm === undefined) ret
 function getCurrentFrameGeometry() {
   const m = state.catalog.find((x) => x.model_id === state.currentModelId);
   if (m) return m.sizes.find((s) => s.size === state.currentSize) || m.sizes[0];
-  return { stack_mm: 506, reach_mm: 374, hta_deg: 71.5, ht_length_mm: 105, sta_deg: 74.5, bb_drop_mm: 70, front_center_mm: 576, chainstay_mm: 408, fork_offset_mm: 45, seat_tube_mm: 450 };
+  return { stack_mm: 526, reach_mm: 360, hta_deg: 70.0, ht_length_mm: 112, sta_deg: 75.0, bb_drop_mm: 72, front_center_mm: 583.5, chainstay_mm: 408, fork_offset_mm: 45, seat_tube_mm: 420, standover_mm: 737 };
 }
 
 function buildCurrentBikeStageObj() {
+  const g = getCurrentFrameGeometry();
+  const m = state.catalog.find((x) => x.model_id === state.currentModelId);
+  const hsCover = m?.cockpit?.headset_cover_mm ?? 10;
+  const clampH = m?.cockpit?.stem_clamp_height_mm ?? 40;
+  const htaRad = (Number(g.hta_deg || 72) * Math.PI) / 180;
+  const hSteer = hsCover + Number(state.guideInputs.spacers_mm || 0) + clampH / 2;
+  const scX = Math.round((Number(g.reach_mm) - hSteer * Math.cos(htaRad)) * 100) / 100;
+  const scY = Math.round((Number(g.stack_mm) + hSteer * Math.sin(htaRad)) * 100) / 100;
   return {
-    geometry: getCurrentFrameGeometry(),
+    geometry: g,
     setup: { stem_length_mm: state.guideInputs.stem_length_mm, stem_angle_deg: state.guideInputs.stem_angle_deg, spacers_mm: state.guideInputs.spacers_mm },
-    coords: { saddle_x: state.fitProfile.saddle_x, saddle_y: state.fitProfile.saddle_y, bar_x: state.fitProfile.bar_x, bar_y: state.fitProfile.bar_y, bar_reach_mm: state.fitProfile.bar_reach_mm, bar_drop_mm: state.fitProfile.bar_drop_mm },
+    coords: {
+      saddle_x: state.fitProfile.saddle_x, saddle_y: state.fitProfile.saddle_y,
+      bar_x: state.fitProfile.bar_x, bar_y: state.fitProfile.bar_y,
+      steerer_clamp_x: scX, steerer_clamp_y: scY,
+      bar_reach_mm: state.fitProfile.bar_reach_mm, bar_drop_mm: state.fitProfile.bar_drop_mm,
+    },
   };
 }
 
@@ -197,7 +210,13 @@ function renderGuideStep() {
       <div class="field"><label>Angle (°)</label><select id="g-sa">${[-17,-12,-10,-8,-7,-6,0,6,7,10].map((a) => `<option value="${a}" ${Number(g.stem_angle_deg) === a ? "selected" : ""}>${a > 0 ? "+" + a : a}°</option>`).join("")}</select></div>
       <div class="field"><label>Spacers (${u})</label><input type="number" id="g-sp" value="${mmToDisplay(g.spacers_mm)}"/></div>
     </div>`;
-    const onC = () => { g.stem_length_mm = parseFloat(document.getElementById("g-sl").value) || 90; g.stem_angle_deg = parseFloat(document.getElementById("g-sa").value) || -6; g.spacers_mm = displayToMm(document.getElementById("g-sp").value); deriveFitFromSetup(); };
+    const onC = () => {
+      g.stem_length_mm = parseFloat(document.getElementById("g-sl").value) || 90;
+      const sa = parseFloat(document.getElementById("g-sa").value);
+      g.stem_angle_deg = Number.isNaN(sa) ? -6 : sa;
+      g.spacers_mm = displayToMm(document.getElementById("g-sp").value);
+      deriveFitFromSetup();
+    };
     ["g-sl", "g-sa", "g-sp"].forEach((id) => document.getElementById(id).addEventListener("change", onC));
   } else if (step.id === "reach_drop_check") {
     fieldsEl.innerHTML = `<p class="small muted" style="margin:0;">Coordinates update live on the right. Continue to cranks &amp; tires.</p>`;
@@ -339,7 +358,7 @@ async function runTargetBikeComparison() {
           </div>
           <table class="geo-table mono">
             <tr><th>Stack</th><td>${formatLength(r.geometry.stack_mm, state.unit)}</td><th>Reach</th><td>${formatLength(r.geometry.reach_mm, state.unit)}</td></tr>
-            <tr><th>HTA / STA</th><td>${r.geometry.hta_deg}° / ${r.geometry.sta_deg}°</td><th>Standover</th><td>~${formatLength(r.posture.standover_mm, state.unit)}</td></tr>
+            <tr><th>HTA / STA</th><td>${r.geometry.hta_deg}° / ${r.geometry.sta_deg}°</td><th>Standover</th><td>${r.posture.standover_is_published ? "" : "~"}${formatLength(r.posture.standover_mm, state.unit)}</td></tr>
             <tr><th>Trail</th><td>${r.geometry.trail_mm} mm</td><th>Wheelbase</th><td>${formatLength(r.geometry.wheelbase_mm, state.unit)}</td></tr>
           </table>
         </div>
@@ -366,7 +385,7 @@ async function runTargetBikeComparison() {
   });
 }
 
-// ---- View 3: Compare All 60 Frames Purely by Fit ----
+// ---- View 3: Compare All Road Frames Purely by Fit ----
 
 async function runAllFramesComparison() {
   const cat = document.getElementById("all-category-filter").value;
@@ -376,6 +395,7 @@ async function runAllFramesComparison() {
     brandSel.innerHTML = `<option value="">All ${brands.length} brands</option>` + brands.map((br) => `<option value="${br}">${br}</option>`).join("");
   }
   const brandFilter = brandSel ? brandSel.value : "";
+  const searchQuery = (document.getElementById("all-search-filter")?.value || "").trim().toLowerCase();
 
   let data;
   try {
@@ -384,9 +404,14 @@ async function runAllFramesComparison() {
     });
   } catch (err) { showToast("Could not rank frames: " + err.message); return; }
 
-  const filtered = brandFilter ? data.results.filter((r) => r.brand === brandFilter) : data.results;
+  let filtered = brandFilter ? data.results.filter((r) => r.brand === brandFilter) : data.results;
+  if (searchQuery) {
+    filtered = filtered.filter((r) =>
+      `${r.brand} ${r.model} ${r.brand_category_label} ${r.category}`.toLowerCase().includes(searchQuery)
+    );
+  }
   const grid = document.getElementById("all-frames-grid");
-  grid.innerHTML = filtered.map((r) => `
+  grid.innerHTML = filtered.length ? filtered.map((r) => `
     <article class="bike-card" data-open-model="${r.model_id}" data-open-sz="${r.size}">
       <div class="bike-card-top">
         <div>
@@ -406,7 +431,7 @@ async function runAllFramesComparison() {
         <strong style="color:var(--accent);">Inspect 3D Fit →</strong>
       </div>
     </article>
-  `).join("");
+  `).join("") : `<div class="card muted">No frames match "${searchQuery}". Try clearing filters.</div>`;
 
   grid.querySelectorAll("[data-open-model]").forEach((card) => card.addEventListener("click", () => {
     state.targetModelId = card.dataset.openModel;
@@ -415,15 +440,31 @@ async function runAllFramesComparison() {
   }));
 }
 
+function updateDynamicCatalogCounts() {
+  const nModels = state.catalog.length;
+  const nBrands = new Set(state.catalog.map((m) => m.brand)).size;
+  const navDesk = document.getElementById("nav-all-desktop");
+  if (navDesk) navDesk.textContent = `Compare All ${nModels} Frames`;
+  const navMob = document.getElementById("nav-all-mobile");
+  if (navMob) navMob.textContent = `All ${nModels} Bikes`;
+  const tgtLbl = document.getElementById("target-brand-label");
+  if (tgtLbl) tgtLbl.textContent = `Pick a Brand (${nBrands} brands · ${nModels} models)`;
+  const allH = document.getElementById("all-frames-heading");
+  if (allH) allH.textContent = `All ${nModels} Road Frames Ranked Purely by Fit`;
+  const allSub = document.getElementById("all-frames-sub");
+  if (allSub) allSub.textContent = `Best fitting size for your body & current position across ${nBrands} brands. Tap any bike for full 3D comparison & math.`;
+}
+
 // ---- Bootstrap ----
 
 async function init() {
   loadLocal();
   const catRes = await fetch("/api/catalog");
   state.catalog = (await catRes.json()).models;
+  updateDynamicCatalogCounts();
 
   document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
-  document.getElementById("brand-home-link").addEventListener("click", (e) => { e.preventDefault(); switchView("check"); });
+  document.getElementById("brand-home-link").addEventListener("click", (e) => { e.preventDefault(); switchView("fit"); });
   document.getElementById("btn-jump-check")?.addEventListener("click", () => switchView("check"));
   document.getElementById("btn-preview-check").addEventListener("click", () => switchView("check"));
 
@@ -507,6 +548,7 @@ async function init() {
   });
   document.getElementById("all-brand-filter")?.addEventListener("change", runAllFramesComparison);
   document.getElementById("all-category-filter").addEventListener("change", runAllFramesComparison);
+  document.getElementById("all-search-filter")?.addEventListener("input", runAllFramesComparison);
 
   document.getElementById("btn-open-custom-frame").addEventListener("click", () => document.getElementById("custom-frame-modal").classList.add("open"));
   document.getElementById("btn-close-custom").addEventListener("click", () => document.getElementById("custom-frame-modal").classList.remove("open"));
@@ -531,7 +573,7 @@ async function init() {
 
   updateFitBanner();
   renderGuideStep();
-  switchView("check");
+  switchView("fit");
 }
 
 init();

@@ -47,8 +47,8 @@ HAI_PRESET: Dict[str, Any] = {
         "saddle_height_mm": 610,   # 24 in (exact from Appendix, matches 0.883 * 686 mm inseam!)
         "saddle_setback_mm": 25,
         "stem_length_mm": 90,
-        "stem_angle_deg": 6,
-        "spacers_mm": 40,
+        "stem_angle_deg": -6,      # X-Lab Branta integrated carbon barstem (-6° fixed)
+        "spacers_mm": 30,          # 30 mm spacers (max 40 mm on Branta cockpit)
         "crank_length_mm": 165,
         "bar_reach_mm": 75,
         "bar_drop_mm": 125,
@@ -60,13 +60,13 @@ HAI_PRESET: Dict[str, Any] = {
         "c_bar_to_front_hub": 584,
         "d_bb_to_front_hub": 584,
         "e_front_hub_to_saddle": 876,
-        "bb_drop_mm": 70,
+        "bb_drop_mm": 72,
     },
     "fit_profile": {
         "saddle_x": -160.0,
-        "saddle_y": 543.0,         # 610 * sin(74.5°) - 45 mm saddle stack = 543 mm rail Y
-        "bar_x": 438.0,
-        "bar_y": 608.0,
+        "saddle_y": 544.2,         # 610 * sin(75.0°) - 45 mm saddle stack = 544.2 mm rail Y
+        "bar_x": 426.1,            # RS7 XS (526/360, HTA 70°) + 10 mm cover + 30 mm spacers + 90 mm -6° stem
+        "bar_y": 606.0,
         "crank_length_mm": 165.0,
         "bar_reach_mm": 75.0,
         "bar_drop_mm": 125.0,

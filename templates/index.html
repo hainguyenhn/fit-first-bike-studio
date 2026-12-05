@@ -17,15 +17,15 @@
 <body>
   <header class="app-header">
     <div class="header-inner">
-      <a href="#check" class="brand-mark" id="brand-home-link">
+      <a href="#fit" class="brand-mark" id="brand-home-link">
         <img src="/static/icon.svg" alt="" width="30" height="30" />
         <span data-i18n="appTitle">Fit-First Bike Studio</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <button type="button" class="nav-tab" data-view="fit">1. My Current Bike</button>
-        <button type="button" class="nav-tab active" data-view="check">2. Check a Target Bike</button>
-        <button type="button" class="nav-tab" data-view="all">Compare All 65 Frames</button>
+        <button type="button" class="nav-tab active" data-view="fit">1. My Current Bike</button>
+        <button type="button" class="nav-tab" data-view="check">2. Check a Target Bike</button>
+        <button type="button" class="nav-tab" data-view="all" id="nav-all-desktop">Compare All 140 Frames</button>
       </nav>
 
       <div class="header-tools">
@@ -43,7 +43,7 @@
 
   <main class="app-main">
     <!-- VIEW 1: MY CURRENT BIKE & MEASUREMENTS -->
-    <section class="view-panel" id="view-fit" aria-labelledby="fit-heading">
+    <section class="view-panel active" id="view-fit" aria-labelledby="fit-heading">
       <div class="fit-header-row">
         <div>
           <h1 id="fit-heading">Enter your current bike &amp; measurements.</h1>
@@ -206,9 +206,9 @@
             </div>
             <div class="field-grid cols-2">
               <div class="field"><label for="coord-sx">Saddle Rail X (<span class="unit-label">mm</span>)</label><input type="number" id="coord-sx" step="1" value="-160" /></div>
-              <div class="field"><label for="coord-sy">Saddle Rail Y (<span class="unit-label">mm</span>)</label><input type="number" id="coord-sy" step="1" value="543" /></div>
-              <div class="field"><label for="coord-bx">Bar Clamp X (<span class="unit-label">mm</span>)</label><input type="number" id="coord-bx" step="1" value="438" /></div>
-              <div class="field"><label for="coord-by">Bar Clamp Y (<span class="unit-label">mm</span>)</label><input type="number" id="coord-by" step="1" value="608" /></div>
+              <div class="field"><label for="coord-sy">Saddle Rail Y (<span class="unit-label">mm</span>)</label><input type="number" id="coord-sy" step="1" value="544" /></div>
+              <div class="field"><label for="coord-bx">Bar Clamp X (<span class="unit-label">mm</span>)</label><input type="number" id="coord-bx" step="1" value="426" /></div>
+              <div class="field"><label for="coord-by">Bar Clamp Y (<span class="unit-label">mm</span>)</label><input type="number" id="coord-by" step="1" value="606" /></div>
               <div class="field"><label for="coord-h">Standing Height (<span class="unit-label">mm</span>)</label><input type="number" id="coord-h" step="1" value="1600" /></div>
               <div class="field"><label for="coord-ins">Barefoot Inseam (<span class="unit-label">mm</span>)</label><input type="number" id="coord-ins" step="1" value="686" /></div>
               <div class="field"><label for="coord-crank">Crank Length (mm)</label><input type="number" id="coord-crank" step="2.5" value="165" /></div>
@@ -340,7 +340,7 @@
               <div class="field"><label for="ae-c"><strong style="color:#2563EB;">C:</strong> Bar → Front Axle (<span class="unit-label">mm</span>)</label><input type="number" id="ae-c" value="584" /></div>
               <div class="field"><label for="ae-d"><strong style="color:#D97706;">D:</strong> BB → Front Axle (<span class="unit-label">mm</span>)</label><input type="number" id="ae-d" value="584" /></div>
               <div class="field"><label for="ae-e"><strong style="color:#7C3AED;">E:</strong> Front Axle → Saddle (<span class="unit-label">mm</span>)</label><input type="number" id="ae-e" value="876" /></div>
-              <div class="field"><label for="ae-bbdrop">BB Drop (<span class="unit-label">mm</span>, usually 68–75)</label><input type="number" id="ae-bbdrop" value="70" /></div>
+              <div class="field"><label for="ae-bbdrop">BB Drop (<span class="unit-label">mm</span>, usually 68–75)</label><input type="number" id="ae-bbdrop" value="72" /></div>
             </div>
             <div class="guide-check-msg" id="ae-msg"></div>
             <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
@@ -369,10 +369,10 @@
     </section>
 
     <!-- VIEW 2: CHECK HOW I FIT ON A TARGET BIKE -->
-    <section class="view-panel active" id="view-check" aria-label="Check fit on a target bike">
+    <section class="view-panel" id="view-check" aria-label="Check fit on a target bike">
       <div class="card" style="margin-bottom:16px;">
         <div class="field" style="max-width:360px; margin-bottom:10px;">
-          <label for="target-brand-select">Pick a Brand (24 brands · 65 models)</label>
+          <label for="target-brand-select" id="target-brand-label">Pick a Brand (24 brands · 140 models)</label>
           <select id="target-brand-select"></select>
         </div>
         <div class="example-chips" id="target-brand-models-strip" style="margin:0 0 12px;" aria-label="Models for selected brand"></div>
@@ -384,14 +384,15 @@
       <div id="target-fit-detail" style="display:flex; flex-direction:column; gap:16px;"></div>
     </section>
 
-    <!-- VIEW 3: COMPARE ALL 65 FRAMES BY FIT -->
+    <!-- VIEW 3: COMPARE ALL ROAD FRAMES BY FIT -->
     <section class="view-panel" id="view-all" aria-label="Compare all road frames by fit">
       <div class="card" style="margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
         <div>
-          <h2 style="margin:0;">All 65 Road Frames Ranked Purely by Fit</h2>
-          <p class="small muted" style="margin:2px 0 0;">Best fitting size for your body &amp; current position across 24 brands. Tap any bike for full 3D comparison &amp; math.</p>
+          <h2 style="margin:0;" id="all-frames-heading">All 140 Road Frames Ranked Purely by Fit</h2>
+          <p class="small muted" style="margin:2px 0 0;" id="all-frames-sub">Best fitting size for your body &amp; current position across 24 brands. Tap any bike for full 3D comparison &amp; math.</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="search" id="all-search-filter" placeholder="Search brand or model (e.g. AD8, RS7)..." style="width:auto; min-width:210px;" />
           <select id="all-brand-filter" style="width:auto; min-width:165px;">
             <option value="">All 24 brands</option>
           </select>
@@ -410,17 +411,17 @@
 
   <!-- Mobile Bottom Nav (3 focused tabs) -->
   <nav class="mobile-nav" style="grid-template-columns:repeat(3,1fr);" aria-label="Mobile navigation">
-    <button type="button" data-view="fit">
+    <button type="button" class="active" data-view="fit">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
       <span>My Fit</span>
     </button>
-    <button type="button" class="active" data-view="check">
+    <button type="button" data-view="check">
       <svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
       <span>Check Bike</span>
     </button>
     <button type="button" data-view="all">
       <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      <span>All 65 Bikes</span>
+      <span id="nav-all-mobile">All 140 Bikes</span>
     </button>
   </nav>
 
