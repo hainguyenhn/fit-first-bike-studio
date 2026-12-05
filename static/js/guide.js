@@ -164,8 +164,8 @@ export const GUIDE_STEPS = [
         <rect x="392" y="104" width="136" height="22" rx="11" fill="#FFF7ED" stroke="#D94826" stroke-width="1.3"/>
         <text x="460" y="118.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Size sticker here</text>
         <!-- Secondary tip badge -->
-        <rect x="160" y="10" width="218" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
-        <text x="269" y="23.5" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Check seat tube, underside of top tube, or receipt</text>
+        <rect x="132" y="4" width="276" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+        <text x="270" y="17.5" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Check seat tube, top tube, or purchase receipt</text>
       </svg>
     `,
   },
