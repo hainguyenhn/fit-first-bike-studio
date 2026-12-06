@@ -1,7 +1,7 @@
 """
 Expanded verified road bike catalog (+72 models across 23 brands).
 Combined with data/bikes.py and data/extra_bikes.py (+3 new XDS X-Lab models),
-this expands the Fit-First Bike Studio catalog from 65 -> 140 verified road models
+this expands the Fit-First Bike Studio catalog from 65 -> 142 verified road models
 across all 24 major road bike brands.
 
 Every frame geometry table is transcribed from manufacturer geometry charts and
@@ -576,7 +576,7 @@ def build_expanded_models(make_model: Callable[..., Dict[str, Any]], standard_co
         ),
 
         # =====================================================================
-        # CERVÉLO (+2 -> 7 models total)
+        # CERVÉLO (+2 -> 9 models total)
         # =====================================================================
         make_model(
             model_id="cervelo-r5-2027",
@@ -584,24 +584,24 @@ def build_expanded_models(make_model: Callable[..., Dict[str, Any]], standard_co
             model="R5 (Gen 5 / 2026+)",
             years=[2026, 2027],
             category="climbing",
-            brand_category_label="Next-Gen Grand Tour Climber",
+            brand_category_label="Next-Gen Grand Tour Climber (5.97 kg)",
             brake_type="disc",
             max_tire_mm=34,
             msrp_usd=9500,
-            used_price_min=6500,
-            used_price_max=8200,
-            source_url="https://bikeviewer.com/bikes/cervelo/r5-2027",
-            cockpit=_cp("semi-integrated", "Cervélo ST31 / HB18 Cockpit", [70, 80, 90, 100, 110, 120, 130], [-8], 10.0, 40.0, 40, "D-steerer semi-integrated or one-piece climbing cockpit."),
-            seatpost=_post((0, 15), "proprietary-d", "Cervélo SP24 D-shaped carbon seatpost."),
+            used_price_min=6800,
+            used_price_max=8800,
+            source_url="https://www.cervelo.com/collections/r5",
+            cockpit=_cp("integrated", "Cervélo HB18 One-Piece Carbon Barstem", [80, 90, 100, 110, 120, 130, 140, 150], [-8], 10.0, 38.0, 40, "HB18 one-piece climbing cockpit (-8°, 80–150 mm lengths, max 40 mm spacers; free dealer swap)."),
+            seatpost=_post((0, 15), "proprietary-d", "Cervélo SP33 carbon post (0 mm stock on 48–56, 15 mm stock on 58–61)."),
             sizes=[
-                _s("48", 500, 369, 70.6, 75, 74.0, 433, 422.5, 80, 57.5, wb=993),
-                _s("51", 525, 377, 71.1, 99, 74.0, 471, 422.5, 80, 54.5, wb=1002),
-                _s("54", 550, 386, 71.6, 122, 73.0, 499, 422.5, 80, 51.5, wb=1011),
-                _s("56", 575, 395, 71.6, 148, 73.0, 519, 422.5, 80, 51.5, wb=1029),
-                _s("58", 600, 404, 71.6, 177, 73.0, 542, 422.5, 78, 51.5, wb=1047),
-                _s("61", 625, 413, 71.6, 203, 73.0, 568, 422.5, 78, 51.5, wb=1064),
+                _s("48", 496.1, 368.7, 71.0, 89.6, 74.5, 425, 410, 76.5, 57.5, wb=976.8, fc=579.1, standover=700, stem=80, bar=360, crank=165.0, trail=57.3),
+                _s("51", 520.2, 376.5, 72.0, 109.3, 74.0, 456, 410, 76.5, 51.5, wb=977.6, fc=579.9, standover=731, stem=90, bar=380, crank=165.0, trail=57.3),
+                _s("54", 544.6, 383.3, 73.0, 132.0, 73.5, 480, 410, 74.0, 45.5, wb=978.0, fc=579.5, standover=757, stem=100, bar=400, crank=170.0, trail=57.3),
+                _s("56", 567.5, 391.1, 73.0, 156.0, 73.0, 503, 410, 74.0, 45.5, wb=992.8, fc=594.2, standover=779, stem=100, bar=400, crank=170.0, trail=57.3),
+                _s("58", 590.7, 400.3, 73.0, 182.8, 73.0, 524, 410, 71.5, 45.5, wb=1010.3, fc=610.8, standover=803, stem=110, bar=400, crank=172.5, trail=57.3),
+                _s("61", 610.7, 408.3, 73.0, 203.7, 73.0, 543, 410, 71.5, 45.5, wb=1024.5, fc=624.8, standover=822, stem=120, bar=400, crank=172.5, trail=57.3),
             ],
-            notes="Latest-generation Cervélo R5 with ultra-low 80 mm BB drop and calmer 71.6° descending geometry.",
+            notes="2026+ Gen 5 Cervélo R5 (5.97 kg) with HB18 one-piece cockpit, steeper small-size STA, and 2 mm lower BB (official cervelo.com geometry).",
         ),
         make_model(
             model_id="cervelo-r5-mk3",
@@ -1698,19 +1698,19 @@ def build_expanded_models(make_model: Callable[..., Dict[str, Any]], standard_co
             msrp_usd=1699,
             used_price_min=950,
             used_price_max=1400,
-            source_url="https://www.bikelens.app/bikes/trek/domane-al-2-gen-4",
+            source_url="https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/domane/domane-al/domane-al-4-gen-4/p/41607/",
             cockpit=_cp("semi-integrated", "Bontrager Comp / RCS Stem", [70, 80, 90, 100, 110, 120], [-7, 7], 14.0, 40.0, 40, "Flippable ±7° stem with under-stem routing."),
             seatpost=_post((0, 8, 20), "standard-27.2", "Standard 27.2 mm round seatpost."),
             sizes=[
-                _s("44", 510, 360, 70.3, 95, 74.6, 390, 420, 80, 53, wb=983, fc=576, standover=657, trail=66),
-                _s("49", 540, 368, 70.8, 123, 74.6, 440, 425, 80, 52, wb=1001, fc=589, standover=717, trail=66),
-                _s("52", 561, 371, 71.3, 145, 74.2, 475, 420, 80, 54, wb=1003, fc=596, standover=735, trail=59),
-                _s("54", 575, 374, 71.3, 160, 73.7, 500, 420, 80, 53, wb=1010, fc=603, standover=754, trail=59),
-                _s("56", 591, 377, 71.9, 175, 73.3, 525, 420, 78, 58, wb=1018, fc=610, standover=776, trail=61),
-                _s("58", 611, 380, 72.0, 195, 73.0, 548, 425, 78, 49, wb=1022, fc=609, standover=796, trail=60),
-                _s("61", 646, 385, 72.1, 235, 72.7, 576, 425, 75, 48, wb=1038, fc=624, standover=842, trail=63),
+                _s("44", 510, 360, 70.3, 95, 74.6, 390, 420, 80, 53, wb=983, fc=576, standover=657, stem=70, bar=380, crank=165.0, trail=66),
+                _s("49", 540, 368, 70.8, 123, 74.6, 440, 425, 80, 53, wb=1001, fc=589, standover=717, stem=80, bar=380, crank=170.0, trail=66),
+                _s("52", 561, 371, 71.3, 145, 74.2, 475, 420, 80, 53, wb=1003, fc=596, standover=735, stem=90, bar=400, crank=170.0, trail=59),
+                _s("54", 575, 374, 71.3, 160, 73.7, 500, 420, 80, 53, wb=1010, fc=603, standover=754, stem=90, bar=420, crank=172.5, trail=59),
+                _s("56", 591, 377, 71.9, 175, 73.3, 525, 420, 78, 48, wb=1018, fc=610, standover=776, stem=100, bar=420, crank=172.5, trail=61),
+                _s("58", 611, 380, 72.0, 195, 73.0, 548, 425, 78, 48, wb=1022, fc=609, standover=796, stem=100, bar=440, crank=175.0, trail=60),
+                _s("61", 646, 385, 72.1, 235, 72.7, 576, 425, 75, 48, wb=1038, fc=624, standover=842, stem=110, bar=440, crank=175.0, trail=63),
             ],
-            notes="Best-selling aluminum endurance road bike with super-low 657 mm standover in size 44 and 38 mm clearance.",
+            notes="Best-selling aluminum endurance road bike with super-low 657 mm standover in size 44 and 38 mm clearance (official trekbikes.com geometry).",
         ),
         make_model(
             model_id="trek-emonda-alr",

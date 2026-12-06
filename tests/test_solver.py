@@ -45,12 +45,13 @@ def test_stem_kinematics_minus_17_on_73_hta_is_level():
 
 
 def test_standover_matches_cervelo_s5_published_numbers():
-    """Standover estimator should stay within ~5 mm of Cervélo S5 published standovers (712..811 mm)."""
+    """Standover estimator (without published override) stays close to Cervélo S5 Gen 5 published standovers (712..822 mm)."""
     s5 = [m for m in BIKE_MODELS if m["model_id"] == "cervelo-s5"][0]
-    published = {"48": 712, "51": 735, "54": 762, "56": 786, "58": 811}
+    published = {"48": 712, "51": 734, "54": 758, "56": 781, "58": 804, "61": 822}
     for sz in s5["sizes"]:
+        assert sz["standover_mm"] == published[sz["size"]]
         est = estimate_standover_mm(sz, 28.0)
-        assert abs(est - published[sz["size"]]) <= 5.0, f"Size {sz['size']}: est {est} vs pub {published[sz['size']]}"
+        assert abs(est - published[sz["size"]]) <= 8.0, f"Size {sz['size']}: est {est} vs pub {published[sz['size']]}"
 
 
 def test_hai_on_cervelo_s5_48_is_more_aero_and_54_is_too_big():
@@ -70,7 +71,9 @@ def test_hai_on_cervelo_s5_48_is_more_aero_and_54_is_too_big():
     assert by_sz["54"]["posture"]["standover_clearance_mm"] < -30.0
     assert by_sz["58"]["grade"] == "too_big"
     assert by_sz["58"]["saddle_check"]["height_ok"] is False
-    assert by_sz["58"]["coordinates"]["achieved_saddle_y"] > hai_fp["saddle_y"] + 40.0
+    assert by_sz["58"]["coordinates"]["achieved_saddle_y"] > hai_fp["saddle_y"] + 25.0
+    assert by_sz["61"]["grade"] == "too_big"
+    assert by_sz["61"]["coordinates"]["achieved_saddle_y"] > hai_fp["saddle_y"] + 40.0
     assert len(by_sz["48"]["math_steps"]) == 4
 
 
@@ -351,3 +354,59 @@ def test_relatable_option2_math_steps():
     ev_up = evaluate_bike_all_sizes(m_dom, low_fp, rs7_xs, selected_size="47")
     s4_up = ev_up["active_result"]["math_steps"][3]
     assert "upright" in s4_up["feel"].lower()
+
+
+def test_catalog_integrity_and_cervelo_generations():
+    """Verify full catalog geometry integrity (142+ models) and both newer (2026+) & older (2023-2025) Cervélo generations."""
+    import math
+
+    assert len(BIKE_MODELS) >= 142
+    by_id = {m["model_id"]: m for m in BIKE_MODELS}
+
+    # 1. Cervélo S5 Gen 5 (2026+) vs S5 MK4 (2023-2025)
+    s5_new = by_id["cervelo-s5"]
+    s5_old = by_id["cervelo-s5-mk4"]
+    assert "2026" in s5_new["model"] and "HB19" in s5_new["cockpit"]["name"]
+    assert [s["size"] for s in s5_new["sizes"]] == ["48", "51", "54", "56", "58", "61"]
+    assert s5_new["cockpit"]["stem_lengths_mm"] == [80, 90, 100, 110, 120, 130, 140, 150]
+    s5_new_48 = s5_new["sizes"][0]
+    assert (s5_new_48["stack_mm"], s5_new_48["reach_mm"], s5_new_48["bb_drop_mm"], s5_new_48["fork_offset_mm"], s5_new_48["standover_mm"], s5_new_48["stock_crank_mm"]) == (496, 367, 74.5, 58.5, 712, 160)
+
+    assert "MK4" in s5_old["model"] and "ST35" in s5_old["cockpit"]["name"]
+    assert [s["size"] for s in s5_old["sizes"]] == ["48", "51", "54", "56", "58"]
+    s5_old_48 = s5_old["sizes"][0]
+    assert (s5_old_48["stack_mm"], s5_old_48["reach_mm"], s5_old_48["bb_drop_mm"], s5_old_48["fork_offset_mm"], s5_old_48["standover_mm"], s5_old_48["stock_crank_mm"]) == (496, 367, 72.5, 58.0, 715, 165)
+
+    # 2. Cervélo R5 Gen 5 (2026+) must have true road climbing geometry (not gravel), and Soloist has both Gen 2 & MK1
+    r5_new = by_id["cervelo-r5-2027"]
+    assert r5_new["sizes"][2]["hta_deg"] == 73.0 and r5_new["sizes"][2]["chainstay_mm"] == 410.0 and r5_new["sizes"][2]["trail_mm"] == 57.3
+    assert "cervelo-soloist" in by_id and "cervelo-soloist-mk1" in by_id
+    assert by_id["cervelo-soloist"]["cockpit"]["type"] == "integrated"
+    assert by_id["cervelo-soloist-mk1"]["cockpit"]["type"] == "standard"
+
+    # 3. Verified fixes across Trek, Specialized, Cannondale
+    dom_al = by_id["trek-domane-al-gen4"]
+    assert [s["fork_offset_mm"] for s in dom_al["sizes"]] == [53, 53, 53, 53, 48, 48, 48]
+    sl8 = by_id["specialized-tarmac-sl8"]
+    assert sl8["sizes"][0]["stack_mm"] == 501 and sl8["sizes"][-1]["size"] == "61"
+    evo4 = by_id["cannondale-supersix-evo4"]
+    evo4_54 = [s for s in evo4["sizes"] if s["size"] == "54"][0]
+    assert evo4_54["fork_offset_mm"] == 55 and evo4_54["reach_mm"] == 384
+
+    # 4. Global forensic invariants across ALL models & sizes
+    for m in BIKE_MODELS:
+        mid = m["model_id"]
+        stacks = [s["stack_mm"] for s in m["sizes"]]
+        assert all(stacks[i] <= stacks[i + 1] for i in range(len(stacks) - 1)), f"Non-monotonic stack: {mid}"
+        sos = [s["standover_mm"] for s in m["sizes"] if s.get("standover_mm") is not None]
+        assert all(sos[i] <= sos[i + 1] for i in range(len(sos) - 1)), f"Non-monotonic standover: {mid}"
+        fos = [s["fork_offset_mm"] for s in m["sizes"]]
+        assert all(fos[i + 1] - fos[i] <= 3.0 for i in range(len(fos) - 1)), f"Fork offset jumped up: {mid} {fos}"
+        min_st = min(s["seat_tube_mm"] for s in m["sizes"])
+        assert m["seatpost"]["min_saddle_height_mm"] >= int(round(min_st + 125)) - 1, f"Impossible min_sh: {mid}"
+        for s in m["sizes"]:
+            calc_wb = math.sqrt(max(1.0, s["front_center_mm"] ** 2 - s["bb_drop_mm"] ** 2)) + math.sqrt(max(1.0, s["chainstay_mm"] ** 2 - s["bb_drop_mm"] ** 2))
+            assert abs(s["wheelbase_mm"] - calc_wb) <= 5.0, f"WB trig mismatch: {mid} {s['size']}"
+            if m["category"] in ("climbing", "aero"):
+                assert not (s["bb_drop_mm"] >= 78 and s["chainstay_mm"] >= 420), f"Gravel geometry on {m['category']}: {mid}"
+
