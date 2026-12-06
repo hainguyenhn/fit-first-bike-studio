@@ -65,10 +65,10 @@
         </p>
       </div>
 
-      <div class="flex gap-1.5 overflow-x-auto tab-scroll pb-1">
-        <button type="button" data-fmode="guide" class="fmode-btn px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap cursor-pointer">1. Guided Measuring Flow</button>
-        <button type="button" data-fmode="coords" class="fmode-btn px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap cursor-pointer">2. Fitter X / Y Coordinates</button>
-        <button type="button" data-fmode="ae" class="fmode-btn px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap cursor-pointer">3. Point-to-Point Tape (A–E)</button>
+      <div class="flex flex-wrap gap-1.5 pb-1">
+        <button type="button" data-fmode="guide" data-i18n="modeGuide" class="fmode-btn px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap cursor-pointer">1. Guided Measuring Flow</button>
+        <button type="button" data-fmode="coords" data-i18n="modeCoords" class="fmode-btn px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap cursor-pointer">2. Fitter X / Y Coordinates</button>
+        <button type="button" data-fmode="ae" data-i18n="modeAE" class="fmode-btn px-3 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap cursor-pointer">3. Point-to-Point Tape (A–E)</button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -81,23 +81,23 @@
               <span id="guide-plain" class="text-xs text-[var(--muted-foreground)] truncate"></span>
             </div>
             <h2 id="guide-title" class="text-base sm:text-lg font-bold m-0"></h2>
-            <div id="guide-svg-box" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2 flex justify-center"></div>
+            <div id="guide-svg-box" class="bg-[#F8FAFC] text-[#14171A] border border-[var(--border)] rounded-xl p-2 flex justify-center"></div>
             <p id="guide-tip" class="text-xs text-[var(--muted-foreground)] m-0"></p>
             <div id="guide-fields"></div>
             <div id="guide-check" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
             <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
-              <button type="button" id="guide-prev" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">← Back</button>
+              <button type="button" id="guide-prev" data-i18n="btnBack" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">← Back</button>
               <button type="button" id="guide-next" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Next Step →</button>
             </div>
           </div>
 
           <!-- Fitter X/Y -->
           <div id="fpanel-coords" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-            <h2 class="text-base font-bold m-0">Direct Fitter X / Y Coordinates</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">Use numbers from a pro bike fit sheet (Retül / GURU / IDMatch), or measure against a flat wall from the crank center <b>(0, 0)</b>.</p>
+            <h2 class="text-base font-bold m-0" data-i18n="xyTitle">Direct Fitter X / Y Coordinates</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0" data-i18n-html="xyIntro">Use numbers from a pro bike fit sheet (Retül / GURU / IDMatch), or measure against a flat wall from the crank center <b>(0, 0)</b>.</p>
 
             <!-- Labeled X/Y Coordinate Road Bike Diagram -->
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="bg-[#F8FAFC] text-[#14171A] border border-[var(--border)] rounded-xl p-3">
               <svg viewBox="0 0 540 276" class="w-full max-w-xl mx-auto block" role="img" aria-label="Technical road bicycle diagram showing BB origin (0,0), Saddle Rail (-X, +Y), and Handlebar Clamp (+X, +Y)">
                 <defs>
                   <marker id="xy-arr-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#137A48"/></marker>
@@ -176,58 +176,58 @@
 
                 <line x1="205" y1="25" x2="242" y2="25" stroke="#137A48" stroke-width="2.2" marker-start="url(#xy-arr-g)" marker-end="url(#xy-arr-g)"/>
                 <rect x="122" y="8" width="76" height="19" rx="9.5" fill="#ECFDF5" stroke="#137A48" stroke-width="1.2"/>
-                <text x="160" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48">Saddle X (−)</text>
+                <text x="160" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48" data-i18n="svgSadX">Saddle X (−)</text>
 
                 <line x1="44" y1="57" x2="44" y2="187" stroke="#137A48" stroke-width="2.2" marker-start="url(#xy-arr-g)" marker-end="url(#xy-arr-g)"/>
                 <rect x="4" y="112" width="80" height="20" rx="10" fill="#ECFDF5" stroke="#137A48" stroke-width="1.2"/>
-                <text x="44" y="125.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48">Saddle Y (+)</text>
+                <text x="44" y="125.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48" data-i18n="svgSadY">Saddle Y (+)</text>
 
                 <line x1="247" y1="25" x2="351" y2="25" stroke="#D94826" stroke-width="2.2" marker-start="url(#xy-arr-r)" marker-end="url(#xy-arr-r)"/>
                 <rect x="268" y="3" width="64" height="18" rx="9" fill="#FFF7ED" stroke="#D94826" stroke-width="1.2"/>
-                <text x="300" y="15.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Bar X (+)</text>
+                <text x="300" y="15.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826" data-i18n="svgBarX">Bar X (+)</text>
 
                 <line x1="494" y1="54" x2="494" y2="187" stroke="#D94826" stroke-width="2.2" marker-start="url(#xy-arr-r)" marker-end="url(#xy-arr-r)"/>
                 <rect x="458" y="112" width="72" height="20" rx="10" fill="#FFF7ED" stroke="#D94826" stroke-width="1.2"/>
-                <text x="494" y="125.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Bar Y (+)</text>
+                <text x="494" y="125.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826" data-i18n="svgBarY">Bar Y (+)</text>
 
                 <circle cx="244" cy="190" r="6" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
                 <circle cx="203" cy="54" r="5.5" fill="#137A48" stroke="#FFFFFF" stroke-width="2"/>
                 <circle cx="354" cy="51" r="5.5" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
 
                 <line x1="244" y1="196" x2="244" y2="250" stroke="#14171A" stroke-width="1.5"/>
-                <rect x="176" y="250" width="136" height="20" rx="10" fill="#14171A"/>
-                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">BB Origin (0, 0) · Crank</text>
+                <rect x="166" y="250" width="156" height="20" rx="10" fill="#14171A"/>
+                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF" data-i18n="svgBBOrigin">BB Origin (0, 0) · Crank</text>
               </svg>
-              <ol class="text-xs text-[var(--muted-foreground)] mt-2 mb-0 pl-4 space-y-0.5">
-                <li><b>BB Origin (0, 0):</b> Center of the crank bolt where the chainring mounts.</li>
-                <li><b style="color:#137A48;">Saddle X / Y:</b> Measure to the <b>center of the saddle rail clamp</b> under the seat (X is negative behind BB; Y is vertical height above BB).</li>
-                <li><b style="color:#D94826;">Bar X / Y:</b> Measure to the <b>center of the handlebar clamp</b> inside the stem faceplate (X forward of BB, Y above BB).</li>
+              <ol class="text-xs text-[#475569] mt-2 mb-0 pl-4 space-y-0.5">
+                <li data-i18n-html="xyLi1"><b>BB Origin (0, 0):</b> Center of the crank bolt where the chainring mounts.</li>
+                <li data-i18n-html="xyLi2"><b style="color:#137A48;">Saddle X / Y:</b> Measure to the <b>center of the saddle rail clamp</b> under the seat (X is negative behind BB; Y is vertical height above BB).</li>
+                <li data-i18n-html="xyLi3"><b style="color:#D94826;">Bar X / Y:</b> Measure to the <b>center of the handlebar clamp</b> inside the stem faceplate (X forward of BB, Y above BB).</li>
               </ol>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1"><span class="font-semibold block">Saddle Rail X (<span class="u-lbl">mm</span>)</span><input id="c-sx" type="number" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Saddle Rail Y (<span class="u-lbl">mm</span>)</span><input id="c-sy" type="number" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Bar Clamp X (<span class="u-lbl">mm</span>)</span><input id="c-bx" type="number" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Bar Clamp Y (<span class="u-lbl">mm</span>)</span><input id="c-by" type="number" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Height (<span class="u-lbl">mm</span>)</span><input id="c-h" type="number" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Inseam (<span class="u-lbl">mm</span>)</span><input id="c-ins" type="number" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Crank Length (mm)</span><input id="c-crank" type="number" step="2.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">Shoe Size (US) <span class="text-[var(--muted-foreground)] font-normal">(toe overlap)</span></span><input id="c-shoe" type="number" step="0.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblSadX">Saddle Rail X</span> (<span class="u-lbl">mm</span>)</span><input id="c-sx" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblSadY">Saddle Rail Y</span> (<span class="u-lbl">mm</span>)</span><input id="c-sy" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblBarX">Bar Clamp X</span> (<span class="u-lbl">mm</span>)</span><input id="c-bx" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblBarY">Bar Clamp Y</span> (<span class="u-lbl">mm</span>)</span><input id="c-by" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblHeight">Height</span> (<span class="u-lbl">mm</span>)</span><input id="c-h" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblInseam">Inseam</span> (<span class="u-lbl">mm</span>)</span><input id="c-ins" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block" data-i18n="lblCrank">Crank Length (mm)</span><input id="c-crank" type="number" step="2.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblShoe">Shoe Size (US)</span> <span class="text-[var(--muted-foreground)] font-normal" data-i18n="hintToe">(toe overlap)</span></span><input id="c-shoe" type="number" step="0.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btn-apply-coords" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Update Fit &amp; Preview</button>
-              <button type="button" id="btn-coords-go" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
+              <button type="button" id="btn-apply-coords" data-i18n="btnUpdateFit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Update Fit &amp; Preview</button>
+              <button type="button" id="btn-coords-go" data-i18n="btnCheckTarget" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
             </div>
           </div>
 
           <!-- Colnago A-E -->
           <div id="fpanel-ae" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-            <h2 class="text-base font-bold m-0">Point-to-Point Tape Method (A–E)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">Don't know your current frame's geometry? Measure these 5 straight-line distances with a tape measure and we'll triangulate your exact X/Y coordinates.</p>
+            <h2 class="text-base font-bold m-0" data-i18n="aeTitle">Point-to-Point Tape Method (A–E)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0" data-i18n="aeIntro">Don't know your current frame's geometry? Measure these 5 straight-line distances with a tape measure and we'll triangulate your exact X/Y coordinates.</p>
 
             <!-- Labeled A-E Triangulation Road Bike Diagram -->
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="bg-[#F8FAFC] text-[#14171A] border border-[var(--border)] rounded-xl p-3">
               <svg viewBox="0 0 540 276" class="w-full max-w-xl mx-auto block" role="img" aria-label="Technical road bicycle diagram showing A-E point-to-point tape measurements between BB, Saddle Rail Clamp, Bar Clamp, and Front Axle">
                 <line x1="60" y1="244" x2="468" y2="244" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
 
@@ -302,39 +302,39 @@
 
                 <line x1="154" y1="22" x2="198" y2="50" stroke="#137A48" stroke-width="1.3"/>
                 <rect x="64" y="6" width="112" height="20" rx="10" fill="#ECFDF5" stroke="#137A48" stroke-width="1.2"/>
-                <text x="120" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48">Saddle Rail Clamp</text>
+                <text x="120" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#137A48" data-i18n="svgSadRail">Saddle Rail Clamp</text>
 
                 <line x1="406" y1="22" x2="359" y2="48" stroke="#D94826" stroke-width="1.3"/>
                 <rect x="364" y="6" width="112" height="20" rx="10" fill="#FFF7ED" stroke="#D94826" stroke-width="1.2"/>
-                <text x="420" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826">Bar Clamp Center</text>
+                <text x="420" y="19.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#D94826" data-i18n="svgBarClamp">Bar Clamp Center</text>
 
                 <line x1="454" y1="174" x2="387" y2="174" stroke="#2563EB" stroke-width="1.3"/>
-                <rect x="454" y="164" width="76" height="20" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
-                <text x="492" y="177.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563EB">Front Axle</text>
+                <rect x="448" y="164" width="88" height="20" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+                <text x="492" y="177.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563EB" data-i18n="svgFrontAxle">Front Axle</text>
 
                 <line x1="244" y1="196" x2="244" y2="250" stroke="#14171A" stroke-width="1.3"/>
                 <rect x="164" y="250" width="160" height="20" rx="10" fill="#14171A"/>
-                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">BB Center (Drop ~70mm)</text>
+                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF" data-i18n="svgBBCenter">BB Center (Drop ~70mm)</text>
               </svg>
-              <ol class="text-xs text-[var(--muted-foreground)] mt-2 mb-0 pl-4 space-y-0.5">
-                <li><b>Measure in millimeters (mm)</b>, not rounded inches — 1 inch of rounding adds ~25 mm of error.</li>
-                <li><b>Measure center-to-center:</b> use the middle of the <b>saddle rail clamp</b> (not the top of the saddle), the center of the crank bolt, the center of the bar clamp, and the center of the front wheel axle.</li>
-                <li><b>Keep handlebars straight</b> (wheel aligned forward) and have a friend hold the zero end of the tape steady.</li>
+              <ol class="text-xs text-[#475569] mt-2 mb-0 pl-4 space-y-0.5">
+                <li data-i18n-html="aeLi1"><b>Measure in millimeters (mm)</b>, not rounded inches — 1 inch of rounding adds ~25 mm of error.</li>
+                <li data-i18n-html="aeLi2"><b>Measure center-to-center:</b> use the middle of the <b>saddle rail clamp</b> (not the top of the saddle), the center of the crank bolt, the center of the bar clamp, and the center of the front wheel axle.</li>
+                <li data-i18n-html="aeLi3"><b>Keep handlebars straight</b> (wheel aligned forward) and have a friend hold the zero end of the tape steady.</li>
               </ol>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#137A48;">A:</b> BB → Saddle Rail (<span class="u-lbl">mm</span>)</span><input id="ae-a" type="number" value="610" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D94826;">B:</b> Saddle Rail → Bar (<span class="u-lbl">mm</span>)</span><input id="ae-b" type="number" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#2563EB;">C:</b> Bar → Front Axle (<span class="u-lbl">mm</span>)</span><input id="ae-c" type="number" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D97706;">D:</b> BB → Front Axle (<span class="u-lbl">mm</span>)</span><input id="ae-d" type="number" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#7C3AED;">E:</b> Front Axle → Saddle (<span class="u-lbl">mm</span>)</span><input id="ae-e" type="number" value="876" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block">BB Drop (<span class="u-lbl">mm</span>, usually 68–75)</span><input id="ae-drop" type="number" value="72" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#137A48;">A:</b> <span data-i18n="aeLblA">BB → Saddle Rail</span> (<span class="u-lbl">mm</span>)</span><input id="ae-a" type="number" step="any" value="610" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D94826;">B:</b> <span data-i18n="aeLblB">Saddle Rail → Bar</span> (<span class="u-lbl">mm</span>)</span><input id="ae-b" type="number" step="any" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#2563EB;">C:</b> <span data-i18n="aeLblC">Bar → Front Axle</span> (<span class="u-lbl">mm</span>)</span><input id="ae-c" type="number" step="any" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D97706;">D:</b> <span data-i18n="aeLblD">BB → Front Axle</span> (<span class="u-lbl">mm</span>)</span><input id="ae-d" type="number" step="any" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#7C3AED;">E:</b> <span data-i18n="aeLblE">Front Axle → Saddle</span> (<span class="u-lbl">mm</span>)</span><input id="ae-e" type="number" step="any" value="876" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="aeLblDrop">BB Drop</span> (<span class="u-lbl">mm</span>, <span data-i18n="aeDropHint">usually 68–75</span>)</span><input id="ae-drop" type="number" step="any" value="72" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
             </div>
             <div id="ae-msg" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btn-solve-ae" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Solve A–E Coordinates</button>
-              <button type="button" id="btn-ae-go" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
+              <button type="button" id="btn-solve-ae" data-i18n="btnSolveAE" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Solve A–E Coordinates</button>
+              <button type="button" id="btn-ae-go" data-i18n="btnCheckTarget" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
             </div>
           </div>
         </div>
@@ -342,18 +342,18 @@
         <!-- Right: Live 3D/2D Current Bike Preview -->
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
           <div>
-            <h3 class="text-sm font-bold m-0">Your Current Position Preview</h3>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">Drag to orbit in 3D · Tap terms below to learn</p>
+            <h3 class="text-sm font-bold m-0" data-i18n="previewTitle">Your Current Position Preview</h3>
+            <p class="text-xs text-[var(--muted-foreground)] m-0" data-i18n="previewSub">Drag to orbit in 3D · Tap terms below to learn</p>
           </div>
           <div id="current-stage-host"></div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex flex-wrap gap-1">
-              <button type="button" data-term="stack" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Stack?</button>
-              <button type="button" data-term="reach" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Reach?</button>
-              <button type="button" data-term="standover" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Standover?</button>
-              <button type="button" data-term="spacers" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Spacers?</button>
+              <button type="button" data-term="stack" data-i18n="termStack" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Stack?</button>
+              <button type="button" data-term="reach" data-i18n="termReach" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Reach?</button>
+              <button type="button" data-term="standover" data-i18n="termStandover" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Standover?</button>
+              <button type="button" data-term="spacers" data-i18n="termSpacers" class="term-btn px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--link)] cursor-pointer">Spacers?</button>
             </div>
-            <button type="button" id="btn-preview-check" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
+            <button type="button" id="btn-preview-check" data-i18n="btnCheckTarget" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
           </div>
         </div>
       </div>
@@ -372,7 +372,7 @@
 
         <!-- All Sizes Selector Strip -->
         <div>
-          <div class="text-xs text-[var(--muted-foreground)] mb-1.5">Every size of this frame compared to your body &amp; current bike (tap any size to inspect):</div>
+          <div class="text-xs text-[var(--muted-foreground)] mb-1.5" data-i18n="sizeStripIntro">Every size of this frame compared to your body &amp; current bike (tap any size to inspect):</div>
           <div id="size-cards-strip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
         </div>
       </div>
@@ -391,16 +391,16 @@
           <p id="all-frames-sub" class="text-xs text-[var(--muted-foreground)] m-0">Shows the best size for your body &amp; position across 24 brands. Tap any card for full 3D comparison &amp; math.</p>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
-          <input id="all-search-filter" type="search" placeholder="Search brand or model (e.g. AD8, RS7)..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold min-w-[205px]" />
+          <input id="all-search-filter" type="search" data-i18n-ph="searchPh" placeholder="Search brand or model (e.g. AD8, RS7)..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold min-w-[205px]" />
           <select id="all-brand-filter" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
             <option value="">All 24 brands</option>
           </select>
           <select id="all-cat-filter" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
-            <option value="">All road types</option>
-            <option value="aero">Aero Race</option>
-            <option value="all-round">All-Round Race</option>
-            <option value="climbing">Climbing</option>
-            <option value="endurance">Endurance</option>
+            <option value="" data-i18n="catAll">All road types</option>
+            <option value="aero" data-i18n="catAero">Aero Race</option>
+            <option value="all-round" data-i18n="catAllRound">All-Round Race</option>
+            <option value="climbing" data-i18n="catClimbing">Climbing</option>
+            <option value="endurance" data-i18n="catEndurance">Endurance</option>
           </select>
         </div>
       </div>
@@ -412,11 +412,11 @@
   <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-[var(--card)]/95 backdrop-blur border-t border-[var(--border)] grid grid-cols-3 h-16" aria-label="Mobile navigation">
     <button type="button" data-view="fit" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-semibold bg-transparent border-0 cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
-      <span>My Fit</span>
+      <span data-i18n="mnavFit">My Fit</span>
     </button>
     <button type="button" data-view="check" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-semibold bg-transparent border-0 cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
-      <span>Check Bike</span>
+      <span data-i18n="mnavCheck">Check Bike</span>
     </button>
     <button type="button" data-view="all" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-xs font-semibold bg-transparent border-0 cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -476,7 +476,7 @@
     ["cervelo-caledonia-5","Cervélo","Caledonia-5",2022,2025,"endurance","Aero Endurance Road","https://www.cervelo.com/en-US/bikes/caledonia-5",["semi-integrated",1,"Cervélo ST32 / ST31 Stem",[80,90,100,110,120],[-8],10.0,40.0,35],["proprietary-d",[0,15],540,820,22],[["48",505,360,70.5,99,74.5,76.5,581,415,53,80,165,444],["51",530,369,71.5,121,74,76.5,585,415,53,90,170,471],["54",555,378,72,146,73,74,592,415,50,100,172.5,496],["56",580,387,72,172,73,74,606,415,50,100,172.5,521],["58",605,396,72.5,196,73,71.5,616,415,50,110,175,545]]],
     ["colnago-c68-road","Colnago","C68 Road",2022,2025,"all-round","Italian Modular All-Round","https://www.colnago.com/en/products/c68-road",["integrated",1,"Colnago CC.01 Integrated Barstem",[80,90,100,110,120,130],[-6],10.0,38.0,35],["proprietary-d",[0,15],540,820,22],[["420s",514,371,70.6,118,75,72,577,408,47,80,165,420],["455s",530,376,71.4,132,74.5,72,579,408,47,90,170,455],["485s",550,384,72.1,150,73.9,72,586,408,47,100,170,485],["510s",569,390,72.8,168,73.3,72,591,408,43,110,172.5,510],["530s",588,396,73.2,187,73,72,598,408,43,110,172.5,530]]],
     ["colnago-v4","Colnago","V4",2024,2025,"all-round","All-Round Race","https://www.colnago.com/en/products/v4-bike",["semi-integrated",1,"Colnago SR10 Stem & R41 Bar",[80,90,100,110,120],[-6],12.0,40.0,35],["proprietary-d",[0,15],540,820,22],[["420s",506,372,70.6,106,75,72,576,408,47,80,165,420],["455s",522,377,71.5,121,74.5,72,578,408,47,90,170,455],["485s",542,384,72.2,139,73.8,72,585,408,47,100,170,485],["510s",560,390,72.8,156,73.2,72,591,408,43,110,172.5,510],["530s",579,397,73.2,175,72.9,72,599,408,43,110,172.5,530]]],
-    ["specialized-allez-sprint","Specialized","Allez Sprint",2022,2025,"aero","Alloy Crit & Aero Race","https://www.specialized.com/us/en/allez-sprint",["standard",1,"Standard 1-1/8\" Stem & Bar",[70,80,90,100,110,120,130],[-17,-10,-8,-6,6,10,17],10.0,40.0,40],["proprietary-aero",[0,20],540,820,22],[["44",506,366,70.5,99,75.5,74,574,410,47,75,165,419],["49",514,375,71.75,103,75.5,74,575,410,47,80,165,438],["52",527,380,72.5,115,74,74,576,410,47,90,170,462],["54",544,384,73,131,74,72,578,410,44,100,172.5,481],["56",565,395,73.5,152,73.5,72,591,410,44,100,172.5,502],["58",591,402,73.5,179,73,72,606,410,44,110,175,526]]],
+    ["specialized-allez-sprint","Specialized","Allez Sprint",2022,2025,"aero","Alloy Crit & Aero Race","https://www.specialized.com/us/en/allez-sprint",["standard",1,"Standard 1-1/8\" Stem & Bar",[70,75,80,90,100,110,120,130],[-17,-10,-8,-6,6,10,17],10.0,40.0,40],["proprietary-aero",[0,20],540,820,22],[["44",506,366,70.5,99,75.5,74,574,410,47,75,165,419],["49",514,375,71.75,103,75.5,74,575,410,47,80,165,438],["52",527,380,72.5,115,74,74,576,410,47,90,170,462],["54",544,384,73,131,74,72,578,410,44,100,172.5,481],["56",565,395,73.5,152,73.5,72,591,410,44,100,172.5,502],["58",591,402,73.5,179,73,72,606,410,44,110,175,526]]],
     ["trek-emonda-slr","Trek","Émonda SL / SLR",2021,2024,"climbing","Lightweight Climbing Race (H1.5)","https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/emonda/",["semi-integrated",1,"Bontrager Aeolus RSL / Pro Stem",[80,90,100,110,120],[-7,7],12.0,40.0,35],["proprietary-mast",[5,20],540,820,22],[["47",505,370,71.3,98,75.2,70,575,410,50,80,165,425],["50",516,377,72.1,108,74.6,70,575,410,45,80,165,453],["52",527,383,72.8,121,74.2,70,578,410,45,90,170,473],["54",541,386,73,134,73.7,70,583,410,45,90,172.5,496],["56",563,391,73.5,156,73.3,68,591,410,40,100,172.5,525],["58",596,396,73.8,191,73,68,601,410,40,100,175,553]]],
     ["trek-madone-gen7","Trek","Madone SLR Gen 7",2023,2024,"aero","IsoFlow Pure Aero","https://www.trekbikes.com/us/en_US/bikes/road-bikes/performance-road-bikes/madone/",["integrated",1,"Trek Madone Gen 7 One-Piece Barstem",[80,90,100,110,120],[-7],12.0,38.0,30],["proprietary-aero",[0,20],540,820,22],[["47",505,370,71.3,98,75.2,70,575,410,50,80,165,430],["50",516,377,72.1,108,74.6,70,575,410,45,80,165,455],["52",527,383,72.8,121,74.2,70,578,410,45,90,170,475],["54",541,386,73,134,73.7,70,583,410,45,90,172.5,498],["56",563,391,73.5,156,73.3,68,591,410,40,100,172.5,526]]],
     ["canyon-ultimate-cf-slx","Canyon","Ultimate CF SLX / CFR",2023,2025,"climbing","Lightweight All-Round Race","https://www.canyon.com/en-us/road-bikes/race-bikes/ultimate/",["integrated",1,"Canyon CP0018 Aerocockpit",[80,90,100,110,120],[-6],10.0,38.0,15],["proprietary-d",[0,20],540,820,22],[["2XS",500,372,70,92,73.5,73,579,410,46,80,165,432],["XS",520,378,71.1,108,73.5,73,582,410,46,90,170,462],["S",539,390,72.25,127,73.5,73,588,410,43,90,170,492],["M",560,393,73.25,148,73.5,73,590,410,43,100,172.5,522],["L",580,401,73.25,169,73.5,73,603,410,43,110,172.5,552]]],
@@ -510,7 +510,7 @@
     ["pinarello-dogma-x","Pinarello","Dogma X",2024,2026,"endurance","Flagship Endurance Superbike","https://pinarello.com/usa/en/bikes/road/endurance/dogma-x",["integrated",1,"MOST Talon Ultra Light TiCR",[80,90,100,110,120,130],[-8],10.0,40.0,40],["proprietary-aero",[0,20],540,820,22],[["430",524,349,70.5,112,75,72,574,422,47,80,165,430],["465",536,358,71,124,74.6,72,578,422,47,80,165,455],["500",549,372,71.6,136,74,72,586,422,47,90,170,480],["515",559,379,71.8,145,73.7,72,593,422,47,100,170,495],["530",568,381,72,150,73.4,72,595,422,43,100,172.5,510],["550",588,385,72.5,170,73.1,72,603,422,43,110,172.5,530]]],
     ["enve-melee","ENVE","Melee",2024,2026,"all-round","Aero All-Round Race","https://enve.com/products/melee",["semi-integrated",1,"ENVE SES AR / Aero One-Piece or Two-Piece Stem",[80,90,100,110,120,130],[-7],10.0,40.0,40],["proprietary-d",[0,20],540,820,22],[["47",502,368,70.5,96,74.5,73,577,415,55,80,165,421],["50",517,375,71.2,111,74,73,581,415,51,90,165,450],["52",533,381,72,127,73.5,73,583,415,47,90,170,472],["54",547,387,72.5,142,73.5,71,588,415,47,100,172.5,494],["56",565,393,73,160,73.2,71,591,415,43,100,172.5,514],["58",585,400,73.2,180,73,71,601,415,43,110,175,534]]],
     ["enve-fray","ENVE","Fray",2024,2026,"endurance","Fast All-Road Endurance","https://enve.com/products/fray",["semi-integrated",1,"ENVE SES AR / Aero Stem",[80,90,100,110,120],[-7],10.0,40.0,40],["proprietary-d",[0,20],540,820,22],[["47",524,366,70.5,118,74.5,74,582,418,55,80,165,430],["50",541,373,71.2,134,74,74,586,418,51,90,165,458],["52",557,379,71.8,150,73.5,74,590,418,47,90,170,480],["54",573,385,72.3,166,73.5,72,595,418,47,100,172.5,502],["56",591,391,72.8,184,73.2,72,601,418,43,100,172.5,522]]],
-    ["bmc-timemachine-road-02","BMC","Timemachine Road 02",2019,2023,"aero","Swiss Aero Road","https://bikeviewer.com/bikes/bmc/timemachine-road-02",["integrated",1,"BMC ICS Aero Cockpit",[90,100,110,120,130],[-15],10.0,40.0,35],["proprietary-aero",[0,15],540,830,25],[["48",505,370,70.5,109,74,69,573.1,405,42,80,165,524],["51",525,378,72,125,74,69,574.5,405,42,90,170,546],["54",545,386,72.5,144,74,69,584.2,405,42,100,170,567],["56",560,392,72.5,160,74,69,594.9,405,42,100,172.5,583],["61",605,410,72.5,207,74,69,626.8,405,42,120,175,629]]],
+    ["bmc-timemachine-road-02","BMC","Timemachine Road 02",2019,2023,"aero","Swiss Aero Road","https://bikeviewer.com/bikes/bmc/timemachine-road-02",["integrated",1,"BMC ICS Aero Cockpit",[80,90,100,110,120,130],[-15],10.0,40.0,35],["proprietary-aero",[0,15],540,830,25],[["48",505,370,70.5,109,74,69,573.1,405,42,80,165,524],["51",525,378,72,125,74,69,574.5,405,42,90,170,546],["54",545,386,72.5,144,74,69,584.2,405,42,100,170,567],["56",560,392,72.5,160,74,69,594.9,405,42,100,172.5,583],["61",605,410,72.5,207,74,69,626.8,405,42,120,175,629]]],
     ["bmc-roadmachine-01-2026","BMC","Roadmachine 01 (Gen 3)",2025,2026,"endurance","Modern Endurance Road (40 mm clearance)","https://bikeviewer.com/bikes/bmc/roadmachine-01-2026",["semi-integrated",1,"BMC ICS2 / ICS Carbon Evo",[80,90,100,110,120],[-12.5,0],12.0,40.0,40],["proprietary-d",[0,15],540,830,25],[["47",525,370,71.4,112,74.2,75,578.7,415,50,80,170,414],["51",550,379,71.4,138,74.2,75,596.6,415,50,90,172.5,461],["54",570,383,72.2,154,74.2,75,593.6,415,45,100,172.5,488],["56",595,388,72.2,181,74.2,75,606.5,415,45,100,175,508],["58",620,393,72.2,207,74.2,75,619.4,415,45,110,175,529],["61",645,398,72.2,233,74.2,75,632.3,415,45,110,175,550]]],
     ["bmc-roadmachine-x","BMC","Roadmachine X (All-Road)",2024,2026,"endurance","All-Road Endurance","https://bikeviewer.com/bikes/bmc/roadmachine-x-2024",["semi-integrated",1,"BMC RSM01 / ICS2 Stem",[80,90,100,110,120],[-12.5,-8,0,8],12.0,40.0,40],["proprietary-d",[0,15],540,830,25],[["47",525,370,71.4,112,74.2,75,578.7,415,50,80,170,414],["51",550,379,71.4,138,74.2,75,596.6,415,50,90,172.5,461],["54",570,383,72.2,154,74.2,75,593.6,415,45,100,172.5,488],["56",595,388,72.2,181,74.2,75,606.5,415,45,100,175,508],["58",620,393,72.2,207,74.2,75,619.4,415,45,110,175,529],["61",645,398,72.2,233,74.2,75,632.3,415,45,110,175,550]]],
     ["bmc-teammachine-slr-gen4","BMC","Teammachine SLR (Gen 4 / Gen 5)",2021,2026,"climbing","Swiss All-Round Climber","https://bikeviewer.com/bikes/bmc/teammachine",["semi-integrated",1,"BMC RSM01 / ICS2 Stem",[80,90,100,110,120,130],[-12.5,-8,0,8],10.0,40.0,40],["proprietary-d",[0,15],540,830,25],[["47",506,367,71.5,110,73.5,69,568.1,410,48,80,165,423],["51",530,377,71.5,130,73.5,69,585.9,410,48,90,170,468],["54",550,386,72.3,145,73.5,69,588.9,410,43,100,172.5,504],["56",565,392,72.3,165,73.5,69,599.8,410,43,100,172.5,524],["58",584,401,72.3,184,73.5,69,614.7,410,43,110,172.5,545],["61",608,409,72.3,210,73.5,69,629.6,410,43,120,175,574]]],
@@ -578,10 +578,10 @@
     ["van-rysel-ncr-cf","Van Rysel","NCR CF (All-Road)",2023,2026,"endurance","Neo Racer All-Road Carbon","https://bikeviewer.com/bikes/van-rysel/ncr-cf",["standard",1,"Standard 1-1/8\" Stem & Bar",[70,80,90,100,110,120,130],[-17,-10,-8,-6,6,10,17],10.0,40.0,40],["standard-27.2",[0,20],540,830,25],[["XXS",509.4,363.9,71,97,74,70,567.1,418,45,80,165,475],["XS",514.8,382.4,72,102,74,70,578.5,418,45,90,165,485],["S",529.1,386.2,73,117,73.5,70,577.9,418,45,100,170,505],["M",548.3,392.6,73,137,73.5,70,590.1,418,45,100,170,515],["L",572.2,396.5,73,162,73.5,70,601.2,418,45,110,172.5,535],["XL",596.1,402.8,73,187,73,70,614.7,418,45,110,175,555]]],
     ["wilier-granturismo-slr","Wilier Triestina","Granturismo SLR",2023,2026,"endurance","Actiflex 2.0 Flagship Endurance","https://bikeviewer.com/bikes/wilier/granturismo",["integrated",1,"Wilier 0-Bar Monocoque",[90,100,110,120,130],[-6],10.0,38.0,35],["proprietary-d",[0,15],540,830,25],[["S",555,377,71.8,138,74,72,590.7,415,48,90,172.5,470],["M",575,384,72.3,157,73.5,72,599.6,415,48,100,172.5,495],["L",596,391,72.8,178,73.2,70,608,415,48,100,175,520],["XL",617,398,73,199,73,70,618.9,415,48,110,175,545]]],
     ["wilier-garda","Wilier Triestina","Garda",2022,2026,"endurance","Italian Carbon All-Day Road","https://bikeviewer.com/bikes/wilier/garda",["semi-integrated",1,"Wilier Stemma S Semi-Integrated Stem",[80,90,100,110,120],[-6],12.0,40.0,40],["standard-27.2",[0,20],540,830,25],[["XS",515,373,70.5,112,75.2,70,582.5,409,45,90,165,395],["S",531,378,71.7,125,75,70,582.1,409,45,90,170,410],["M",548,383,72.2,144,74,70,587.9,411,45,100,170,445],["L",566,388,72.7,161,74,70,593.8,411,45,100,172.5,475],["XL",584,393,72.8,179,73,70,603.3,414,45,110,172.5,505],["XXL",602,398,73.1,197,73,70,610.7,414,45,110,175,535]]],
-    ["wilier-filante-sl-id2","Wilier Triestina","Filante SL / SLR ID2 (2026)",2026,2026,"aero","Updated WorldTour Aero (ID2)","https://bikeviewer.com/bikes/wilier/filante-sl-id2-2026",["integrated",1,"Wilier Filante Bar Monocoque",[88,101,114,127],[-7],10.0,38.0,35],["proprietary-aero",[0,15],540,830,25],[["XS",505,373.5,70.6,99,75.2,70,579.7,411,46,90,165,445],["S",523,380,71.5,115,74.5,70,584.3,411,46,90,170,475],["M",541,386.5,72,132,74,69,592.3,411,46,100,170,505],["L",559,393,72.5,149,73.5,69,599.7,411,46,110,172.5,525],["XL",577,400,73,166,73,69,607.3,413,46,110,172.5,545],["XXL",595,408,73.5,183,73,69,615.7,413,46,120,175,565]]],
+    ["wilier-filante-sl-id2","Wilier Triestina","Filante SL / SLR ID2 (2026)",2026,2026,"aero","Updated WorldTour Aero (ID2)","https://bikeviewer.com/bikes/wilier/filante-sl-id2-2026",["integrated",1,"Wilier Filante Bar Monocoque",[88,101,114,127],[-7],10.0,38.0,35],["proprietary-aero",[0,15],540,830,25],[["XS",505,373.5,70.6,99,75.2,70,579.7,411,46,88,165,445],["S",523,380,71.5,115,74.5,70,584.3,411,46,88,170,475],["M",541,386.5,72,132,74,69,592.3,411,46,101,170,505],["L",559,393,72.5,149,73.5,69,599.7,411,46,114,172.5,525],["XL",577,400,73,166,73,69,607.3,413,46,114,172.5,545],["XXL",595,408,73.5,183,73,69,615.7,413,46,127,175,565]]],
     ["wilier-rapida","Wilier Triestina","Rapida (2026)",2026,2026,"all-round","Modern Performance All-Rounder","https://bikeviewer.com/bikes/wilier/rapida-2026",["semi-integrated",1,"Wilier Stemma S / Z-Bar Stem",[80,90,100,110,120],[-6],10.0,40.0,40],["proprietary-d",[0,15],540,830,25],[["XS",520,372,70.5,108,75.5,70,584.4,410,46,80,165,412],["S",538,378,71.3,125,75,70,589.1,410,46,90,170,442],["M",556,384.5,72,143,74,70,594.9,412,46,100,172.5,472],["L",574,390,72,162,74,70,606.2,412,46,100,172.5,502],["XL",592,396,72,183,73,70,618,414,46,110,175,532],["XXL",610,402,72,202,73,70,629.7,414,46,110,175,562]]],
-    ["winspace-t1600","Winspace","T1600 / T1600 Ultra",2025,2026,"aero","Flagship Direct-to-Consumer Aero","https://bikeviewer.com/bikes/winspace/t1600-2025",["integrated",1,"Winspace ZERO SL / HYPER Integrated Barstem",[85,95,105,115,125],[-10,-7],10.0,40.0,40],["proprietary-aero",[0,15],540,830,25],[["XS",500,371,70.7,100,74.8,72,578.4,406,50,80,165,440],["S",512,378,71.5,110,74.3,72,582.4,406,50,90,165,470],["M",525,388,72,120,74,72,585.9,406,44,100,170,490],["L",546,398,72.5,140,73.8,72,597.9,406,44,110,170,510],["XL",566,413,72.9,160,73.4,72,615.2,406,44,120,172.5,540]]],
-    ["winspace-slc-50","Winspace","SLC 5.0",2025,2026,"climbing","Ultralight Carbon Climber","https://bikeviewer.com/bikes/winspace/slc-50",["integrated",1,"Winspace ZERO SL Integrated Barstem",[85,95,105,115,125],[-7],10.0,40.0,40],["proprietary-d",[0,15],540,830,25],[["XS",509,371,70.8,108,75,73,579.2,406,49,80,165,440],["S",520,377,71.4,118,74.5,73,584.2,406,49,90,165,460],["M",536,386,72.1,130,74.1,73,587.2,406,45,100,170,480],["L",556,394,72.4,150,73.6,73,599.1,406,45,110,172.5,510],["XL",576,404,72.7,170,73.1,73,612,406,45,120,172.5,540]]]
+    ["winspace-t1600","Winspace","T1600 / T1600 Ultra",2025,2026,"aero","Flagship Direct-to-Consumer Aero","https://bikeviewer.com/bikes/winspace/t1600-2025",["integrated",1,"Winspace ZERO SL / HYPER Integrated Barstem",[85,95,105,115,125],[-10,-7],10.0,40.0,40],["proprietary-aero",[0,15],540,830,25],[["XS",500,371,70.7,100,74.8,72,578.4,406,50,85,165,440],["S",512,378,71.5,110,74.3,72,582.4,406,50,95,165,470],["M",525,388,72,120,74,72,585.9,406,44,105,170,490],["L",546,398,72.5,140,73.8,72,597.9,406,44,115,170,510],["XL",566,413,72.9,160,73.4,72,615.2,406,44,125,172.5,540]]],
+    ["winspace-slc-50","Winspace","SLC 5.0",2025,2026,"climbing","Ultralight Carbon Climber","https://bikeviewer.com/bikes/winspace/slc-50",["integrated",1,"Winspace ZERO SL Integrated Barstem",[85,95,105,115,125],[-7],10.0,40.0,40],["proprietary-d",[0,15],540,830,25],[["XS",509,371,70.8,108,75,73,579.2,406,49,85,165,440],["S",520,377,71.4,118,74.5,73,584.2,406,49,95,165,460],["M",536,386,72.1,130,74.1,73,587.2,406,45,105,170,480],["L",556,394,72.4,150,73.6,73,599.1,406,45,115,172.5,510],["XL",576,404,72.7,170,73.1,73,612,406,45,125,172.5,540]]]
   ];
 
   const MODELS = RAW_MODELS.map(r => {
@@ -602,8 +602,328 @@
   });
 
   // =========================================================================
-  // 2. POSTURE-AWARE FIT SOLVER (Standover + Reach + Aero/Upright + Math!)
+  // 2. BILINGUAL I18N (EN / VI), UNIT HELPERS & POSTURE-AWARE FIT SOLVER
   // =========================================================================
+  const N_MODELS = MODELS.length;
+  const N_BRANDS = new Set(MODELS.map(m => m.brand)).size;
+
+  function curLang() { return (typeof st !== "undefined" && st.lang) ? st.lang : "en"; }
+  function curUnit() { return (typeof st !== "undefined" && st.unit) ? st.unit : "mm"; }
+  function fmtL(mm, unit = curUnit()) {
+    const v = Number(mm);
+    if (Number.isNaN(v)) return "—";
+    return unit === "in" ? (v / 25.4).toFixed(1) + " in" : Math.round(v) + " mm";
+  }
+  function fmtSL(mm, unit = curUnit()) {
+    const v = Number(mm);
+    if (Number.isNaN(v)) return "—";
+    const sign = v > 0 ? "+" : v < 0 ? "−" : "";
+    return sign + (unit === "in" ? (Math.abs(v) / 25.4).toFixed(2) + " in" : Math.round(Math.abs(v)) + " mm");
+  }
+
+  const I18N = {
+    en: {
+      pageTitle: `Fit-First Bike Studio — Road Bike Fit Comparison (${N_MODELS} Models · ${N_BRANDS} Brands)`,
+      appTitle: "Fit-First Bike Studio",
+      navFit: "1. My Current Bike",
+      navCheck: "2. Check a Target Bike",
+      navAll: `Compare All ${N_MODELS} Frames`,
+      mnavFit: "My Fit",
+      mnavCheck: "Check Bike",
+      mnavAll: `All ${N_MODELS} Bikes`,
+      heroTitle: "Enter your current bike & measurements.",
+      heroSub: "Tell the app how your current bike is set up (or enter your X/Y fitter coordinates or A–E tape measurements), then see exactly how you will fit on any target bike and size.",
+      modeGuide: "1. Guided Measuring Flow",
+      modeCoords: "2. Fitter X / Y Coordinates",
+      modeAE: "3. Point-to-Point Tape (A–E)",
+      stepCounter: "Step {i} of {n}",
+      btnBack: "← Back",
+      btnNext: "Next Step →",
+      btnCheckTarget: "Check a Target Bike →",
+      xyTitle: "Direct Fitter X / Y Coordinates",
+      xyIntro: "Use numbers from a pro bike fit sheet (Retül / GURU / IDMatch), or measure against a flat wall from the crank center <b>(0, 0)</b>.",
+      xyLi1: "<b>BB Origin (0, 0):</b> Center of the crank bolt where the chainring mounts.",
+      xyLi2: "<b style=\"color:#137A48;\">Saddle X / Y:</b> Measure to the <b>center of the saddle rail clamp</b> under the seat (X is negative behind BB; Y is vertical height above BB).",
+      xyLi3: "<b style=\"color:#D94826;\">Bar X / Y:</b> Measure to the <b>center of the handlebar clamp</b> inside the stem faceplate (X forward of BB, Y above BB).",
+      svgSadX: "Saddle X (−)", svgSadY: "Saddle Y (+)", svgBarX: "Bar X (+)", svgBarY: "Bar Y (+)", svgBBOrigin: "BB Origin (0, 0) · Crank",
+      svgSadRail: "Saddle Rail Clamp", svgBarClamp: "Bar Clamp Center", svgFrontAxle: "Front Axle", svgBBCenter: "BB Center (Drop ~70mm)",
+      lblSadX: "Saddle Rail X", lblSadY: "Saddle Rail Y", lblBarX: "Bar Clamp X", lblBarY: "Bar Clamp Y",
+      lblHeight: "Height", lblInseam: "Inseam", lblArmSpan: "Arm Span", lblCrank: "Crank Length (mm)", lblShoe: "Shoe Size (US)",
+      hintTorso: "(torso length)", hintInseam: "(standover & legs)", hintArm: "(arm reach & back angle)", hintShoeFull: "(toe overlap & foot)", hintToe: "(toe overlap)",
+      lblBrand: "Brand", lblModel: "Model", lblFrameSize: "Frame Size", lblSaddleH: "Saddle Height ({u}) — typical for your inseam: ~{typ}",
+      lblSetback: "Saddle Nose Setback ({u})", lblStemMm: "Stem (mm)", lblAngle: "Angle (°)", lblSpacers: "Spacers ({u})", lblTireW: "Tire Width (mm)",
+      btnUpdateFit: "Update Fit & Preview",
+      aeTitle: "Point-to-Point Tape Method (A–E)",
+      aeIntro: "Don't know your current frame's geometry? Measure these 5 straight-line distances with a tape measure and we'll triangulate your exact X/Y coordinates.",
+      aeLi1: "<b>Measure in millimeters (mm)</b>, not rounded inches — 1 inch of rounding adds ~25 mm of error.",
+      aeLi2: "<b>Measure center-to-center:</b> use the middle of the <b>saddle rail clamp</b> (not the top of the saddle), the center of the crank bolt, the center of the bar clamp, and the center of the front wheel axle.",
+      aeLi3: "<b>Keep handlebars straight</b> (wheel aligned forward) and have a friend hold the zero end of the tape steady.",
+      aeLblA: "BB → Saddle Rail", aeLblB: "Saddle Rail → Bar", aeLblC: "Bar → Front Axle", aeLblD: "BB → Front Axle", aeLblE: "Front Axle → Saddle",
+      aeLblDrop: "BB Drop", aeDropHint: "usually 68–75",
+      btnSolveAE: "Solve A–E Coordinates",
+      aeErrD: "Front axle distance D must exceed BB drop.",
+      aeErrTri: "Measurements do not form a valid triangle.",
+      aeWarnInch: "B, C, and D are identical — likely rounded to whole inches (~25 mm error). Re-measuring in mm improves accuracy.",
+      aeSolved: "Solved: Saddle ({sx}, {sy}) · Bar ({bx}, {by}).",
+      previewTitle: "Your Current Position Preview",
+      previewSub: "Drag to orbit in 3D · Tap terms below to learn",
+      termStack: "Stack?", termReach: "Reach?", termStandover: "Standover?", termSpacers: "Spacers?",
+      step_body_title: "Your body proportions", step_body_plain: "Height, inseam, arm span & shoe size", step_body_tip: "Measure barefoot against a wall. Inseam checks standover clearance so oversized frames are flagged Too Big.",
+      step_bike_title: "Your current bike & size", step_bike_plain: "Pick your current frame", step_bike_tip: "Look for the size sticker near the bottom of the seat tube or on your purchase receipt.",
+      step_sh_title: "How high your saddle is", step_sh_plain: "Crank center → top of saddle", step_sh_tip: "Measure straight along the seat tube from the center of the crank bolt to the TOP surface of the saddle.",
+      step_sb_title: "How far back your saddle sits", step_sb_plain: "Level gap from saddle nose to crank center", step_sb_tip: "Hang a weighted string from the saddle nose on level ground and measure horizontally back to the crank center.",
+      step_stem_title: "Stem & spacer rings under it", step_stem_plain: "Stem length, angle & spacer stack", step_stem_tip: "Read the printed stem length (e.g. 90 mm) and measure the height of spacer rings below the stem.",
+      step_crank_title: "Pedal arm length & tires", step_crank_plain: "Crank length & tire width", step_crank_tip: "Read the number stamped on the back of your crank arm (e.g. 165, 170, or 172.5 mm) and check your tire sidewall.",
+      step_done_title: "Ready to check any target bike!", step_done_plain: "Your coordinates are locked in", step_done_tip: `Tap Check a Target Bike to test Cervélo S5, X-Lab AD9/AD8, Colnago V4Rs, Tarmac SL8, or any of our ${N_MODELS} road frames across ${N_BRANDS} brands.`,
+      doneSummary: "✓ Saddle ({sx}, {sy}) · Bar ({bx}, {by})",
+      valCmHintH: "⚠ Height looks very small — did you enter cm instead of mm? (e.g. 1700 mm instead of 170).",
+      valRangeH: "⚠ Check height: expected roughly {lo}–{hi}.",
+      valRangeIns: "⚠ Check inseam: expected roughly {lo}–{hi}.",
+      valInsRatio: "⚠ Inseam looks unusually tall compared to height (typically 42–50% of height).",
+      valArmRatio: "⚠ Arm span differs significantly from height — double-check fingertip-to-fingertip span.",
+      valCmHintSH: "⚠ Saddle height looks very small — did you enter cm instead of mm? (e.g. 680 mm instead of 68).",
+      valRangeSH: "⚠ Check saddle height: expected roughly {lo}–{hi}.",
+      valFarSH: "⚠ Saddle height is quite far from the typical ~{typ} for your inseam — verify crank center to saddle top.",
+      valRangeSB: "⚠ Check saddle setback: typical road bikes range from {lo} to {hi}.",
+      valRangeStem: "⚠ Check stem length: typical road stems are 60–140 mm.",
+      valRangeSp: "⚠ Check spacers: typical steerer stacks are 0–50 mm ({lo}–{hi}).",
+      stageCurPos: "Your current bike position",
+      stageCurBike: "Current bike",
+      stageKnee: "Knee", stageBack: "Back",
+      stageLegCurrent: "Current", stageLegTarget: "Target",
+      stageBtnTarget: "Target", stageBtnOverlay: "Overlay", stageBtnCurrent: "Current",
+      stageBtnReplay: "↻ Replay", stageBtnPause: "Pedal", stageBtnPlay: "Pedal",
+      stageBtn34: "3/4 View", stageBtnSide: "Side",
+      stageAlertLeg: "⚠ Leg too short — foot misses pedal by {gap} at bottom of stroke!",
+      stageAlertHand: "⚠ Reach too long — hands fall {gap} short of hoods!",
+      pickBrandLbl: `Pick a Brand (${N_BRANDS} brands · ${N_MODELS} models)`,
+      modelWord1: "model", modelWordN: "models",
+      sizeStripIntro: "Every size of this frame compared to your body & current bike (tap any size to inspect):",
+      sizeWord: "Size", bestBadge: "Best",
+      mBarChange: "Bar Change vs Yours", mRecStem: "Recommended Stem", mSpacers: "Spacers Under Stem", mPosture: "Posture Shift",
+      maxWord: "max", dropWord: "Drop",
+      setupAdjLbl: "Setup adjustments:", setupStockOk: "✓ Stock stem & seatpost work cleanly.",
+      mathTitle: "How We Calculated This Fit (Step-by-Step Math)",
+      handlingTitle: "Handling & Toe Overlap", steeringLbl: "Steering & Stability:", toeLbl: "Toe Overlap:", seatpostLbl: "Seatpost:",
+      seatpostVal: "{off} mm offset ({rail})",
+      geoTitle: "Frame Geometry (Size {sz})", mfgChart: "Manufacturer Chart ↗",
+      geoStack: "Stack", geoReach: "Reach", geoHTA: "HTA", geoSTA: "STA", geoStandover: "Standover", geoTrail: "Trail", geoFC: "Front-Ctr", geoWB: "Wheelbase",
+      allHeading: `All ${N_MODELS} Road Frames Ranked Purely by Fit`,
+      allSub: `Shows the best size for your body & position across ${N_BRANDS} brands. Tap any card for full 3D comparison & math.`,
+      searchPh: "Search brand or model (e.g. AD8, RS7)...",
+      allBrandsOpt: `All ${N_BRANDS} brands`,
+      catAll: "All road types", catAero: "Aero Race", catAllRound: "All-Round Race", catClimbing: "Climbing", catEndurance: "Endurance",
+      cat_aero: "Aero Race", "cat_all-round": "All-Round Race", cat_climbing: "Climbing", cat_endurance: "Endurance",
+      pillStem: "Stem", pillSpacers: "Spacers", pillBack: "Back",
+      emptySearch: 'No frames match "{q}". Try clearing search or filters.',
+      toastCoords: "Fit coordinates updated!",
+      toastHai: "Loaded Hai's XDS X-Lab RS7 (XS)!",
+      customFitterLbl: "Custom Fitter Fit", customAELbl: "Point-to-Point (A–E) Fit",
+      gradeNo: "Doesn't Fit", gradeTooBig: "Too Big", gradeTooSmall: "Too Small", gradeTooLong: "Too Long", gradeTooShort: "Too Short",
+      gradeExact: "Exact Fit", gradeAero: "Fits — More Aero", gradeUpright: "Fits — More Upright",
+      gradeCloseShift: "Close (Big Height Shift)", gradeCloseStandover: "Close (Tall Standover)", gradeClose: "Close",
+      vTooTallSO: "Frame is too tall for your inseam (top tube ~{diff} taller than your standing clearance).",
+      vSeatTubeTall: "Seat tube is too tall for your saddle height (minimum saddle height {minSH}).",
+      vSeatpostMax: "Frame is too small — your saddle exceeds the seatpost's max height ({maxSH}).",
+      vTooLong: "Reach is {dx} too long even with the shortest {minStem} mm stem.",
+      vTooShort: "Reach is {dx} too short even with the longest {maxStem} mm stem.",
+      vExact: "Reproduces your current saddle, reach, and bar height almost identically.",
+      vAero: "Right frame size for your body & reach, with a lower aero front end ({dy} lower bars · {drop} saddle-to-bar drop · back angle {curT}° → {newT}°).",
+      vUpright: "Right frame size for your body & reach, with a taller, more relaxed front end (+{dy} higher bars · back angle {curT}° → {newT}°).",
+      vBigShift: "Reach fits, but bar height shifts by {dy} — test ride first.",
+      vTightSO: "Reach can work, but standover is tight (~{diff} taller than your inseam + shoes).",
+      vClose: "Workable with a small compromise in reach, height, or saddle setback.",
+      vNo: "Cannot comfortably reach your position within this frame's cockpit & seatpost limits.",
+      railCentered: "centered on rails", railSlid: "saddle slid {dist} {dir}", dirFwd: "forward", dirBack: "back",
+      soPub: "Published", soEst: "Estimated",
+      soCurNote: " (Same or lower standover than your current bike's {curSO}.)",
+      ms1Lbl: "1. Body & Standover Check",
+      ms1Det: "{kind} standover {so} vs your inseam + shoes (~{ins}) → {clr} clearance.{note}",
+      ms2Lbl: "2. Saddle Position",
+      ms2Det: "STA {sta}° with {off} mm offset post ({rail}). Saddle height {sh} (allowed {minSH}–{maxSH}).",
+      ms3Lbl: "3. Cockpit Reach & Bar Height Math",
+      ms3Det: "Frame stack {st} / reach {rc} + {hs} headset + {sp} spacers (max {maxSp}) + {sl} mm ({sa}°) stem → Bar X {bx} ({dx} vs yours), Bar Y {by} ({dy} vs yours).",
+      ms4Lbl: "4. Riding Posture Shift",
+      ms4Det: "Saddle-to-bar drop changes {curD} → {newD} ({dropDir}); back angle {curT}° → {newT}°.",
+      dropBelow: "bars below saddle", dropAbove: "bars above saddle",
+      toeLikely: "Likely toe overlap (~{gap} in tight U-turns). Normal on small race frames — keep outside pedal down.",
+      toeSlight: "Slight toe overlap possible ({clr} clearance) in sharp low-speed turns.",
+      toeNone: "No toe overlap expected ({clr} clearance).",
+      handBalanced: "Balanced road steering.",
+      handQuick: "Quicker, livelier steering ({dt} mm less trail{wb}).",
+      handCalm: "Calmer, steadier steering (+{dt} mm more trail{wb}).",
+      handSim: "Very similar steering feel to your current bike ({dt} mm trail).",
+      handWb: ", {dwb} wheelbase",
+      partSwapStem: "Swap stock {stock} mm stem → {rec} mm ({ang}°)",
+      partFlipStem: "Flip stem upward to +{ang}°",
+      partCrank: "Stock crank is {stock} mm vs your {yours} mm",
+      partPost: "Use {off} mm offset seatpost",
+      bdMatch: "Bars match your exact position (within 2 mm)",
+      bdPrefix: "Bars {parts}", bdAnd: " and ",
+      bdHigher: "{d} higher", bdLower: "{d} lower", bdFarther: "{d} farther", bdCloser: "{d} closer",
+      stdCockpit: 'Standard 1-1/8" Stem & Bar',
+      stdCockpitUnder: 'Standard 1-1/8" Stem (Under-stem routing)',
+    },
+    vi: {
+      pageTitle: `Fit-First Đo Dáng Xe — So Sánh Hình Học Xe Đua (${N_MODELS} Mẫu · ${N_BRANDS} Hãng)`,
+      appTitle: "Fit-First Đo Dáng Xe",
+      navFit: "1. Xe Hiện Tại",
+      navCheck: "2. Kiểm Tra Xe Mới",
+      navAll: `So Sánh ${N_MODELS} Khung`,
+      mnavFit: "Dáng Xe",
+      mnavCheck: "Kiểm Tra Xe",
+      mnavAll: `Tất Cả ${N_MODELS} Xe`,
+      heroTitle: "Nhập thông số xe hiện tại của bạn.",
+      heroSub: "Nhập cách thiết lập chiếc xe hiện tại (hướng dẫn từng bước, tọa độ X/Y từ bike fitter hoặc đo dây thẳng A–E), rồi xem chính xác bạn sẽ ngồi thế nào trên bất kỳ mẫu xe và cỡ khung nào.",
+      modeGuide: "1. Hướng Dẫn Đo Từng Bước",
+      modeCoords: "2. Tọa Độ X / Y Từ Fitter",
+      modeAE: "3. Đo Dây Thẳng (A–E)",
+      stepCounter: "Bước {i} / {n}",
+      btnBack: "← Quay Lại",
+      btnNext: "Bước Tiếp →",
+      btnCheckTarget: "Kiểm Tra Xe Mới →",
+      xyTitle: "Nhập Trực Tiếp Tọa Độ X / Y Từ Fitter",
+      xyIntro: "Dùng số liệu từ phiếu đo dáng chuyên nghiệp (Retül / GURU / IDMatch), hoặc tự đo áp tường phẳng tính từ tâm trục giữa <b>(0, 0)</b>.",
+      xyLi1: "<b>Gốc BB (0, 0):</b> Tâm ốc trục giữa nơi gắn giò dĩa.",
+      xyLi2: "<b style=\"color:#137A48;\">Yên X / Y:</b> Đo đến <b>tâm ngàm kẹp ray yên</b> dưới yên (X âm nằm sau BB; Y là chiều cao thẳng đứng trên BB).",
+      xyLi3: "<b style=\"color:#D94826;\">Ghi-đông X / Y:</b> Đo đến <b>tâm ngàm kẹp ghi-đông</b> ở nắp pô-tăng (X phía trước BB, Y cao hơn BB).",
+      svgSadX: "Yên X (−)", svgSadY: "Yên Y (+)", svgBarX: "Lái X (+)", svgBarY: "Lái Y (+)", svgBBOrigin: "Gốc BB (0, 0) · Trục giữa",
+      svgSadRail: "Ngàm ray yên", svgBarClamp: "Tâm ghi-đông", svgFrontAxle: "Trục bánh trước", svgBBCenter: "Tâm BB (hạ ~70mm)",
+      lblSadX: "Tọa độ X ray yên", lblSadY: "Tọa độ Y ray yên", lblBarX: "Tọa độ X ghi-đông", lblBarY: "Tọa độ Y ghi-đông",
+      lblHeight: "Chiều cao", lblInseam: "Chiều dài đáy quần", lblArmSpan: "Sải tay", lblCrank: "Chiều dài giò dĩa (mm)", lblShoe: "Cỡ giày (US)",
+      hintTorso: "(độ dài thân)", hintInseam: "(độ cao gióng & chân)", hintArm: "(tầm với & góc lưng)", hintShoeFull: "(cạ mũi giày & bàn chân)", hintToe: "(cạ mũi giày)",
+      lblBrand: "Hãng xe", lblModel: "Dòng xe", lblFrameSize: "Cỡ khung", lblSaddleH: "Độ cao yên ({u}) — mức phổ biến theo đáy quần: ~{typ}",
+      lblSetback: "Độ lùi mũi yên ({u})", lblStemMm: "Pô-tăng (mm)", lblAngle: "Góc nghiêng (°)", lblSpacers: "Vòng đệm ({u})", lblTireW: "Bề rộng lốp (mm)",
+      btnUpdateFit: "Cập Nhật & Xem Trước",
+      aeTitle: "Phương Pháp Đo Dây Thẳng (A–E)",
+      aeIntro: "Không biết thông số hình học khung xe hiện tại? Hãy đo 5 khoảng cách thẳng bằng thước dây để tính tam giác ra tọa độ X/Y chính xác.",
+      aeLi1: "<b>Đo bằng milimét (mm)</b>, tránh làm tròn theo inch — làm tròn 1 inch gây sai số tới ~25 mm.",
+      aeLi2: "<b>Đo từ tâm đến tâm:</b> lấy điểm giữa <b>ngàm kẹp ray yên</b> (không lấy mặt yên), tâm trục giữa, tâm ngàm ghi-đông và tâm trục bánh trước.",
+      aeLi3: "<b>Giữ ghi-đông thẳng</b> (bánh trước hướng thẳng) và nhờ một người giữ cố định đầu vạch 0 của thước dây.",
+      aeLblA: "BB → Ngàm ray yên", aeLblB: "Ngàm ray yên → Ghi-đông", aeLblC: "Ghi-đông → Trục trước", aeLblD: "BB → Trục trước", aeLblE: "Trục trước → Ray yên",
+      aeLblDrop: "Độ hạ BB", aeDropHint: "thường 68–75",
+      btnSolveAE: "Tính Tọa Độ A–E",
+      aeErrD: "Khoảng cách D (BB đến trục trước) phải lớn hơn độ hạ BB.",
+      aeErrTri: "Các số đo không tạo thành tam giác hợp lệ.",
+      aeWarnInch: "B, C và D bằng nhau — có thể đã làm tròn theo inch (sai số ~25 mm). Đo lại bằng mm sẽ chính xác hơn.",
+      aeSolved: "Đã tính xong: Yên ({sx}, {sy}) · Ghi-đông ({bx}, {by}).",
+      previewTitle: "Xem Trước Tư Thế Hiện Tại",
+      previewSub: "Kéo để xoay 3D · Chạm thuật ngữ bên dưới để tìm hiểu",
+      termStack: "Stack?", termReach: "Reach?", termStandover: "Độ cao gióng?", termSpacers: "Vòng đệm?",
+      step_body_title: "Tỉ lệ cơ thể của bạn", step_body_plain: "Chiều cao, đáy quần, sải tay & cỡ giày", step_body_tip: "Đứng chân trần áp tường để đo. Chiều dài đáy quần giúp kiểm tra độ thoáng gióng ngang để cảnh báo khung Quá Lớn.",
+      step_bike_title: "Xe hiện tại & cỡ khung", step_bike_plain: "Chọn mẫu xe bạn đang chạy", step_bike_tip: "Xem tem cỡ khung dán gần đáy ống yên hoặc trên hóa đơn mua xe.",
+      step_sh_title: "Độ cao yên xe hiện tại", step_sh_plain: "Tâm trục giữa → mặt trên yên", step_sh_tip: "Đo thẳng dọc theo ống yên từ tâm ốc trục giữa lên đến MẶT TRÊN ở giữa yên.",
+      step_sb_title: "Độ lùi của yên xe", step_sb_plain: "Khoảng ngang từ mũi yên tới tâm trục giữa", step_sb_tip: "Đặt xe trên nền phẳng, thả dây dọi từ mũi yên xuống rồi đo khoảng cách ngang tới tâm trục giữa.",
+      step_stem_title: "Pô-tăng & vòng đệm dưới cổ lái", step_stem_plain: "Chiều dài, góc pô-tăng & chiều cao vòng đệm", step_stem_tip: "Đọc chiều dài in trên thân pô-tăng (vd: 90 mm) và đo tổng chiều cao các vòng đệm nằm dưới pô-tăng.",
+      step_crank_title: "Chiều dài giò dĩa & bề rộng lốp", step_crank_plain: "Giò dĩa & lốp xe", step_crank_tip: "Xem số dập ở mặt trong giò dĩa (vd: 165, 170 hoặc 172.5 mm) và cỡ lốp in trên hông lốp.",
+      step_done_title: "Sẵn sàng kiểm tra mọi mẫu xe mới!", step_done_plain: "Đã khóa tọa độ dáng xe của bạn", step_done_tip: `Chạm Kiểm Tra Xe Mới để thử Cervélo S5, X-Lab AD9/AD8, Colnago V4Rs, Tarmac SL8 hoặc bất kỳ khung nào trong ${N_MODELS} mẫu xe của ${N_BRANDS} hãng.`,
+      doneSummary: "✓ Yên ({sx}, {sy}) · Ghi-đông ({bx}, {by})",
+      valCmHintH: "⚠ Chiều cao quá nhỏ — bạn vừa nhập cm thay vì mm? (vd: nhập 1700 mm thay vì 170).",
+      valRangeH: "⚠ Kiểm tra chiều cao: mức hợp lý khoảng {lo}–{hi}.",
+      valRangeIns: "⚠ Kiểm tra đáy quần: mức hợp lý khoảng {lo}–{hi}.",
+      valInsRatio: "⚠ Đáy quần quá lớn so với chiều cao (thông thường bằng 42–50% chiều cao).",
+      valArmRatio: "⚠ Sải tay chênh lệch khá nhiều so với chiều cao — hãy đo lại từ đầu ngón tay này tới đầu ngón tay kia.",
+      valCmHintSH: "⚠ Độ cao yên quá nhỏ — bạn vừa nhập cm thay vì mm? (vd: nhập 680 mm thay vì 68).",
+      valRangeSH: "⚠ Kiểm tra độ cao yên: mức hợp lý khoảng {lo}–{hi}.",
+      valFarSH: "⚠ Độ cao yên lệch khá nhiều so với mức ~{typ} theo đáy quần — hãy kiểm tra lại từ tâm trục giữa đến mặt yên.",
+      valRangeSB: "⚠ Kiểm tra độ lùi mũi yên: xe đua thường trong khoảng {lo} đến {hi}.",
+      valRangeStem: "⚠ Kiểm tra chiều dài pô-tăng: xe đua thường từ 60–140 mm.",
+      valRangeSp: "⚠ Kiểm tra vòng đệm: chiều cao đệm cổ lái thường từ 0–50 mm ({lo}–{hi}).",
+      stageCurPos: "Tư thế xe hiện tại của bạn",
+      stageCurBike: "Xe hiện tại",
+      stageKnee: "Gối", stageBack: "Lưng",
+      stageLegCurrent: "Hiện tại", stageLegTarget: "Xe mới",
+      stageBtnTarget: "Xe mới", stageBtnOverlay: "Chồng 2 xe", stageBtnCurrent: "Hiện tại",
+      stageBtnReplay: "↻ Xem lại", stageBtnPause: "Đạp", stageBtnPlay: "Đạp",
+      stageBtn34: "Góc 3/4", stageBtnSide: "Nhìn ngang",
+      stageAlertLeg: "⚠ Chân không tới — hụt bàn đạp {gap} ở điểm thấp nhất!",
+      stageAlertHand: "⚠ Tầm với quá dài — tay hụt tay lắc {gap}!",
+      pickBrandLbl: `Chọn Hãng Xe (${N_BRANDS} hãng · ${N_MODELS} mẫu)`,
+      modelWord1: "mẫu", modelWordN: "mẫu",
+      sizeStripIntro: "So sánh tất cả các cỡ khung của mẫu xe này với cơ thể & xe hiện tại của bạn (chạm vào từng cỡ để xem chi tiết):",
+      sizeWord: "Cỡ", bestBadge: "Tốt nhất",
+      mBarChange: "Đổi Ghi-đông So Với Xe Cũ", mRecStem: "Pô-tăng Đề Xuất", mSpacers: "Vòng Đệm Dưới Pô-tăng", mPosture: "Thay Đổi Tư Thế",
+      maxWord: "tối đa", dropWord: "Độ chênh",
+      setupAdjLbl: "Điều chỉnh cần thiết:", setupStockOk: "✓ Pô-tăng và cọc yên nguyên bản dùng vừa khít.",
+      mathTitle: "Cách Tính Độ Vừa Khung (Chi Tiết Từng Bước)",
+      handlingTitle: "Cảm Giác Lái & Cạ Mũi Giày", steeringLbl: "Lái & Độ ổn định:", toeLbl: "Cạ mũi giày:", seatpostLbl: "Cọc yên:",
+      seatpostVal: "độ lùi {off} mm ({rail})",
+      geoTitle: "Thông Số Hình Học (Cỡ {sz})", mfgChart: "Bảng Thông Số Hãng ↗",
+      geoStack: "Stack", geoReach: "Reach", geoHTA: "Góc cổ (HTA)", geoSTA: "Góc yên (STA)", geoStandover: "Cao gióng", geoTrail: "Độ kéo lái", geoFC: "Tâm trước", geoWB: "Cơ sở bánh",
+      allHeading: `Xếp Hạng ${N_MODELS} Khung Xe Đua Thuần Theo Độ Vừa`,
+      allSub: `Hiển thị cỡ khung vừa nhất cho cơ thể & tư thế của bạn trên ${N_BRANDS} hãng. Chạm vào xe bất kỳ để xem 3D & công thức tính.`,
+      searchPh: "Tìm hãng hoặc dòng xe (vd: AD8, RS7)...",
+      allBrandsOpt: `Tất cả ${N_BRANDS} hãng`,
+      catAll: "Mọi dòng xe đua", catAero: "Đua Khí Động (Aero)", catAllRound: "Đua Toàn Diện", catClimbing: "Leo Dốc", catEndurance: "Đường Dài",
+      cat_aero: "Xe Đua Khí Động (Aero)", "cat_all-round": "Xe Đua Toàn Diện", cat_climbing: "Xe Đua Leo Dốc", cat_endurance: "Xe Đường Dài",
+      pillStem: "Pô-tăng", pillSpacers: "Đệm", pillBack: "Lưng",
+      emptySearch: 'Không tìm thấy khung xe nào khớp "{q}". Hãy xóa từ khóa hoặc bộ lọc.',
+      toastCoords: "Đã cập nhật tọa độ dáng xe!",
+      toastHai: "Đã tải mẫu XDS X-Lab RS7 (XS) của Hải!",
+      customFitterLbl: "Tọa độ từ Bike Fitter", customAELbl: "Đo dây thẳng (A–E)",
+      gradeNo: "Không Vừa", gradeTooBig: "Quá Lớn", gradeTooSmall: "Quá Nhỏ", gradeTooLong: "Quá Dài", gradeTooShort: "Quá Ngắn",
+      gradeExact: "Vừa Khít", gradeAero: "Vừa — Dáng Aero Hơn", gradeUpright: "Vừa — Dáng Thoải Mái Hơn",
+      gradeCloseShift: "Gần Vừa (Chênh Độ Cao Lớn)", gradeCloseStandover: "Gần Vừa (Gióng Ngang Cao)", gradeClose: "Gần Vừa",
+      vTooTallSO: "Khung quá cao so với đáy quần của bạn (gióng ngang cao hơn khoảng đứng ~{diff}).",
+      vSeatTubeTall: "Ống yên quá cao so với độ cao yên của bạn (độ cao yên tối thiểu {minSH}).",
+      vSeatpostMax: "Khung quá nhỏ — yên của bạn vượt quá chiều cao tối đa của cọc yên ({maxSH}).",
+      vTooLong: "Tầm với dài hơn {dx} ngay cả khi lắp pô-tăng ngắn nhất {minStem} mm.",
+      vTooShort: "Tầm với ngắn hơn {dx} ngay cả khi lắp pô-tăng dài nhất {maxStem} mm.",
+      vExact: "Tái tạo gần như y hệt vị trí yên, tầm với và độ cao ghi-đông hiện tại của bạn.",
+      vAero: "Đúng cỡ khung cho cơ thể & tầm với của bạn, đầu xe thấp và khí động hơn (ghi-đông thấp hơn {dy} · chênh yên-lái {drop} · góc lưng {curT}° → {newT}°).",
+      vUpright: "Đúng cỡ khung cho cơ thể & tầm với của bạn, đầu xe cao và thoải mái hơn (ghi-đông cao hơn +{dy} · góc lưng {curT}° → {newT}°).",
+      vBigShift: "Tầm với vừa, nhưng độ cao ghi-đông thay đổi {dy} — nên chạy thử trước khi chốt.",
+      vTightSO: "Tầm với có thể vừa, nhưng độ cao gióng hơi sát (cao hơn đáy quần + giày ~{diff}).",
+      vClose: "Có thể đi được nếu chấp nhận thay đổi nhẹ ở tầm với, độ cao ghi-đông hoặc độ lùi yên.",
+      vNo: "Không thể đạt tư thế thoải mái trong giới hạn pô-tăng và cọc yên của khung này.",
+      railCentered: "chính giữa ray yên", railSlid: "trượt yên {dist} về phía {dir}", dirFwd: "trước", dirBack: "sau",
+      soPub: "Công bố", soEst: "Ước tính",
+      soCurNote: " (Độ cao gióng bằng hoặc thấp hơn xe hiện tại {curSO}.)",
+      ms1Lbl: "1. Kiểm Tra Cơ Thể & Độ Cao Gióng",
+      ms1Det: "Độ cao gióng ({kind}) {so} so với đáy quần + giày (~{ins}) → khoảng thoáng {clr}.{note}",
+      ms2Lbl: "2. Vị Trí Yên Xe",
+      ms2Det: "Góc ống yên {sta}° với cọc yên lùi {off} mm ({rail}). Độ cao yên {sh} (cho phép {minSH}–{maxSH}).",
+      ms3Lbl: "3. Tính Tầm Với & Độ Cao Ghi-đông",
+      ms3Det: "Stack {st} / Reach {rc} + nắp chén cổ {hs} + {sp} vòng đệm (tối đa {maxSp}) + pô-tăng {sl} mm ({sa}°) → Ghi-đông X {bx} ({dx} so với xe cũ), Y {by} ({dy} so với xe cũ).",
+      ms4Lbl: "4. Thay Đổi Tư Thế Lái",
+      ms4Det: "Độ chênh yên-lái đổi từ {curD} → {newD} ({dropDir}); góc lưng {curT}° → {newT}°.",
+      dropBelow: "ghi-đông thấp hơn yên", dropAbove: "ghi-đông cao hơn yên",
+      toeLikely: "Dễ cạ mũi giày (~{gap} khi quay đầu gấp). Bình thường ở khung đua cỡ nhỏ — hạ bàn đạp phía ngoài khi cua chậm.",
+      toeSlight: "Có thể hơi cạ mũi giày (khoảng thoáng {clr}) khi đánh lái gấp ở tốc độ chậm.",
+      toeNone: "Không lo cạ mũi giày (khoảng thoáng {clr}).",
+      handBalanced: "Cảm giác lái cân bằng.",
+      handQuick: "Lái nhanh và lanh hơn (trail ít hơn {dt} mm{wb}).",
+      handCalm: "Lái đầm và ổn định hơn (trail tăng +{dt} mm{wb}).",
+      handSim: "Cảm giác lái rất giống xe hiện tại của bạn (trail {dt} mm).",
+      handWb: ", cơ sở bánh {dwb}",
+      partSwapStem: "Đổi pô-tăng nguyên bản {stock} mm → {rec} mm ({ang}°)",
+      partFlipStem: "Lật ngửa pô-tăng lên +{ang}°",
+      partCrank: "Giò dĩa nguyên bản {stock} mm so với {yours} mm của bạn",
+      partPost: "Dùng cọc yên độ lùi {off} mm",
+      bdMatch: "Ghi-đông khớp chính xác vị trí cũ (sai lệch dưới 2 mm)",
+      bdPrefix: "Ghi-đông {parts}", bdAnd: " và ",
+      bdHigher: "cao hơn {d}", bdLower: "thấp hơn {d}", bdFarther: "xa hơn {d}", bdCloser: "gần hơn {d}",
+      stdCockpit: 'Pô-tăng & ghi-đông chuẩn 1-1/8"',
+      stdCockpitUnder: 'Pô-tăng chuẩn 1-1/8" (đi dây dưới pô-tăng)',
+    }
+  };
+
+  function t(key, vars) {
+    const dict = I18N[curLang()] || I18N.en;
+    let s = (dict[key] !== undefined ? dict[key] : I18N.en[key]) ?? key;
+    if (vars) {
+      for (const k of Object.keys(vars)) s = s.replaceAll(`{${k}}`, String(vars[k]));
+    }
+    return s;
+  }
+
+  function cockpitDisplayName(name) {
+    if (curLang() !== "vi") return name;
+    if (name === 'Standard 1-1/8" Stem & Bar') return t("stdCockpit");
+    if (name === 'Standard 1-1/8" Stem (Under-stem routing)') return t("stdCockpitUnder");
+    return name;
+  }
+
   function computeBarPos(stack, reach, hta, hsCover, spacers, clampH, stemLen, stemAng) {
     const htaR = hta * Math.PI / 180;
     const hSteer = hsCover + spacers + clampH / 2;
@@ -639,19 +959,18 @@
   }
 
   function solveAE(A, B, C, D, E, bbDrop) {
-    if (D <= bbDrop) throw new Error("Front axle distance D must exceed BB drop.");
+    if (D <= bbDrop) throw new Error(t("aeErrD"));
     const fx = Math.sqrt(D*D - bbDrop*bbDrop), fy = bbDrop;
     function ix(x0,y0,r0,x1,y1,r1) {
       const dx=x1-x0, dy=y1-y0, d=Math.hypot(dx,dy);
-      if (d > r0+r1+5 || d < Math.abs(r0-r1)-5 || d===0) throw new Error("Measurements do not form a valid triangle.");
+      if (d > r0+r1+5 || d < Math.abs(r0-r1)-5 || d===0) throw new Error(t("aeErrTri"));
       const a=(r0*r0-r1*r1+d*d)/(2*d), h=Math.sqrt(Math.max(0, r0*r0-a*a));
       const xm=x0+a*dx/d, ym=y0+a*dy/d, rx=-dy*h/d, ry=dx*h/d;
       return (ym+ry >= ym-ry) ? [xm+rx, ym+ry] : [xm-rx, ym-ry];
     }
     const [sx, sy] = ix(0, 0, A, fx, fy, E);
     const [bx, by] = ix(sx, sy, B, fx, fy, C);
-    const warn = (Math.round(B)===Math.round(C) && Math.round(C)===Math.round(D))
-      ? "B, C, and D are identical — likely rounded to whole inches (~25 mm error). Re-measuring in mm improves accuracy." : "";
+    const warn = (Math.round(B)===Math.round(C) && Math.round(C)===Math.round(D)) ? t("aeWarnInch") : "";
     return { saddle_x: Math.round(sx*10)/10, saddle_y: Math.round(sy*10)/10, bar_x: Math.round(bx*10)/10, bar_y: Math.round(by*10)/10, warn };
   }
 
@@ -710,85 +1029,85 @@
     const newTorso = estimateTorsoDeg(achSX, achSY, best.bar_x, best.bar_y, fp.height_mm, fp.inseam_mm, fp.arm_span_mm);
 
     const absDX = Math.abs(best.dx_mm), dy = best.dy_mm;
-    let grade = "no", gradeLabel = "Doesn't Fit", verdict = "";
+    let grade = "no", gradeLabel = t("gradeNo"), verdict = "";
 
     if (effStandoverClr < -30) {
-      grade = "too_big"; gradeLabel = "Too Big";
-      verdict = `Frame is too tall for your inseam (top tube ~${Math.abs(standoverClr).toFixed(0)} mm taller than your standing clearance).`;
+      grade = "too_big"; gradeLabel = t("gradeTooBig");
+      verdict = t("vTooTallSO", { diff: fmtL(Math.abs(standoverClr)) });
     } else if (!hOk && hErr < 0) {
-      grade = "too_big"; gradeLabel = "Too Big";
-      verdict = `Seat tube is too tall for your saddle height (minimum saddle height ${minSH.toFixed(0)} mm).`;
+      grade = "too_big"; gradeLabel = t("gradeTooBig");
+      verdict = t("vSeatTubeTall", { minSH: fmtL(minSH) });
     } else if (!hOk && hErr > 0) {
-      grade = "too_small"; gradeLabel = "Too Small";
-      verdict = `Frame is too small — your saddle exceeds the seatpost's max height (${maxSH.toFixed(0)} mm).`;
+      grade = "too_small"; gradeLabel = t("gradeTooSmall");
+      verdict = t("vSeatpostMax", { maxSH: fmtL(maxSH) });
     } else if (best.dx_mm > 20) {
-      grade = "too_big"; gradeLabel = "Too Long";
-      verdict = `Reach is ${best.dx_mm.toFixed(0)} mm too long even with the shortest ${Math.min(...m.cockpit.stem_lengths_mm)} mm stem.`;
+      grade = "too_big"; gradeLabel = t("gradeTooLong");
+      verdict = t("vTooLong", { dx: fmtL(best.dx_mm), minStem: Math.min(...m.cockpit.stem_lengths_mm) });
     } else if (best.dx_mm < -20) {
-      grade = "too_small"; gradeLabel = "Too Short";
-      verdict = `Reach is ${Math.abs(best.dx_mm).toFixed(0)} mm too short even with the longest ${Math.max(...m.cockpit.stem_lengths_mm)} mm stem.`;
+      grade = "too_small"; gradeLabel = t("gradeTooShort");
+      verdict = t("vTooShort", { dx: fmtL(Math.abs(best.dx_mm)), maxStem: Math.max(...m.cockpit.stem_lengths_mm) });
     } else if (absDX <= 12 && sadXErr <= 8 && effStandoverClr >= -10) {
       if (Math.abs(dy) <= 12) {
-        grade = "exact"; gradeLabel = "Exact Fit";
-        verdict = "Reproduces your current saddle, reach, and bar height almost identically.";
+        grade = "exact"; gradeLabel = t("gradeExact");
+        verdict = t("vExact");
       } else if (dy >= -52 && dy < -12 && newDrop <= 115) {
-        grade = "aero"; gradeLabel = "Fits — More Aero";
-        verdict = `Right frame size for your body & reach, with a lower aero front end (${Math.abs(dy).toFixed(0)} mm lower bars · ${newDrop.toFixed(0)} mm saddle-to-bar drop · back angle ${curTorso}° → ${newTorso}°).`;
+        grade = "aero"; gradeLabel = t("gradeAero");
+        verdict = t("vAero", { dy: fmtL(Math.abs(dy)), drop: fmtL(newDrop), curT: curTorso, newT: newTorso });
       } else if (dy > 12 && dy <= 42) {
-        grade = "upright"; gradeLabel = "Fits — More Upright";
-        verdict = `Right frame size for your body & reach, with a taller, more relaxed front end (+${dy.toFixed(0)} mm higher bars · back angle ${curTorso}° → ${newTorso}°).`;
+        grade = "upright"; gradeLabel = t("gradeUpright");
+        verdict = t("vUpright", { dy: fmtL(dy), curT: curTorso, newT: newTorso });
       } else {
-        grade = "close"; gradeLabel = "Close (Big Height Shift)";
-        verdict = `Reach fits, but bar height shifts by ${dy > 0 ? "+" : ""}${dy.toFixed(0)} mm — test ride first.`;
+        grade = "close"; gradeLabel = t("gradeCloseShift");
+        verdict = t("vBigShift", { dy: fmtSL(dy) });
       }
     } else if (absDX <= 20 && sadXErr <= 12 && effStandoverClr >= -30) {
       grade = "close";
-      gradeLabel = effStandoverClr < -10 ? "Close (Tall Standover)" : "Close";
-      verdict = effStandoverClr < -10
-        ? `Reach can work, but standover is tight (~${Math.abs(standoverClr).toFixed(0)} mm taller than your inseam + shoes).`
-        : "Workable with a small compromise in reach, height, or saddle setback.";
+      gradeLabel = effStandoverClr < -10 ? t("gradeCloseStandover") : t("gradeClose");
+      verdict = effStandoverClr < -10 ? t("vTightSO", { diff: fmtL(Math.abs(standoverClr)) }) : t("vClose");
     } else {
-      verdict = "Cannot comfortably reach your position within this frame's cockpit & seatpost limits.";
+      verdict = t("vNo");
     }
 
-    const railDesc = Math.abs(bestShift) < 2 ? "centered on rails" : `saddle slid ${Math.abs(bestShift).toFixed(0)} mm ${bestShift > 0 ? "forward" : "back"}`;
-    const soKind = standoverIsPub ? "Published" : "Estimated";
-    const soNote = (standoverOkVsCur && standoverClr < -5) ? ` (Same or lower standover than your current bike's ${curStandover.toFixed(0)} mm.)` : "";
+    const railDesc = Math.abs(bestShift) < 2 ? t("railCentered") : t("railSlid", { dist: fmtL(Math.abs(bestShift)), dir: bestShift > 0 ? t("dirFwd") : t("dirBack") });
+    const soKind = standoverIsPub ? t("soPub") : t("soEst");
+    const soNote = (standoverOkVsCur && standoverClr < -5) ? t("soCurNote", { curSO: fmtL(curStandover) }) : "";
+    const saStr = (best.stem_angle_deg > 0 ? "+" : "") + best.stem_angle_deg;
     const mathSteps = [
-      { label: "1. Body & Standover Check", status: effStandoverClr >= -5 ? "ok" : effStandoverClr >= -25 ? "warn" : "bad",
-        detail: `${soKind} standover ${standover.toFixed(0)} mm vs your inseam + shoes (~${inseamShoes.toFixed(0)} mm) → ${standoverClr >= 0 ? "+" : ""}${standoverClr.toFixed(0)} mm clearance.${soNote}` },
-      { label: "2. Saddle Position", status: sadReachable ? "ok" : (hOk && sadXErr <= 8) ? "warn" : "bad",
-        detail: `STA ${sz.sta_deg}° with ${bestOff} mm offset post (${railDesc}). Saddle height ${effSH.toFixed(0)} mm (allowed ${minSH.toFixed(0)}–${maxSH.toFixed(0)} mm).` },
-      { label: "3. Cockpit Reach & Bar Height Math", status: (absDX <= 12 && Math.abs(dy) <= 12) ? "ok" : (grade === "aero" || grade === "upright") ? "info" : absDX <= 20 ? "warn" : "bad",
-        detail: `Frame stack ${sz.stack_mm} / reach ${sz.reach_mm} mm + ${m.cockpit.headset_cover_mm} mm headset + ${best.spacers_mm} mm spacers (max ${m.cockpit.max_spacers_mm}) + ${best.stem_length_mm} mm (${best.stem_angle_deg>0?"+":""}${best.stem_angle_deg}°) stem → Bar X ${best.bar_x.toFixed(0)} mm (${best.dx_mm>=0?"+":""}${best.dx_mm.toFixed(0)} mm vs yours), Bar Y ${best.bar_y.toFixed(0)} mm (${best.dy_mm>=0?"+":""}${best.dy_mm.toFixed(0)} mm vs yours).` },
-      { label: "4. Riding Posture Shift", status: Math.abs(dy) <= 12 ? "ok" : (grade === "aero" || grade === "upright") ? "info" : "warn",
-        detail: `Saddle-to-bar drop changes ${curDrop>=0?"+":""}${curDrop.toFixed(0)} mm → ${newDrop>=0?"+":""}${newDrop.toFixed(0)} mm (${newDrop>0?"bars below saddle":"bars above saddle"}); back angle ${curTorso}° → ${newTorso}°.` }
+      { label: t("ms1Lbl"), status: effStandoverClr >= -5 ? "ok" : effStandoverClr >= -25 ? "warn" : "bad",
+        detail: t("ms1Det", { kind: soKind, so: fmtL(standover), ins: fmtL(inseamShoes), clr: fmtSL(standoverClr), note: soNote }) },
+      { label: t("ms2Lbl"), status: sadReachable ? "ok" : (hOk && sadXErr <= 8) ? "warn" : "bad",
+        detail: t("ms2Det", { sta: sz.sta_deg, off: bestOff, rail: railDesc, sh: fmtL(effSH), minSH: fmtL(minSH), maxSH: fmtL(maxSH) }) },
+      { label: t("ms3Lbl"), status: (absDX <= 12 && Math.abs(dy) <= 12) ? "ok" : (grade === "aero" || grade === "upright") ? "info" : absDX <= 20 ? "warn" : "bad",
+        detail: t("ms3Det", { st: fmtL(sz.stack_mm), rc: fmtL(sz.reach_mm), hs: fmtL(m.cockpit.headset_cover_mm), sp: fmtL(best.spacers_mm), maxSp: fmtL(m.cockpit.max_spacers_mm), sl: best.stem_length_mm, sa: saStr, bx: fmtL(best.bar_x), dx: fmtSL(best.dx_mm), by: fmtL(best.bar_y), dy: fmtSL(best.dy_mm) }) },
+      { label: t("ms4Lbl"), status: Math.abs(dy) <= 12 ? "ok" : (grade === "aero" || grade === "upright") ? "info" : "warn",
+        detail: t("ms4Det", { curD: fmtSL(curDrop), newD: fmtSL(newDrop), dropDir: newDrop > 0 ? t("dropBelow") : t("dropAbove"), curT: curTorso, newT: newTorso }) }
     ];
 
     const wheelR = 311 + tireW;
     const shoeLen = 210 + Math.max(0, (fp.shoe_size_us || 8) - 4) * 8.47;
     const toeClr = Math.round((sz.front_center_mm - ((fp.crank_length_mm || 170) + shoeLen * 0.36 + 8 + wheelR)) * 10) / 10;
-    const toeNote = toeClr < -10 ? `Likely toe overlap (~${Math.abs(toeClr).toFixed(0)} mm in tight U-turns). Normal on small race frames — keep outside pedal down.`
-      : toeClr < 5 ? `Slight toe overlap possible (${toeClr >= 0 ? "+" : ""}${toeClr.toFixed(0)} mm clearance) in sharp low-speed turns.`
-      : `No toe overlap expected (+${toeClr.toFixed(0)} mm clearance).`;
+    const toeNote = toeClr < -10 ? t("toeLikely", { gap: fmtL(Math.abs(toeClr)) })
+      : toeClr < 5 ? t("toeSlight", { clr: fmtSL(toeClr) })
+      : t("toeNone", { clr: fmtSL(toeClr) });
 
     const dTrail = curSz ? Math.round((sz.trail_mm - curSz.trail_mm) * 10) / 10 : null;
     const dWb = curSz ? Math.round(sz.wheelbase_mm - curSz.wheelbase_mm) : null;
-    const handlingNote = dTrail === null ? "Balanced road steering."
-      : dTrail <= -3 ? `Quicker, livelier steering (${Math.abs(dTrail)} mm less trail${dWb ? `, ${dWb>0?"+":""}${dWb} mm wheelbase` : ""}).`
-      : dTrail >= 3 ? `Calmer, steadier steering (+${dTrail} mm more trail${dWb ? `, ${dWb>0?"+":""}${dWb} mm wheelbase` : ""}).`
-      : `Very similar steering feel to your current bike (${dTrail>=0?"+":""}${dTrail} mm trail).`;
+    const wbStr = dWb ? t("handWb", { dwb: fmtSL(dWb) }) : "";
+    const handlingNote = dTrail === null ? t("handBalanced")
+      : dTrail <= -3 ? t("handQuick", { dt: Math.abs(dTrail), wb: wbStr })
+      : dTrail >= 3 ? t("handCalm", { dt: dTrail, wb: wbStr })
+      : t("handSim", { dt: (dTrail >= 0 ? "+" : "") + dTrail });
 
     const parts = [];
-    if (sz.stock_stem_mm && best.stem_length_mm !== sz.stock_stem_mm) parts.push(`Swap stock ${sz.stock_stem_mm} mm stem → ${best.stem_length_mm} mm (${best.stem_angle_deg>0?"+":""}${best.stem_angle_deg}°)`);
-    else if (best.stem_angle_deg > 0) parts.push(`Flip stem upward to +${best.stem_angle_deg}°`);
-    if (sz.stock_crank_mm && Math.abs(sz.stock_crank_mm - fp.crank_length_mm) >= 2.5) parts.push(`Stock crank is ${sz.stock_crank_mm} mm vs your ${fp.crank_length_mm} mm`);
-    if (bestOff !== m.seatpost.offsets_mm[0]) parts.push(`Use ${bestOff} mm offset seatpost`);
+    if (sz.stock_stem_mm && best.stem_length_mm !== sz.stock_stem_mm) parts.push(t("partSwapStem", { stock: sz.stock_stem_mm, rec: best.stem_length_mm, ang: saStr }));
+    else if (best.stem_angle_deg > 0) parts.push(t("partFlipStem", { ang: best.stem_angle_deg }));
+    if (sz.stock_crank_mm && Math.abs(sz.stock_crank_mm - fp.crank_length_mm) >= 2.5) parts.push(t("partCrank", { stock: sz.stock_crank_mm, yours: fp.crank_length_mm }));
+    if (bestOff !== m.seatpost.offsets_mm[0]) parts.push(t("partPost", { off: bestOff }));
 
     const dp = [];
-    if (Math.abs(best.dy_mm) >= 2) dp.push(`${Math.abs(best.dy_mm).toFixed(0)} mm ${best.dy_mm > 0 ? "higher" : "lower"}`);
-    if (Math.abs(best.dx_mm) >= 2) dp.push(`${Math.abs(best.dx_mm).toFixed(0)} mm ${best.dx_mm > 0 ? "farther" : "closer"}`);
-    const barDeltaText = dp.length ? "Bars " + dp.join(" and ") : "Bars match your exact position (within 2 mm)";
+    if (Math.abs(best.dy_mm) >= 2) dp.push(best.dy_mm > 0 ? t("bdHigher", { d: fmtL(Math.abs(best.dy_mm)) }) : t("bdLower", { d: fmtL(Math.abs(best.dy_mm)) }));
+    if (Math.abs(best.dx_mm) >= 2) dp.push(best.dx_mm > 0 ? t("bdFarther", { d: fmtL(Math.abs(best.dx_mm)) }) : t("bdCloser", { d: fmtL(Math.abs(best.dx_mm)) }));
+    const barDeltaText = dp.length ? t("bdPrefix", { parts: dp.join(t("bdAnd")) }) : t("bdMatch");
 
     const gRank = { exact: 0, aero: 1, upright: 1, close: 2, too_small: 3, too_big: 3, no: 4 }[grade];
     const sortScore = gRank * 10000 + (m.cockpit.verified ? 0 : 1000) + absDX * 1.5 + Math.abs(dy) * 0.6 + Math.max(0, -standoverClr) * 2.0;
@@ -899,27 +1218,27 @@
 
       host.innerHTML = `
         <div class="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--background)]">
-          <div class="relative h-[280px] sm:h-[340px]">
+          <div class="relative h-[296px] sm:h-[348px]">
             <canvas class="w-full h-full block"></canvas>
             <div class="absolute top-2 left-2 right-2 flex flex-wrap justify-between gap-1.5 pointer-events-none">
-              <span data-r="pill" class="px-2.5 py-1 rounded-lg bg-[var(--card)]/95 border border-[var(--border)] text-xs font-bold shadow-xs"></span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#14171A]/85 text-[#F6F5F1] font-mono text-xs">Knee <b data-r="knee">—°</b> · Back <b data-r="back">—°</b></span>
+              <span data-r="pill" class="px-2.5 py-1 rounded-lg bg-[var(--card)]/95 border border-[var(--border)] text-[11px] sm:text-xs leading-tight font-bold shadow-xs"></span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#14171A]/85 text-[#F6F5F1] font-mono text-[11px] sm:text-xs leading-tight whitespace-nowrap"><span data-r="kneeLbl">${t("stageKnee")}</span> <b data-r="knee">—°</b> · <span data-r="backLbl">${t("stageBack")}</span> <b data-r="back">—°</b></span>
             </div>
             <div class="absolute bottom-2 left-2 flex gap-2 text-xs pointer-events-none" data-r="legend">
-              <span class="px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)]"><span class="inline-block w-2 h-2 rounded-full bg-[#3B82F6] mr-1"></span>Current</span>
-              <span class="px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)]"><span class="inline-block w-2 h-2 rounded-full bg-[#D94826] mr-1"></span>Target</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)]"><span class="inline-block w-2 h-2 rounded-full bg-[#3B82F6] mr-1"></span><span data-r="legCur">${t("stageLegCurrent")}</span></span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)]"><span class="inline-block w-2 h-2 rounded-full bg-[#D94826] mr-1"></span><span data-r="legTgt">${t("stageLegTarget")}</span></span>
             </div>
           </div>
           <div class="px-2.5 py-2 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-xs">
             <div class="flex flex-wrap gap-1" data-r="modes">
-              <button type="button" data-m="new" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">Target</button>
-              <button type="button" data-m="compare" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">Overlay</button>
-              <button type="button" data-m="current" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">Current</button>
+              <button type="button" data-m="new" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${t("stageBtnTarget")}</button>
+              <button type="button" data-m="compare" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${t("stageBtnOverlay")}</button>
+              <button type="button" data-m="current" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${t("stageBtnCurrent")}</button>
             </div>
             <div class="flex flex-wrap gap-1">
-              <button type="button" data-a="replay" class="px-2 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">↻ Replay</button>
-              <button type="button" data-a="pedal" class="px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">${this.pedaling ? "⏸ Pedal" : "▶ Pedal"}</button>
-              <button type="button" data-a="rot" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${Math.abs(this.yaw) < 0.1 ? "3/4 View" : "Side"}</button>
+              <button type="button" data-a="replay" class="px-2 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">${t("stageBtnReplay")}</button>
+              <button type="button" data-a="pedal" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">${this._pedalHtml()}</button>
+              <button type="button" data-a="rot" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${Math.abs(this.yaw) < 0.1 ? t("stageBtn34") : t("stageBtnSide")}</button>
               <button type="button" data-a="dim" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${this.is3D ? "2D" : "3D"}</button>
             </div>
           </div>
@@ -934,11 +1253,11 @@
       }));
       host.querySelector('[data-a="replay"]').addEventListener("click", () => { this.morphing = true; this.morphT = 0; this.morphStart = performance.now(); });
       const pb = host.querySelector('[data-a="pedal"]');
-      pb.addEventListener("click", () => { this.pedaling = !this.pedaling; pb.textContent = this.pedaling ? "⏸ Pedal" : "▶ Pedal"; });
+      pb.addEventListener("click", () => { this.pedaling = !this.pedaling; pb.innerHTML = this._pedalHtml(); });
       const rb = host.querySelector('[data-a="rot"]');
       rb.addEventListener("click", () => {
-        if (Math.abs(this.yaw) < 0.1) { this.yaw = 0.55; this.pitch = 0.18; rb.textContent = "Side"; }
-        else { this.yaw = 0; this.pitch = 0.05; rb.textContent = "3/4 View"; }
+        if (Math.abs(this.yaw) < 0.1) { this.yaw = 0.55; this.pitch = 0.18; rb.textContent = t("stageBtnSide"); }
+        else { this.yaw = 0; this.pitch = 0.05; rb.textContent = t("stageBtn34"); }
       });
       const db = host.querySelector('[data-a="dim"]');
       db.addEventListener("click", () => { this.is3D = !this.is3D; db.textContent = this.is3D ? "2D" : "3D"; if (!this.is3D) { this.yaw = 0; this.pitch = 0; } });
@@ -973,6 +1292,29 @@
       requestAnimationFrame(loop);
     }
 
+    _pedalHtml() {
+      const ico = this.pedaling
+        ? '<svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" rx="0.6"/><rect x="6" y="1" width="2.5" height="8" rx="0.6"/></svg>'
+        : '<svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><polygon points="2,1 9,5 2,9"/></svg>';
+      return `${ico}<span>${this.pedaling ? t("stageBtnPause") : t("stageBtnPlay")}</span>`;
+    }
+
+    syncLabels() {
+      const q = sel => this.host.querySelector(sel);
+      if (q('[data-r="kneeLbl"]')) q('[data-r="kneeLbl"]').textContent = t("stageKnee");
+      if (q('[data-r="backLbl"]')) q('[data-r="backLbl"]').textContent = t("stageBack");
+      if (q('[data-r="legCur"]')) q('[data-r="legCur"]').textContent = t("stageLegCurrent");
+      if (q('[data-r="legTgt"]')) q('[data-r="legTgt"]').textContent = t("stageLegTarget");
+      if (q('[data-m="new"]')) q('[data-m="new"]').textContent = t("stageBtnTarget");
+      if (q('[data-m="compare"]')) q('[data-m="compare"]').textContent = t("stageBtnOverlay");
+      if (q('[data-m="current"]')) q('[data-m="current"]').textContent = t("stageBtnCurrent");
+      if (q('[data-a="replay"]')) q('[data-a="replay"]').textContent = t("stageBtnReplay");
+      if (q('[data-a="pedal"]')) q('[data-a="pedal"]').innerHTML = this._pedalHtml();
+      if (q('[data-a="rot"]')) q('[data-a="rot"]').textContent = Math.abs(this.yaw) < 0.1 ? t("stageBtn34") : t("stageBtnSide");
+      if (q('[data-a="dim"]')) q('[data-a="dim"]').textContent = this.is3D ? "2D" : "3D";
+      if (this.single) this.baseLabel = t("stageCurPos");
+    }
+
     getViewState() {
       return { angle: this.angle, yaw: this.yaw, pitch: this.pitch, is3D: this.is3D, pedaling: this.pedaling, mode: this.mode };
     }
@@ -986,7 +1328,7 @@
 
     setData({ cur, tgt, fp, label, single = false }) {
       this.cur = cur; this.tgt = tgt || cur; this.fp = fp; this.single = single;
-      this.baseLabel = label || "Your current bike position";
+      this.baseLabel = label || t("stageCurPos");
       this.host.querySelector('[data-r="modes"]').style.display = single ? "none" : "flex";
       this.host.querySelector('[data-a="replay"]').style.display = single ? "none" : "";
       this.host.querySelector('[data-r="legend"]').style.display = single ? "none" : "flex";
@@ -1010,13 +1352,14 @@
       const cs = getComputedStyle(document.documentElement);
       const fg = cs.getPropertyValue("--foreground").trim() || "#14171A";
       const muted = cs.getPropertyValue("--muted-foreground").trim() || "#64748B";
+      const isDark = fg.toLowerCase() === "#f1f5f9";
       const accent = "#D94826", ghostCol = "#3B82F6", alertCol = "#E11D48";
 
       ctx.clearRect(0, 0, W, H);
       const curP = bikePts(this.cur.g, this.cur.c, this.fp.tire_width_mm);
       const tgtP = bikePts(this.tgt.g, this.tgt.c, this.fp.tire_width_mm);
-      const t = this.mode === "current" ? 0 : this.morphT;
-      const p = t <= 0.001 ? curP : t >= 0.999 ? tgtP : lerpPts(curP, tgtP, t);
+      const tLerp = this.mode === "current" ? 0 : this.morphT;
+      const p = tLerp <= 0.001 ? curP : tLerp >= 0.999 ? tgtP : lerpPts(curP, tgtP, tLerp);
       // Keep the stick figure FIXED in the rider's current bike posture so ONLY the bike changes across target sizes!
       const pose = riderPose(curP, this.fp, this.angle);
       const tgtPose = (!this.single && this.mode !== "current") ? riderPose(tgtP, this.fp, this.angle) : pose;
@@ -1025,27 +1368,43 @@
 
       if (!this.single && this.mode !== "current") {
         if (tgtPose.maxPedalGapMm > 3) {
-          this.pill.textContent = `⚠ Leg too short — foot misses pedal by ${tgtPose.maxPedalGapMm} mm at bottom of stroke!`;
+          this.pill.textContent = t("stageAlertLeg", { gap: fmtL(tgtPose.maxPedalGapMm) });
           this.pill.style.color = alertCol;
         } else if (tgtPose.handGapMm > 3) {
-          this.pill.textContent = `⚠ Reach too long — hands fall ${tgtPose.handGapMm} mm short of hoods!`;
+          this.pill.textContent = t("stageAlertHand", { gap: fmtL(tgtPose.handGapMm) });
           this.pill.style.color = alertCol;
         } else {
           this.pill.textContent = this.baseLabel;
           this.pill.style.color = "";
         }
       } else {
-        this.pill.textContent = this.single ? "Your current bike position" : "Current bike";
+        this.pill.textContent = this.single ? t("stageCurPos") : t("stageCurBike");
         this.pill.style.color = "";
       }
 
-      const scale = Math.min(W / 1850, H / 1550);
-      const cyOff = H * 0.62, cxOff = W * 0.47;
+      // Dynamic camera framing derived STRICTLY from curP & fixed pose (NEVER tgtP!)
+      // Fits petite 150 cm up to tall 205 cm riders cleanly with zero wheel clipping & zero HUD collision,
+      // while preserving 0-px stick figure invariance across every target frame size!
+      const minX = curP.ra.x - curP.wR - 80;
+      const maxX = Math.max(curP.fa.x + curP.wR, curP.hoods.x + 60) + 110;
+      const minY = curP.floorY - 22;
+      const maxY = pose.head.y + 92;
+      const topPad = W < 480 ? 78 : 50;
+      const botPad = 24;
+      const sidePad = 14;
+      const availW = Math.max(120, W - sidePad * 2);
+      const availH = Math.max(120, H - topPad - botPad);
+      const scale = Math.min(availW / (maxX - minX), availH / (maxY - minY));
+      const xMid = (minX + maxX) / 2;
+      const yMid = (minY + maxY) / 2;
+      const cxOff = W / 2;
+      const cyOff = topPad + availH / 2;
+
       const cY = Math.cos(this.is3D ? this.yaw : 0), sY = Math.sin(this.is3D ? this.yaw : 0);
       const cP = Math.cos(this.is3D ? this.pitch : 0), sP = Math.sin(this.is3D ? this.pitch : 0);
 
       const proj = (x, y, z = 0) => {
-        const dx = x - 60, dy = y - 420;
+        const dx = x - xMid, dy = y - yMid;
         const rx = dx * cY + z * sY, rz = -dx * sY + z * cY;
         const ry = dy * cP - rz * sP, rz2 = dy * sP + rz * cP;
         const persp = this.is3D ? (2800 / (2800 - rz2)) : 1;
@@ -1068,7 +1427,7 @@
         ctx.stroke(); ctx.restore();
       };
 
-      seg({ x: -820, y: curP.floorY }, { x: 960, y: curP.floorY }, 3, muted + "55");
+      seg({ x: minX + 20, y: curP.floorY }, { x: maxX - 20, y: curP.floorY }, 3, muted + "55");
       const drawBike = (bp, col, acc, ghost = false) => {
         ctx.save(); if (ghost) ctx.globalAlpha = 0.36;
         const d = ghost ? [6, 5] : null;
@@ -1086,13 +1445,15 @@
         ctx.restore();
       };
 
+      const torsoCol = isDark ? "#94A3B8" : "#3B4856";
+      const thighFrontCol = isDark ? "#64748B" : "#26303B";
+      const thighRearCol = isDark ? "#475569" : "#334155";
       const drawLeg = (legObj, zHip, zPed, alpha) => {
         ctx.save(); ctx.globalAlpha = alpha;
         seg(curP.bb, legObj.p, 13, muted, zHip * 0.8, zPed);
-        // Pedal spindle dot
         const pp = proj(legObj.p.x, legObj.p.y, zPed);
         ctx.fillStyle = muted; ctx.beginPath(); ctx.arc(pp.x, pp.y, 12 * pp.s, 0, Math.PI*2); ctx.fill();
-        seg(pose.hip, legObj.k, 47, alpha < 0.7 ? "#334155" : "#26303B", zHip, zPed);
+        seg(pose.hip, legObj.k, 47, alpha < 0.7 ? thighRearCol : thighFrontCol, zHip, zPed);
         seg(legObj.k, legObj.a, 33, "#D4A882", zPed, zPed);
         seg(legObj.a, { x: legObj.tip.x + 42, y: legObj.tip.y }, 27, accent, zPed, zPed);
         ctx.restore();
@@ -1101,9 +1462,9 @@
       if (!this.single && (this.mode === "compare" || this.morphing)) drawBike(curP, ghostCol, ghostCol, true);
       drawLeg(pose.lLeg, -70, -85, 0.45);
       drawBike(p, fg, accent, false);
-      seg(pose.hip, pose.sh, 64, "#3B4856", 0, 0);
+      seg(pose.hip, pose.sh, 64, torsoCol, 0, 0);
       [-165, 165].forEach(z => {
-        seg(pose.sh, pose.elb, 28, "#3B4856", z, z);
+        seg(pose.sh, pose.elb, 28, torsoCol, z, z);
         seg(pose.elb, pose.hand, 22, "#D4A882", z, z > 0 ? 185 : -185);
       });
       const hp = proj(pose.head.x, pose.head.y, 0);
@@ -1111,7 +1472,6 @@
       ctx.fillStyle = "#F6F5F1"; ctx.strokeStyle = "#14171A"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(hp.x, hp.y - 4*hp.s, 72 * hp.s, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
       drawLeg(pose.rLeg, 70, 85, 1.0);
-      // Visual delta markers between fixed rider contact points and target bike contact points
       if (!this.single && this.mode !== "current") {
         if (Math.hypot(p.bar.x - curP.bar.x, p.bar.y - curP.bar.y) > 3) {
           seg(curP.bar, p.bar, 10, accent, 200, 200, [6, 5]);
@@ -1142,18 +1502,49 @@
     { id:"done", title:"Ready to check any target bike!", plain:"Your coordinates are locked in", tip:"Tap Check a Target Bike to test Cervélo S5, X-Lab AD9/AD8, Colnago V4Rs, Tarmac SL8, or any of our 140 road frames across 24 brands.", svg:"<svg class=\"guide-anim-svg\" viewBox=\"0 0 540 236\" style=\"width:100%; max-width:540px; height:auto;\" role=\"img\" aria-label=\"Technical road bicycle diagram showing saddle nose to bar clamp distance and saddle-to-bar vertical drop\">\n        <defs>\n          <marker id=\"g6-r\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M1 1.5 L8.5 5 L1 8.5 z\" fill=\"#D94826\"/></marker>\n          <marker id=\"g6-g\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M1 1.5 L8.5 5 L1 8.5 z\" fill=\"#137A48\"/></marker>\n        </defs>\n        \n  <line x1=\"58\" y1=\"216\" x2=\"466\" y2=\"216\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <g stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.72\">\n    <!-- Rear Wheel -->\n    <circle cx=\"150\" cy=\"154\" r=\"60\" fill=\"none\" stroke=\"#334155\" stroke-width=\"5\"/>\n    <circle cx=\"150\" cy=\"154\" r=\"55\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"4\"/>\n    <g stroke=\"#CBD5E1\" stroke-width=\"0.85\">\n      <line x1=\"150\" y1=\"103\" x2=\"150\" y2=\"205\"/><line x1=\"99\" y1=\"154\" x2=\"201\" y2=\"154\"/>\n      <line x1=\"114\" y1=\"118\" x2=\"186\" y2=\"190\"/><line x1=\"186\" y1=\"118\" x2=\"114\" y2=\"190\"/>\n      <line x1=\"130\" y1=\"107\" x2=\"170\" y2=\"201\"/><line x1=\"170\" y1=\"107\" x2=\"130\" y2=\"201\"/>\n    </g>\n    <circle cx=\"150\" cy=\"154\" r=\"12\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\"/>\n    <circle cx=\"150\" cy=\"154\" r=\"7\" fill=\"#E2E8F0\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n    <!-- Front Wheel -->\n    <circle cx=\"358\" cy=\"154\" r=\"60\" fill=\"none\" stroke=\"#334155\" stroke-width=\"5\"/>\n    <circle cx=\"358\" cy=\"154\" r=\"55\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"4\"/>\n    <g stroke=\"#CBD5E1\" stroke-width=\"0.85\">\n      <line x1=\"358\" y1=\"103\" x2=\"358\" y2=\"205\"/><line x1=\"307\" y1=\"154\" x2=\"409\" y2=\"154\"/>\n      <line x1=\"322\" y1=\"118\" x2=\"394\" y2=\"190\"/><line x1=\"394\" y1=\"118\" x2=\"322\" y2=\"190\"/>\n      <line x1=\"338\" y1=\"107\" x2=\"378\" y2=\"201\"/><line x1=\"378\" y1=\"107\" x2=\"338\" y2=\"201\"/>\n    </g>\n    <circle cx=\"358\" cy=\"154\" r=\"12\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\"/>\n    <circle cx=\"358\" cy=\"154\" r=\"4.5\" fill=\"#475569\"/>\n    <!-- Chain & Carbon Road Frame -->\n    <line x1=\"150\" y1=\"147\" x2=\"236\" y2=\"154\" stroke=\"#94A3B8\" stroke-width=\"1.3\" stroke-dasharray=\"2.5 1.5\"/>\n    <line x1=\"150\" y1=\"161\" x2=\"236\" y2=\"182\" stroke=\"#94A3B8\" stroke-width=\"1.3\" stroke-dasharray=\"2.5 1.5\"/>\n    <line x1=\"150\" y1=\"154\" x2=\"236\" y2=\"168\" stroke=\"#64748B\" stroke-width=\"3.6\"/>\n    <line x1=\"150\" y1=\"154\" x2=\"213\" y2=\"90\" stroke=\"#64748B\" stroke-width=\"2.5\"/>\n    <line x1=\"236\" y1=\"168\" x2=\"208\" y2=\"75\" stroke=\"#475569\" stroke-width=\"5\"/>\n    <line x1=\"208\" y1=\"75\" x2=\"315\" y2=\"59\" stroke=\"#475569\" stroke-width=\"4.8\"/>\n    <line x1=\"236\" y1=\"168\" x2=\"321\" y2=\"81\" stroke=\"#475569\" stroke-width=\"6.2\"/>\n    <line x1=\"315\" y1=\"59\" x2=\"322\" y2=\"83\" stroke=\"#334155\" stroke-width=\"6.8\"/>\n    <path d=\"M 322 82 Q 335 118 358 154\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4.8\"/>\n    <!-- Crankset & Pedal -->\n    <circle cx=\"236\" cy=\"168\" r=\"14.5\" fill=\"#F1F5F9\" stroke=\"#475569\" stroke-width=\"2.2\"/>\n    <circle cx=\"236\" cy=\"168\" r=\"9.5\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"1.3\"/>\n    <line x1=\"236\" y1=\"168\" x2=\"256\" y2=\"194\" stroke=\"#334155\" stroke-width=\"3.6\"/>\n    <line x1=\"250\" y1=\"195\" x2=\"263\" y2=\"195\" stroke=\"#1E293B\" stroke-width=\"3\"/>\n    <!-- Seatpost, Rails & Saddle (Saddle top at y=36, nose at x=228) -->\n    <line x1=\"208\" y1=\"75\" x2=\"199\" y2=\"46\" stroke=\"#64748B\" stroke-width=\"3.8\"/>\n    <path d=\"M 181 46 L 216 46 L 220 41 M 181 46 L 177 41\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n    <path d=\"M 169 36 Q 186 40 203 38 L 228 39 Q 232 40 228 42 L 201 42 Q 181 43 168 39 Z\" fill=\"#1E293B\"/>\n    <!-- Spacers, Stem, Drop Handlebar & Brake Hood (Bar clamp at 335,44) -->\n    <line x1=\"315\" y1=\"59\" x2=\"311\" y2=\"47\" stroke=\"#64748B\" stroke-width=\"4.5\"/>\n    <line x1=\"311\" y1=\"47\" x2=\"335\" y2=\"44\" stroke=\"#334155\" stroke-width=\"4.5\"/>\n    <path d=\"M 335 44 L 356 44 C 369 44 370 67 354 72 L 338 72\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"3.8\"/>\n    <path d=\"M 351 44 L 358 31 L 365 33 L 362 46 Z\" fill=\"#1E293B\"/>\n    <path d=\"M 362 45 Q 366 54 363 63\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"/>\n  </g>\n\n        <!-- Level line from saddle top (y=37) across to right -->\n        <line x1=\"202\" y1=\"37\" x2=\"432\" y2=\"37\" stroke=\"#137A48\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/>\n        <line x1=\"335\" y1=\"44\" x2=\"432\" y2=\"44\" stroke=\"#137A48\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/>\n        <!-- Nose (228, 39) -> Bar Clamp (335, 44) -->\n        <line x1=\"231\" y1=\"39\" x2=\"332\" y2=\"44\" stroke=\"#D94826\" stroke-width=\"2.8\" marker-start=\"url(#g6-r)\" marker-end=\"url(#g6-r)\"/>\n        <!-- Target Pins -->\n        <circle cx=\"228\" cy=\"39\" r=\"5\" fill=\"#D94826\" stroke=\"#FFFFFF\" stroke-width=\"2\"/>\n        <circle cx=\"335\" cy=\"44\" r=\"5\" fill=\"#D94826\" stroke=\"#FFFFFF\" stroke-width=\"2\"/>\n        <!-- Callout Pills -->\n        <rect x=\"204\" y=\"6\" width=\"154\" height=\"20\" rx=\"10\" fill=\"#FFF7ED\" stroke=\"#D94826\" stroke-width=\"1.2\"/>\n        <text x=\"281\" y=\"19.5\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\" fill=\"#D94826\">Nose → Bar Clamp</text>\n\n        <line x1=\"422\" y1=\"37\" x2=\"422\" y2=\"44\" stroke=\"#137A48\" stroke-width=\"3\"/>\n        <rect x=\"432\" y=\"29\" width=\"98\" height=\"22\" rx=\"11\" fill=\"#ECFDF5\" stroke=\"#137A48\" stroke-width=\"1.2\"/>\n        <text x=\"481\" y=\"43.5\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\" fill=\"#137A48\">Bar Drop</text>\n      </svg>" }
   ];
 
-  const GLOSS = {
-    stack: ["How tall the front of the frame is (Stack)", "Vertical height from crank center to the top of the head tube. Aero bikes have lower stack for a faster, more tucked posture."],
-    reach: ["How far forward the frame is (Reach)", "Horizontal distance from crank center to top of head tube. Paired with stem length, this sets how stretched out you feel."],
-    standover: ["Top tube clearance when standing (Standover)", "Height from the ground to the middle of the top tube. If standover is much taller than your inseam + cycling shoes (~28 mm), the frame is Too Big for safe stops."],
-    spacers: ["Height rings under the stem (Spacers)", "Rings stacked under the stem to raise your handlebars. Integrated aero cockpits often cap spacers at 15–30 mm."],
-  };
+  function localizeStepSvg(svg) {
+    if (st.lang !== "vi") return svg;
+    const pairs = [
+      [">WALL<", ">TƯỜNG<"],
+      [">Height<", ">Chiều cao<"],
+      [">Inseam<", ">Đáy quần<"],
+      [">Hardcover book<", ">Sách bìa cứng<"],
+      [">Arm Span (tip to tip)<", ">Sải tay (2 đầu ngón)<"],
+      [">Size sticker here<", ">Tem cỡ khung ở đây<"],
+      [">Check seat tube, top tube, or purchase receipt<", ">Xem trên ống yên, gióng ngang hoặc hóa đơn mua xe<"],
+      [">Top center of saddle<", ">Mặt trên giữa yên<"],
+      [">Saddle Height (mm)<", ">Độ cao yên (mm)<"],
+      [">Crank Bolt Center<", ">Tâm ốc trục giữa<"],
+      [">Drop weighted string from nose<", ">Thả dây dọi từ mũi yên<"],
+      [">Setback (20–75 mm)<", ">Độ lùi (20–75 mm)<"],
+      [">Stem Length (mm)<", ">Dài pô-tăng (mm)<"],
+      [">Spacers (e.g. 30 mm)<", ">Vòng đệm (vd 30 mm)<"],
+      [">Negative (−6°) angles down · Positive (+6°) angles up<", ">Góc âm (−6°) chúc xuống · Góc dương (+6°) hướng lên<"],
+      [">Crank Length (mm)<", ">Dài giò dĩa (mm)<"],
+      [">Stamped on inside of crank arm near pedal<", ">Số dập mặt trong giò dĩa gần bàn đạp<"],
+      [">Tire Width (28c)<", ">Bề rộng lốp (28c)<"],
+      [">Printed on tire sidewall<", ">In trên hông lốp xe<"],
+      [">Nose → Bar Clamp<", ">Mũi yên → Ghi-đông<"],
+      [">Bar Drop<", ">Độ chênh lái<"],
+    ];
+    let out = svg;
+    for (const [en, vi] of pairs) out = out.replaceAll(en, vi);
+    return out;
+  }
 
-  const N_MODELS = MODELS.length;
-  const N_BRANDS = new Set(MODELS.map(m => m.brand)).size;
-  const I18N = {
-    en: { appTitle:"Fit-First Bike Studio", navFit:"1. My Current Bike", navCheck:"2. Check a Target Bike", navAll:`Compare All ${N_MODELS} Frames`, ctaCheck:"Check a Bike →", heroTitle:"Enter your current bike & measurements.", heroSub:"Tell the app how your current bike is set up (or enter X/Y or A–E measurements), then see exactly how you will fit on any target bike and size." },
-    vi: { appTitle:"Fit-First Đo Dáng Xe", navFit:"1. Xe Hiện Tại", navCheck:"2. Kiểm Tra Xe Mới", navAll:`So Sánh ${N_MODELS} Khung`, ctaCheck:"Kiểm Tra Xe →", heroTitle:"Nhập thông số xe hiện tại của bạn.", heroSub:"Nhập các số đo dáng xe hiện tại (từng bước, tọa độ X/Y hoặc đo A–E), sau đó xem chính xác bạn sẽ ngồi thế nào trên bất kỳ khung xe nào." }
+  const GLOSS = {
+    en: {
+      stack: ["How tall the front of the frame is (Stack)", "Vertical height from crank center to the top of the head tube. Aero bikes have lower stack for a faster, more tucked posture."],
+      reach: ["How far forward the frame is (Reach)", "Horizontal distance from crank center to top of head tube. Paired with stem length, this sets how stretched out you feel."],
+      standover: ["Top tube clearance when standing (Standover)", "Height from the ground to the middle of the top tube. If standover is much taller than your inseam + cycling shoes (~28 mm), the frame is Too Big for safe stops."],
+      spacers: ["Height rings under the stem (Spacers)", "Rings stacked under the stem to raise your handlebars. Integrated aero cockpits often cap spacers at 15–30 mm."],
+    },
+    vi: {
+      stack: ["Độ cao đầu khung xe (Stack)", "Khoảng cách thẳng đứng từ tâm trục giữa lên đến đỉnh ống cổ lái. Xe đua khí động (Aero) có Stack thấp hơn giúp tư thế cúi núp gió nhanh hơn."],
+      reach: ["Độ vươn về trước của khung (Reach)", "Khoảng cách ngang từ tâm trục giữa tới đỉnh ống cổ lái. Kết hợp cùng chiều dài pô-tăng, thông số này quyết định cảm giác rướn tay xa hay gần."],
+      standover: ["Độ thoáng gióng ngang khi đứng (Standover)", "Chiều cao từ mặt đất tới giữa gióng ngang. Nếu cao hơn đáng kể so với đáy quần + đế giày (~28 mm), khung sẽ bị Quá Lớn khi dừng xe."],
+      spacers: ["Vòng đệm nâng cổ lái (Spacers)", "Các vòng chêm đặt dưới pô-tăng để nâng cao ghi-đông. Ghi-đông liền khối aero thường giới hạn tổng vòng đệm ở mức 15–30 mm."],
+    }
   };
 
   const st = {
@@ -1162,13 +1553,34 @@
     targetId: "cervelo-s5", targetSz: null,
     g: { height_mm:1600, inseam_mm:686, arm_span_mm:1600, shoe_size_us:7.5, saddle_height_mm:610, saddle_setback_mm:25, stem_length_mm:90, stem_angle_deg:-6, spacers_mm:30, crank_length_mm:165, tire_width_mm:28 },
     fp: { saddle_x:-160, saddle_y:544.2, bar_x:426.1, bar_y:606.0, crank_length_mm:165, shoe_size_us:7.5, tire_width_mm:28, height_mm:1600, inseam_mm:686, arm_span_mm:1600 },
+    ae: { a:610, b:584, c:584, d:584, e:876, drop:72 },
   };
 
-  const fmtL = (mm) => st.unit === "in" ? (mm / 25.4).toFixed(1) + " in" : Math.round(mm) + " mm";
-  const fmtSL = (mm) => (mm > 0 ? "+" : mm < 0 ? "−" : "") + (st.unit === "in" ? (Math.abs(mm)/25.4).toFixed(2) + " in" : Math.round(Math.abs(mm)) + " mm");
-  const toDisp = (mm) => st.unit === "in" ? (mm / 25.4).toFixed(1) : Math.round(mm);
-  const fromDisp = (v) => { const n = parseFloat(v) || 0; return st.unit === "in" ? Math.round(n * 25.4 * 10) / 10 : n; };
+  const toDisp = (mm, u = st.unit) => u === "in" ? (mm / 25.4).toFixed(1) : Math.round(mm);
+  const fromDisp = (v, u = st.unit) => { const n = parseFloat(v) || 0; return u === "in" ? Math.round(n * 25.4 * 10) / 10 : n; };
   const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.style.opacity = "1"; clearTimeout(toast._t); toast._t = setTimeout(() => e.style.opacity = "0", 2400); };
+
+  let coordsDirty = false, aeDirty = false;
+  function syncCoordInputs() {
+    document.getElementById("c-sx").value = toDisp(st.fp.saddle_x);
+    document.getElementById("c-sy").value = toDisp(st.fp.saddle_y);
+    document.getElementById("c-bx").value = toDisp(st.fp.bar_x);
+    document.getElementById("c-by").value = toDisp(st.fp.bar_y);
+    document.getElementById("c-h").value = toDisp(st.fp.height_mm);
+    document.getElementById("c-ins").value = toDisp(st.fp.inseam_mm);
+    document.getElementById("c-crank").value = st.fp.crank_length_mm;
+    document.getElementById("c-shoe").value = st.fp.shoe_size_us;
+    coordsDirty = false;
+  }
+  function syncAEInputs() {
+    document.getElementById("ae-a").value = toDisp(st.ae.a);
+    document.getElementById("ae-b").value = toDisp(st.ae.b);
+    document.getElementById("ae-c").value = toDisp(st.ae.c);
+    document.getElementById("ae-d").value = toDisp(st.ae.d);
+    document.getElementById("ae-e").value = toDisp(st.ae.e);
+    document.getElementById("ae-drop").value = toDisp(st.ae.drop);
+    aeDirty = false;
+  }
 
   function gradeBadgeClass(g) {
     if (g === "exact") return "bg-[var(--success)]/15 text-[var(--success)]";
@@ -1194,18 +1606,24 @@
 
   let curStage = null, targetStage = null;
 
+  function persistState() {
+    try {
+      localStorage.setItem("ff_studio_v4", JSON.stringify({
+        lang: st.lang, unit: st.unit, label: st.label,
+        curId: st.curId, curSz: st.curSz, targetId: st.targetId,
+        g: st.g, fp: st.fp, ae: st.ae,
+      }));
+    } catch(_) {}
+  }
+
   function updateBannerAndCurrentPreview() {
-    const bLbl = document.getElementById("banner-label");
-    const bCrd = document.getElementById("banner-coords");
-    if (bLbl) bLbl.textContent = st.label;
-    if (bCrd) bCrd.textContent = `Saddle (${fmtL(st.fp.saddle_x)}, ${fmtL(st.fp.saddle_y)}) · Bar (${fmtL(st.fp.bar_x)}, ${fmtL(st.fp.bar_y)}) · Inseam ${fmtL(st.fp.inseam_mm)}`;
     if (st.view === "fit") {
       if (!curStage) curStage = new FitCanvasStage(document.getElementById("current-stage-host"));
       const { sz } = curModelSz();
       const b = { g: sz, c: curBikeCoords() };
       curStage.setData({ cur: b, tgt: b, fp: st.fp, single: true });
     }
-    try { localStorage.setItem("ff_studio_v4", JSON.stringify({ label: st.label, curId: st.curId, curSz: st.curSz, targetId: st.targetId, g: st.g, fp: st.fp })); } catch(_) {}
+    persistState();
   }
 
   function deriveFromGuide() {
@@ -1215,74 +1633,131 @@
     const sadX = Math.round((-Math.abs(st.g.saddle_setback_mm) - 135) * 10) / 10;
     const bp = computeBarPos(sz.stack_mm, sz.reach_mm, sz.hta_deg, m.cockpit.headset_cover_mm, st.g.spacers_mm, m.cockpit.stem_clamp_height_mm, st.g.stem_length_mm, st.g.stem_angle_deg);
     Object.assign(st.fp, { saddle_x: sadX, saddle_y: sadY, bar_x: bp.bar_x, bar_y: bp.bar_y, crank_length_mm: st.g.crank_length_mm, shoe_size_us: st.g.shoe_size_us, tire_width_mm: st.g.tire_width_mm, height_mm: st.g.height_mm, inseam_mm: st.g.inseam_mm, arm_span_mm: st.g.arm_span_mm });
+    syncCoordInputs();
     updateBannerAndCurrentPreview();
+  }
+
+  function validateGuideStep(stepId) {
+    const chk = document.getElementById("guide-check");
+    if (!chk) return;
+    const warns = [];
+    if (stepId === "body") {
+      const hEl = document.getElementById("gi-h"), iEl = document.getElementById("gi-i"), aEl = document.getElementById("gi-a");
+      const h = hEl ? fromDisp(hEl.value) : st.g.height_mm;
+      const ins = iEl ? fromDisp(iEl.value) : st.g.inseam_mm;
+      const arm = aEl ? fromDisp(aEl.value) : st.g.arm_span_mm;
+      if (st.unit === "mm" && h > 0 && h < 260) warns.push(t("valCmHintH"));
+      else if (h < 1300 || h > 2200) warns.push(t("valRangeH", { lo: fmtL(1300), hi: fmtL(2200) }));
+      if (ins < 550 || ins > 1100) warns.push(t("valRangeIns", { lo: fmtL(550), hi: fmtL(1100) }));
+      else if (h >= 1300 && ins >= h * 0.6) warns.push(t("valInsRatio"));
+      if (h >= 1300 && arm > 0 && (arm < h * 0.8 || arm > h * 1.2)) warns.push(t("valArmRatio"));
+    } else if (stepId === "sh") {
+      const el = document.getElementById("gi-sh");
+      const sh = el ? fromDisp(el.value) : st.g.saddle_height_mm;
+      const typ = st.g.inseam_mm * 0.883;
+      if (st.unit === "mm" && sh > 0 && sh < 120) warns.push(t("valCmHintSH"));
+      else if (sh < 450 || sh > 920) warns.push(t("valRangeSH", { lo: fmtL(450), hi: fmtL(920) }));
+      else if (typ >= 450 && Math.abs(sh - typ) > 55) warns.push(t("valFarSH", { typ: fmtL(typ) }));
+    } else if (stepId === "sb") {
+      const el = document.getElementById("gi-sb");
+      const sb = el ? fromDisp(el.value) : st.g.saddle_setback_mm;
+      if (sb < -20 || sb > 120) warns.push(t("valRangeSB", { lo: fmtL(0), hi: fmtL(100) }));
+    } else if (stepId === "stem") {
+      const slEl = document.getElementById("gi-sl"), spEl = document.getElementById("gi-sp");
+      const sl = slEl ? parseFloat(slEl.value) : st.g.stem_length_mm;
+      const sp = spEl ? fromDisp(spEl.value) : st.g.spacers_mm;
+      if (sl < 50 || sl > 150) warns.push(t("valRangeStem"));
+      if (sp < 0 || sp > 70) warns.push(t("valRangeSp", { lo: fmtL(0), hi: fmtL(50) }));
+    }
+    if (warns.length) {
+      chk.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)]";
+      chk.innerHTML = warns.join("<br/>");
+    } else {
+      chk.className = "hidden text-xs font-semibold px-3 py-2 rounded-lg";
+      chk.textContent = "";
+    }
   }
 
   function renderStep() {
     const s = STEPS[st.step], u = st.unit, g = st.g;
     document.getElementById("guide-progress").innerHTML = STEPS.map((x, i) => `<div data-si="${i}" class="flex-1 h-1.5 rounded-full cursor-pointer ${i < st.step ? "bg-[var(--success)]" : i === st.step ? "bg-[var(--primary)]" : "bg-[var(--border)]"}"></div>`).join("");
     document.querySelectorAll("[data-si]").forEach(el => el.addEventListener("click", () => { st.step = +el.dataset.si; renderStep(); }));
-    document.getElementById("guide-counter").textContent = `Step ${st.step + 1} of ${STEPS.length}`;
-    document.getElementById("guide-plain").textContent = s.plain;
-    document.getElementById("guide-title").textContent = s.title;
-    document.getElementById("guide-svg-box").innerHTML = s.svg;
-    document.getElementById("guide-tip").textContent = s.tip;
-    const chk = document.getElementById("guide-check"); chk.classList.add("hidden");
+    document.getElementById("guide-counter").textContent = t("stepCounter", { i: st.step + 1, n: STEPS.length });
+    document.getElementById("guide-plain").textContent = t(`step_${s.id}_plain`);
+    document.getElementById("guide-title").textContent = t(`step_${s.id}_title`);
+    document.getElementById("guide-svg-box").innerHTML = localizeStepSvg(s.svg);
+    document.getElementById("guide-tip").textContent = t(`step_${s.id}_tip`);
     const box = document.getElementById("guide-fields");
 
     if (s.id === "body") {
       box.innerHTML = `<div class="grid grid-cols-2 gap-2.5 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">Height (${u}) <span class="text-[var(--muted-foreground)] font-normal">(torso length)</span></span><input id="gi-h" type="number" step="0.5" value="${toDisp(g.height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">Inseam (${u}) <span class="text-[var(--muted-foreground)] font-normal">(standover &amp; legs)</span></span><input id="gi-i" type="number" step="0.5" value="${toDisp(g.inseam_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">Arm Span (${u}) <span class="text-[var(--muted-foreground)] font-normal">(arm reach &amp; back angle)</span></span><input id="gi-a" type="number" step="0.5" value="${toDisp(g.arm_span_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">Shoe Size (US) <span class="text-[var(--muted-foreground)] font-normal">(toe overlap &amp; foot)</span></span><input id="gi-s" type="number" step="0.5" value="${g.shoe_size_us}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblHeight")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintTorso")}</span></span><input id="gi-h" type="number" step="any" value="${toDisp(g.height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblInseam")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintInseam")}</span></span><input id="gi-i" type="number" step="any" value="${toDisp(g.inseam_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblArmSpan")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintArm")}</span></span><input id="gi-a" type="number" step="any" value="${toDisp(g.arm_span_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblShoe")} <span class="text-[var(--muted-foreground)] font-normal">${t("hintShoeFull")}</span></span><input id="gi-s" type="number" step="0.5" value="${g.shoe_size_us}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
       </div>`;
-      const upd = () => { g.height_mm=fromDisp(document.getElementById("gi-h").value); g.inseam_mm=fromDisp(document.getElementById("gi-i").value); g.arm_span_mm=fromDisp(document.getElementById("gi-a").value); g.shoe_size_us=+document.getElementById("gi-s").value||8; st.fp.height_mm=g.height_mm; st.fp.inseam_mm=g.inseam_mm; st.fp.arm_span_mm=g.arm_span_mm; st.fp.shoe_size_us=g.shoe_size_us; updateBannerAndCurrentPreview(); };
-      ["gi-h","gi-i","gi-a","gi-s"].forEach(id => document.getElementById(id).addEventListener("change", upd));
+      const upd = () => {
+        g.height_mm = fromDisp(document.getElementById("gi-h").value);
+        g.inseam_mm = fromDisp(document.getElementById("gi-i").value);
+        g.arm_span_mm = fromDisp(document.getElementById("gi-a").value);
+        g.shoe_size_us = +document.getElementById("gi-s").value || 8;
+        st.fp.height_mm = g.height_mm; st.fp.inseam_mm = g.inseam_mm; st.fp.arm_span_mm = g.arm_span_mm; st.fp.shoe_size_us = g.shoe_size_us;
+        syncCoordInputs(); updateBannerAndCurrentPreview(); validateGuideStep("body");
+      };
+      ["gi-h","gi-i","gi-a","gi-s"].forEach(id => {
+        document.getElementById(id).addEventListener("change", upd);
+        document.getElementById(id).addEventListener("input", () => validateGuideStep("body"));
+      });
     } else if (s.id === "bike") {
       const m = MODELS.find(x => x.model_id === st.curId) || MODELS[0];
       const brands = [...new Set(MODELS.map(x => x.brand))].sort((a,b) => a.localeCompare(b));
       const bModels = MODELS.filter(x => x.brand === m.brand);
       box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">Brand</span><select id="gi-br" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${brands.map(br=>`<option value="${br}" ${br===m.brand?"selected":""}>${br}</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">Model</span><select id="gi-m" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${bModels.map(x=>`<option value="${x.model_id}" ${x.model_id===st.curId?"selected":""}>${x.model}</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">Frame Size</span><select id="gi-sz" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${m.sizes.map(z=>`<option value="${z.size}" ${z.size===st.curSz?"selected":""}>Size ${z.size} (${z.stack_mm}/${z.reach_mm})</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblBrand")}</span><select id="gi-br" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${brands.map(br=>`<option value="${br}" ${br===m.brand?"selected":""}>${br}</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblModel")}</span><select id="gi-m" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${bModels.map(x=>`<option value="${x.model_id}" ${x.model_id===st.curId?"selected":""}>${x.model}</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblFrameSize")}</span><select id="gi-sz" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${m.sizes.map(z=>`<option value="${z.size}" ${z.size===st.curSz?"selected":""}>${t("sizeWord")} ${z.size} (${z.stack_mm}/${z.reach_mm})</option>`).join("")}</select></label>
       </div>`;
       document.getElementById("gi-br").addEventListener("change", e => { const first = MODELS.find(x=>x.brand===e.target.value); if (first) { st.curId = first.model_id; st.curSz = first.sizes[0].size; st.label = `${first.brand} ${first.model} (${st.curSz})`; renderStep(); deriveFromGuide(); } });
       document.getElementById("gi-m").addEventListener("change", e => { st.curId = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.curSz = nm.sizes[0].size; st.label = `${nm.brand} ${nm.model} (${st.curSz})`; renderStep(); deriveFromGuide(); });
       document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; deriveFromGuide(); });
     } else if (s.id === "sh") {
-      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">Saddle Height (${u}) — typical for your inseam: ~${fmtL(g.inseam_mm*0.883)}</span><input id="gi-sh" type="number" step="0.5" value="${toDisp(g.saddle_height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
-      document.getElementById("gi-sh").addEventListener("change", e => { g.saddle_height_mm = fromDisp(e.target.value); deriveFromGuide(); });
+      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSaddleH", { u, typ: fmtL(g.inseam_mm * 0.883) })}</span><input id="gi-sh" type="number" step="any" value="${toDisp(g.saddle_height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
+      document.getElementById("gi-sh").addEventListener("change", e => { g.saddle_height_mm = fromDisp(e.target.value); deriveFromGuide(); validateGuideStep("sh"); });
+      document.getElementById("gi-sh").addEventListener("input", () => validateGuideStep("sh"));
     } else if (s.id === "sb") {
-      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">Saddle Nose Setback (${u})</span><input id="gi-sb" type="number" step="0.5" value="${toDisp(g.saddle_setback_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
-      document.getElementById("gi-sb").addEventListener("change", e => { g.saddle_setback_mm = fromDisp(e.target.value); deriveFromGuide(); });
+      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSetback", { u })}</span><input id="gi-sb" type="number" step="any" value="${toDisp(g.saddle_setback_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
+      document.getElementById("gi-sb").addEventListener("change", e => { g.saddle_setback_mm = fromDisp(e.target.value); deriveFromGuide(); validateGuideStep("sb"); });
+      document.getElementById("gi-sb").addEventListener("input", () => validateGuideStep("sb"));
     } else if (s.id === "stem") {
       box.innerHTML = `<div class="grid grid-cols-3 gap-2 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">Stem (mm)</span><input id="gi-sl" type="number" step="5" value="${g.stem_length_mm}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">Angle (°)</span><select id="gi-sa" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[-17,-12,-10,-8,-7,-6,0,6,7,10].map(a=>`<option value="${a}" ${g.stem_angle_deg===a?"selected":""}>${a>0?"+"+a:a}°</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">Spacers (${u})</span><input id="gi-sp" type="number" value="${toDisp(g.spacers_mm)}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblStemMm")}</span><input id="gi-sl" type="number" step="5" value="${g.stem_length_mm}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblAngle")}</span><select id="gi-sa" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[-17,-12,-10,-8,-7,-6,0,6,7,10].map(a=>`<option value="${a}" ${g.stem_angle_deg===a?"selected":""}>${a>0?"+"+a:a}°</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblSpacers", { u })}</span><input id="gi-sp" type="number" step="any" value="${toDisp(g.spacers_mm)}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
       </div>`;
       const upd = () => {
         g.stem_length_mm = +document.getElementById("gi-sl").value || 90;
         const sa = parseFloat(document.getElementById("gi-sa").value);
         g.stem_angle_deg = Number.isNaN(sa) ? -6 : sa;
         g.spacers_mm = fromDisp(document.getElementById("gi-sp").value);
-        deriveFromGuide();
+        deriveFromGuide(); validateGuideStep("stem");
       };
-      ["gi-sl","gi-sa","gi-sp"].forEach(id => document.getElementById(id).addEventListener("change", upd));
+      ["gi-sl","gi-sa","gi-sp"].forEach(id => {
+        document.getElementById(id).addEventListener("change", upd);
+        document.getElementById(id).addEventListener("input", () => validateGuideStep("stem"));
+      });
     } else if (s.id === "crank") {
       box.innerHTML = `<div class="grid grid-cols-2 gap-2.5 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">Crank Length (mm)</span><select id="gi-cr" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[160,165,167.5,170,172.5,175].map(c=>`<option value="${c}" ${g.crank_length_mm===c?"selected":""}>${c} mm</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">Tire Width (mm)</span><select id="gi-tw" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[25,28,30,32,35].map(w=>`<option value="${w}" ${g.tire_width_mm===w?"selected":""}>${w} mm</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblCrank")}</span><select id="gi-cr" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[160,165,167.5,170,172.5,175].map(c=>`<option value="${c}" ${g.crank_length_mm===c?"selected":""}>${c} mm</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblTireW")}</span><select id="gi-tw" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[25,28,30,32,35].map(w=>`<option value="${w}" ${g.tire_width_mm===w?"selected":""}>${w} mm</option>`).join("")}</select></label>
       </div>`;
-      const upd = () => { g.crank_length_mm=+document.getElementById("gi-cr").value; g.tire_width_mm=+document.getElementById("gi-tw").value; st.fp.crank_length_mm=g.crank_length_mm; st.fp.tire_width_mm=g.tire_width_mm; updateBannerAndCurrentPreview(); };
+      const upd = () => { g.crank_length_mm=+document.getElementById("gi-cr").value; g.tire_width_mm=+document.getElementById("gi-tw").value; st.fp.crank_length_mm=g.crank_length_mm; st.fp.tire_width_mm=g.tire_width_mm; syncCoordInputs(); updateBannerAndCurrentPreview(); };
       ["gi-cr","gi-tw"].forEach(id => document.getElementById(id).addEventListener("change", upd));
     } else {
-      box.innerHTML = `<p class="text-xs font-semibold text-[var(--success)] m-0">✓ Saddle (${fmtL(st.fp.saddle_x)}, ${fmtL(st.fp.saddle_y)}) · Bar (${fmtL(st.fp.bar_x)}, ${fmtL(st.fp.bar_y)})</p>`;
+      box.innerHTML = `<p class="text-xs font-semibold text-[var(--success)] m-0">${t("doneSummary", { sx: fmtL(st.fp.saddle_x), sy: fmtL(st.fp.saddle_y), bx: fmtL(st.fp.bar_x), by: fmtL(st.fp.bar_y) })}</p>`;
     }
+    validateGuideStep(s.id);
     document.getElementById("guide-prev").style.visibility = st.step === 0 ? "hidden" : "visible";
-    document.getElementById("guide-next").textContent = st.step === STEPS.length - 1 ? "Check a Target Bike →" : "Next Step →";
+    document.getElementById("guide-next").textContent = st.step === STEPS.length - 1 ? t("btnCheckTarget") : t("btnNext");
   }
 
   // =========================================================================
@@ -1293,14 +1768,12 @@
     const stripModels = document.getElementById("target-brand-models-strip");
     const brands = [...new Set(MODELS.map(x => x.brand))].sort((a,b) => a.localeCompare(b));
     const counts = {}; MODELS.forEach(x => counts[x.brand] = (counts[x.brand] || 0) + 1);
-    if (brandSel.options.length !== brands.length) {
-      brandSel.innerHTML = brands.map(br => `<option value="${br}">${br} (${counts[br]} ${counts[br]===1?"model":"models"})</option>`).join("");
-    }
     const m = MODELS.find(x => x.model_id === st.targetId) || MODELS[1];
+    brandSel.innerHTML = brands.map(br => `<option value="${br}">${br} (${counts[br]} ${counts[br]===1 ? t("modelWord1") : t("modelWordN")})</option>`).join("");
     brandSel.value = m.brand;
     const bModels = MODELS.filter(x => x.brand === m.brand);
     stripModels.innerHTML = bModels.map(x => `<button type="button" data-bmodel="${x.model_id}" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${x.model_id===m.model_id ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${x.model}</button>`).join("");
-    stripModels.querySelectorAll("[data-bmodel]").forEach(b => b.addEventListener("click", () => { st.targetId = b.dataset.bmodel; st.targetSz = null; renderTargetBike(); }));
+    stripModels.querySelectorAll("[data-bmodel]").forEach(b => b.addEventListener("click", () => { st.targetId = b.dataset.bmodel; st.targetSz = null; persistState(); renderTargetBike(); }));
     const { sz: curSz } = curModelSz();
 
     const perSz = m.sizes.map(s => solveFrameFit(m, s, st.fp, curSz));
@@ -1308,23 +1781,21 @@
     const active = perSz.find(r => r.sz.size === st.targetSz) || rec;
     st.targetSz = active.sz.size;
 
-    // Render all-sizes strip
     const strip = document.getElementById("size-cards-strip");
     strip.innerHTML = perSz.map(r => {
       const isAct = r.sz.size === active.sz.size;
       const isRec = r.sz.size === rec.sz.size;
       return `<button type="button" data-pick-sz="${r.sz.size}" class="text-left p-2.5 rounded-xl border cursor-pointer transition-all ${isAct ? "border-[var(--primary)] bg-[var(--primary)]/8 ring-1 ring-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--foreground)]"}">
         <div class="flex items-center justify-between gap-1">
-          <span class="font-mono font-extrabold text-sm">Size ${r.sz.size}</span>
-          ${isRec ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">Best</span>` : ""}
+          <span class="font-mono font-extrabold text-sm">${t("sizeWord")} ${r.sz.size}</span>
+          ${isRec ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${t("bestBadge")}</span>` : ""}
         </div>
         <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span></div>
-        <div class="mt-1 font-mono text-xs text-[var(--muted-foreground)]">${fmtSL(r.coords.bar_dx_mm)} X · ${fmtSL(r.coords.bar_dy_mm)} Y</div>
+        <div class="mt-1 font-mono text-[11px] whitespace-nowrap text-[var(--muted-foreground)]">${fmtSL(r.coords.bar_dx_mm)} X · ${fmtSL(r.coords.bar_dy_mm)} Y</div>
       </button>`;
     }).join("");
     strip.querySelectorAll("[data-pick-sz]").forEach(b => b.addEventListener("click", () => { st.targetSz = b.dataset.pickSz; renderTargetBike(); }));
 
-    // Render active size detail (Leads with 3D Animation!)
     const r = active;
     const detail = document.getElementById("target-detail-area");
     detail.innerHTML = `
@@ -1334,38 +1805,38 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-base sm:text-lg font-extrabold m-0">${r.model.brand} ${r.model.model} — Size ${r.sz.size}</h2>
+            <h2 class="text-base sm:text-lg font-extrabold m-0">${r.model.brand} ${r.model.model} — ${t("sizeWord")} ${r.sz.size}</h2>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span>
           </div>
-          <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${r.model.cockpit.name}</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${cockpitDisplayName(r.model.cockpit.name)}</span>
         </div>
         <p class="text-xs sm:text-sm font-medium m-0">${r.verdict}</p>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">Bar Change vs Yours</div>
+            <div class="text-[var(--muted-foreground)]">${t("mBarChange")}</div>
             <div class="font-mono font-bold text-sm mt-0.5">${fmtSL(r.coords.bar_dx_mm)} X / ${fmtSL(r.coords.bar_dy_mm)} Y</div>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">Recommended Stem</div>
+            <div class="text-[var(--muted-foreground)]">${t("mRecStem")}</div>
             <div class="font-mono font-bold text-sm mt-0.5">${r.setup.stem_length_mm} mm (${r.setup.stem_angle_deg>0?"+":""}${r.setup.stem_angle_deg}°)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">Spacers Under Stem</div>
-            <div class="font-mono font-bold text-sm mt-0.5">${fmtL(r.setup.spacers_mm)} <span class="text-xs text-[var(--muted-foreground)]">/ ${r.setup.max_spacers_mm} max</span></div>
+            <div class="text-[var(--muted-foreground)]">${t("mSpacers")}</div>
+            <div class="font-mono font-bold text-sm mt-0.5">${fmtL(r.setup.spacers_mm)} <span class="text-xs text-[var(--muted-foreground)]">/ ${fmtL(r.setup.max_spacers_mm)} ${t("maxWord")}</span></div>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">Posture Shift</div>
-            <div class="font-mono font-bold text-sm mt-0.5">Back ${r.posture.curTorso}° → ${r.posture.newTorso}°</div>
-            <div class="text-[var(--muted-foreground)]">Drop ${r.posture.newDrop>=0?"+":""}${r.posture.newDrop.toFixed(0)} mm</div>
+            <div class="text-[var(--muted-foreground)]">${t("mPosture")}</div>
+            <div class="font-mono font-bold text-sm mt-0.5">${t("stageBack")} ${r.posture.curTorso}° → ${r.posture.newTorso}°</div>
+            <div class="text-[var(--muted-foreground)]">${t("dropWord")} ${fmtSL(r.posture.newDrop)}</div>
           </div>
         </div>
-        ${r.parts.length ? `<div class="text-xs"><b>Setup adjustments:</b><ul class="mt-1 mb-0 pl-4 space-y-0.5">${r.parts.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : `<div class="text-xs text-[var(--success)] font-semibold">✓ Stock stem &amp; seatpost work cleanly.</div>`}
+        ${r.parts.length ? `<div class="text-xs"><b>${t("setupAdjLbl")}</b><ul class="mt-1 mb-0 pl-4 space-y-0.5">${r.parts.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : `<div class="text-xs text-[var(--success)] font-semibold">${t("setupStockOk")}</div>`}
       </div>
 
-      <!-- Transparent Step-by-Step Math Breakdown ("How we got this verdict") -->
+      <!-- Transparent Step-by-Step Math Breakdown -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
-        <h3 class="text-sm font-bold m-0">How We Calculated This Fit (Step-by-Step Math)</h3>
+        <h3 class="text-sm font-bold m-0">${t("mathTitle")}</h3>
         <div class="space-y-2 text-xs">
           ${r.mathSteps.map(step => {
             const stCls = step.status === "ok" ? "border-[var(--success)]/40 bg-[var(--success)]/8"
@@ -1384,18 +1855,18 @@
       <!-- Handling, Toe Overlap & Geometry -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-          <h3 class="text-sm font-bold m-0">Handling &amp; Toe Overlap</h3>
-          <p class="m-0"><b>Steering &amp; Stability:</b> ${r.handlingNote}</p>
-          <p class="m-0"><b>Toe Overlap:</b> ${r.toeNote}</p>
-          <p class="m-0"><b>Seatpost:</b> ${r.setup.seatpost_offset_mm} mm offset (${r.setup.rail_desc})</p>
+          <h3 class="text-sm font-bold m-0">${t("handlingTitle")}</h3>
+          <p class="m-0"><b>${t("steeringLbl")}</b> ${r.handlingNote}</p>
+          <p class="m-0"><b>${t("toeLbl")}</b> ${r.toeNote}</p>
+          <p class="m-0"><b>${t("seatpostLbl")}</b> ${t("seatpostVal", { off: r.setup.seatpost_offset_mm, rail: r.setup.rail_desc })}</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between"><h3 class="text-sm font-bold m-0">Frame Geometry (Size ${r.sz.size})</h3><a href="${r.model.source_url}" target="_blank" rel="noopener" class="text-[var(--link)] font-semibold">Manufacturer Chart ↗</a></div>
+          <div class="flex items-center justify-between"><h3 class="text-sm font-bold m-0">${t("geoTitle", { sz: r.sz.size })}</h3><a href="${r.model.source_url}" target="_blank" rel="noopener" class="text-[var(--link)] font-semibold">${t("mfgChart")}</a></div>
           <div class="grid grid-cols-2 gap-1.5 font-mono">
-            <div>Stack: <b>${fmtL(r.sz.stack_mm)}</b></div><div>Reach: <b>${fmtL(r.sz.reach_mm)}</b></div>
-            <div>HTA: <b>${r.sz.hta_deg}°</b></div><div>STA: <b>${r.sz.sta_deg}°</b></div>
-            <div>Standover: <b>${r.posture.standoverIsPub ? "" : "~"}${fmtL(r.posture.standover)}</b></div><div>Trail: <b>${r.sz.trail_mm} mm</b></div>
-            <div>Front-Ctr: <b>${fmtL(r.sz.front_center_mm)}</b></div><div>Wheelbase: <b>${fmtL(r.sz.wheelbase_mm)}</b></div>
+            <div>${t("geoStack")}: <b>${fmtL(r.sz.stack_mm)}</b></div><div>${t("geoReach")}: <b>${fmtL(r.sz.reach_mm)}</b></div>
+            <div>${t("geoHTA")}: <b>${r.sz.hta_deg}°</b></div><div>${t("geoSTA")}: <b>${r.sz.sta_deg}°</b></div>
+            <div>${t("geoStandover")}: <b>${r.posture.standoverIsPub ? "" : "~"}${fmtL(r.posture.standover)}</b></div><div>${t("geoTrail")}: <b>${r.sz.trail_mm} mm</b></div>
+            <div>${t("geoFC")}: <b>${fmtL(r.sz.front_center_mm)}</b></div><div>${t("geoWB")}: <b>${fmtL(r.sz.wheelbase_mm)}</b></div>
           </div>
         </div>
       </div>
@@ -1417,15 +1888,17 @@
   function renderAllModels() {
     const cat = document.getElementById("all-cat-filter").value;
     const brandSel = document.getElementById("all-brand-filter");
-    if (brandSel && brandSel.options.length <= 1) {
+    if (brandSel) {
+      const prevBrand = brandSel.value;
       const brands = [...new Set(MODELS.map(m => m.brand))].sort((a,b) => a.localeCompare(b));
-      brandSel.innerHTML = `<option value="">All ${brands.length} brands</option>` + brands.map(br => `<option value="${br}">${br}</option>`).join("");
+      brandSel.innerHTML = `<option value="">${t("allBrandsOpt")}</option>` + brands.map(br => `<option value="${br}">${br}</option>`).join("");
+      brandSel.value = prevBrand;
     }
     const brandFilter = brandSel ? brandSel.value : "";
     const q = (document.getElementById("all-search-filter")?.value || "").trim().toLowerCase();
     const { sz: curSz } = curModelSz();
     const list = MODELS
-      .filter(m => (!cat || m.category === cat) && (!brandFilter || m.brand === brandFilter) && (!q || `${m.brand} ${m.model} ${m.brand_category_label} ${m.category}`.toLowerCase().includes(q)))
+      .filter(m => (!cat || m.category === cat) && (!brandFilter || m.brand === brandFilter) && (!q || `${m.brand} ${m.model} ${m.brand_category_label} ${m.category} ${t("cat_" + m.category)}`.toLowerCase().includes(q)))
       .map(m => m.sizes.map(s => solveFrameFit(m, s, st.fp, curSz)).sort((a,b) => a.sortScore - b.sortScore)[0])
       .sort((a,b) => a.sortScore - b.sortScore);
 
@@ -1434,36 +1907,37 @@
       <article data-open-id="${r.model.model_id}" data-open-sz="${r.sz.size}" class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-3.5 cursor-pointer flex flex-col gap-2 transition-colors">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <div class="font-extrabold text-sm leading-snug">${r.model.brand} ${r.model.model} <span class="font-mono text-[var(--primary)] whitespace-nowrap">Size ${r.sz.size}</span></div>
-            <div class="text-xs text-[var(--muted-foreground)]">${r.model.brand_category_label}</div>
+            <div class="font-extrabold text-sm leading-snug">${r.model.brand} ${r.model.model} <span class="font-mono text-[var(--primary)] whitespace-nowrap">${t("sizeWord")} ${r.sz.size}</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">${st.lang === "vi" ? t("cat_" + r.model.category) : r.model.brand_category_label}</div>
           </div>
           <span class="px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span>
         </div>
         <div class="text-xs font-medium">${r.barDeltaText}</div>
         <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-          <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">Stem ${r.setup.stem_length_mm}mm (${r.setup.stem_angle_deg>0?"+":""}${r.setup.stem_angle_deg}°)</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">Spacers ${fmtL(r.setup.spacers_mm)}</span>
-          <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">Back ${r.posture.curTorso}°→${r.posture.newTorso}°</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${t("pillStem")} ${r.setup.stem_length_mm}mm (${r.setup.stem_angle_deg>0?"+":""}${r.setup.stem_angle_deg}°)</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${t("pillSpacers")} ${fmtL(r.setup.spacers_mm)}</span>
+          <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${t("pillBack")} ${r.posture.curTorso}°→${r.posture.newTorso}°</span>
         </div>
       </article>
-    `).join("") : `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">No frames match "${q.replace(/</g, "&lt;")}". Try clearing search or filters.</div>`;
+    `).join("") : `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">${t("emptySearch", { q: q.replace(/</g, "&lt;") })}</div>`;
 
     grid.querySelectorAll("[data-open-id]").forEach(el => el.addEventListener("click", () => {
       st.targetId = el.dataset.openId;
       st.targetSz = el.dataset.openSz;
+      persistState();
       switchView("check");
     }));
   }
 
   function updateDynamicCatalogCounts() {
     const tgtLbl = document.getElementById("target-brand-lbl");
-    if (tgtLbl) tgtLbl.textContent = `Pick a Brand (${N_BRANDS} brands · ${N_MODELS} models)`;
+    if (tgtLbl) tgtLbl.textContent = t("pickBrandLbl");
     const allH = document.getElementById("all-frames-heading");
-    if (allH) allH.textContent = `All ${N_MODELS} Road Frames Ranked Purely by Fit`;
+    if (allH) allH.textContent = t("allHeading");
     const allSub = document.getElementById("all-frames-sub");
-    if (allSub) allSub.textContent = `Shows the best size for your body & position across ${N_BRANDS} brands. Tap any card for full 3D comparison & math.`;
+    if (allSub) allSub.textContent = t("allSub");
     const mAll = document.getElementById("mnav-all-lbl");
-    if (mAll) mAll.textContent = `All ${N_MODELS} Bikes`;
+    if (mAll) mAll.textContent = t("mnavAll");
   }
 
   function switchView(v) {
@@ -1480,35 +1954,99 @@
   }
 
   function applyUI() {
-    document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[st.lang][k]) el.textContent = I18N[st.lang][k]; });
+    document.documentElement.lang = st.lang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[st.lang]?.[k]) el.textContent = t(k); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.dataset.i18nHtml; if (I18N[st.lang]?.[k]) el.innerHTML = t(k); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (I18N[st.lang]?.[k]) el.placeholder = t(k); });
     document.querySelectorAll(".u-lbl").forEach(el => el.textContent = st.unit);
     document.querySelectorAll(".unit-btn").forEach(b => b.className = b.dataset.unit === st.unit ? "unit-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer bg-[var(--card)] shadow-xs" : "unit-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer text-[var(--muted-foreground)]");
     document.querySelectorAll(".lang-btn").forEach(b => b.className = b.dataset.lang === st.lang ? "lang-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer bg-[var(--card)] shadow-xs" : "lang-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer text-[var(--muted-foreground)]");
     document.querySelectorAll(".fmode-btn").forEach(b => b.className = b.dataset.fmode === st.fmode ? "fmode-btn px-3 py-1.5 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold whitespace-nowrap cursor-pointer" : "fmode-btn px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold whitespace-nowrap cursor-pointer");
+    updateDynamicCatalogCounts();
     renderStep();
+    if (!coordsDirty) syncCoordInputs();
+    if (!aeDirty) syncAEInputs();
+    const aeMsg = document.getElementById("ae-msg");
+    if (aeMsg && !aeMsg.classList.contains("hidden")) doAE(true);
+    curStage?.syncLabels();
+    targetStage?.syncLabels();
     updateBannerAndCurrentPreview();
     if (st.view === "check") renderTargetBike();
     if (st.view === "all") renderAllModels();
   }
 
-  try { const sv = JSON.parse(localStorage.getItem("ff_studio_v4") || "null"); if (sv) Object.assign(st, sv); } catch(_) {}
-  updateDynamicCatalogCounts();
+  try {
+    const sv = JSON.parse(localStorage.getItem("ff_studio_v4") || "null");
+    if (sv) {
+      if (sv.lang === "en" || sv.lang === "vi") st.lang = sv.lang;
+      if (sv.unit === "mm" || sv.unit === "in") st.unit = sv.unit;
+      if (sv.label) st.label = sv.label;
+      if (sv.curId) st.curId = sv.curId;
+      if (sv.curSz) st.curSz = sv.curSz;
+      if (sv.targetId) st.targetId = sv.targetId;
+      if (sv.g) Object.assign(st.g, sv.g);
+      if (sv.fp) Object.assign(st.fp, sv.fp);
+      if (sv.ae) Object.assign(st.ae, sv.ae);
+    }
+  } catch(_) {}
+
   document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
   document.getElementById("brand-btn").addEventListener("click", () => switchView("fit"));
   document.getElementById("btn-go-check")?.addEventListener("click", () => switchView("check"));
   document.getElementById("btn-preview-check").addEventListener("click", () => switchView("check"));
-  document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => { st.unit = b.dataset.unit; applyUI(); }));
+
+  document.querySelectorAll("[data-unit]").forEach(b => b.addEventListener("click", () => {
+    const nextUnit = b.dataset.unit;
+    if (nextUnit === st.unit) return;
+    const oldUnit = st.unit;
+    let draftCoords = null;
+    if (coordsDirty) {
+      draftCoords = {
+        sx: fromDisp(document.getElementById("c-sx").value, oldUnit),
+        sy: fromDisp(document.getElementById("c-sy").value, oldUnit),
+        bx: fromDisp(document.getElementById("c-bx").value, oldUnit),
+        by: fromDisp(document.getElementById("c-by").value, oldUnit),
+        h: fromDisp(document.getElementById("c-h").value, oldUnit),
+        ins: fromDisp(document.getElementById("c-ins").value, oldUnit),
+      };
+    }
+    if (aeDirty) {
+      st.ae.a = fromDisp(document.getElementById("ae-a").value, oldUnit);
+      st.ae.b = fromDisp(document.getElementById("ae-b").value, oldUnit);
+      st.ae.c = fromDisp(document.getElementById("ae-c").value, oldUnit);
+      st.ae.d = fromDisp(document.getElementById("ae-d").value, oldUnit);
+      st.ae.e = fromDisp(document.getElementById("ae-e").value, oldUnit);
+      st.ae.drop = fromDisp(document.getElementById("ae-drop").value, oldUnit);
+    }
+    st.unit = nextUnit;
+    if (draftCoords) {
+      document.getElementById("c-sx").value = toDisp(draftCoords.sx, nextUnit);
+      document.getElementById("c-sy").value = toDisp(draftCoords.sy, nextUnit);
+      document.getElementById("c-bx").value = toDisp(draftCoords.bx, nextUnit);
+      document.getElementById("c-by").value = toDisp(draftCoords.by, nextUnit);
+      document.getElementById("c-h").value = toDisp(draftCoords.h, nextUnit);
+      document.getElementById("c-ins").value = toDisp(draftCoords.ins, nextUnit);
+    } else {
+      syncCoordInputs();
+    }
+    syncAEInputs();
+    applyUI();
+  }));
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { st.lang = b.dataset.lang; applyUI(); }));
+
+  ["c-sx","c-sy","c-bx","c-by","c-h","c-ins","c-crank","c-shoe"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => { coordsDirty = true; });
+  });
+  ["ae-a","ae-b","ae-c","ae-d","ae-e","ae-drop"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => { aeDirty = true; });
+  });
 
   document.querySelectorAll("[data-fmode]").forEach(b => b.addEventListener("click", () => {
     st.fmode = b.dataset.fmode;
     ["guide","coords","ae"].forEach(k => document.getElementById(`fpanel-${k}`).classList.toggle("hidden", k !== st.fmode));
-    if (st.fmode === "coords") {
-      document.getElementById("c-sx").value = toDisp(st.fp.saddle_x); document.getElementById("c-sy").value = toDisp(st.fp.saddle_y);
-      document.getElementById("c-bx").value = toDisp(st.fp.bar_x); document.getElementById("c-by").value = toDisp(st.fp.bar_y);
-      document.getElementById("c-h").value = toDisp(st.fp.height_mm); document.getElementById("c-ins").value = toDisp(st.fp.inseam_mm);
-      document.getElementById("c-crank").value = st.fp.crank_length_mm; document.getElementById("c-shoe").value = st.fp.shoe_size_us;
-    }
+    if (st.fmode === "coords") syncCoordInputs();
+    if (st.fmode === "ae") syncAEInputs();
     applyUI();
   }));
 
@@ -1516,38 +2054,59 @@
     st.label = "Hai's XDS X-Lab RS7 (XS)"; st.curId = "xds-xlab-rs7"; st.curSz = "XS";
     Object.assign(st.fp, { saddle_x:-160, saddle_y:544.2, bar_x:426.1, bar_y:606.0, crank_length_mm:165, shoe_size_us:7.5, tire_width_mm:28, height_mm:1600, inseam_mm:686, arm_span_mm:1600 });
     Object.assign(st.g, { height_mm:1600, inseam_mm:686, arm_span_mm:1600, shoe_size_us:7.5, saddle_height_mm:610, saddle_setback_mm:25, stem_length_mm:90, stem_angle_deg:-6, spacers_mm:30, crank_length_mm:165, tire_width_mm:28 });
-    st.targetSz = null; applyUI(); toast("Loaded Hai's XDS X-Lab RS7 (XS)!");
+    st.targetSz = null; syncCoordInputs(); applyUI(); toast(t("toastHai"));
   });
 
   document.getElementById("guide-prev").addEventListener("click", () => { if (st.step > 0) { st.step--; renderStep(); } });
   document.getElementById("guide-next").addEventListener("click", () => { if (st.step < STEPS.length - 1) { st.step++; renderStep(); } else switchView("check"); });
 
   const applyC = () => {
-    st.fp.saddle_x=fromDisp(document.getElementById("c-sx").value); st.fp.saddle_y=fromDisp(document.getElementById("c-sy").value);
-    st.fp.bar_x=fromDisp(document.getElementById("c-bx").value); st.fp.bar_y=fromDisp(document.getElementById("c-by").value);
-    st.fp.height_mm=fromDisp(document.getElementById("c-h").value); st.fp.inseam_mm=fromDisp(document.getElementById("c-ins").value);
-    st.fp.crank_length_mm=+document.getElementById("c-crank").value||170; st.fp.shoe_size_us=+document.getElementById("c-shoe").value||8.5;
-    st.label="Custom Fitter Fit"; st.targetSz=null; updateBannerAndCurrentPreview(); toast("Fit coordinates updated!");
+    st.fp.saddle_x = fromDisp(document.getElementById("c-sx").value);
+    st.fp.saddle_y = fromDisp(document.getElementById("c-sy").value);
+    st.fp.bar_x = fromDisp(document.getElementById("c-bx").value);
+    st.fp.bar_y = fromDisp(document.getElementById("c-by").value);
+    st.fp.height_mm = fromDisp(document.getElementById("c-h").value);
+    st.fp.inseam_mm = fromDisp(document.getElementById("c-ins").value);
+    st.fp.crank_length_mm = +document.getElementById("c-crank").value || 170;
+    st.fp.shoe_size_us = +document.getElementById("c-shoe").value || 8.5;
+    st.g.height_mm = st.fp.height_mm; st.g.inseam_mm = st.fp.inseam_mm;
+    st.g.crank_length_mm = st.fp.crank_length_mm; st.g.shoe_size_us = st.fp.shoe_size_us;
+    st.label = t("customFitterLbl"); st.targetSz = null; coordsDirty = false;
+    updateBannerAndCurrentPreview(); toast(t("toastCoords"));
   };
   document.getElementById("btn-apply-coords").addEventListener("click", applyC);
   document.getElementById("btn-coords-go").addEventListener("click", () => { applyC(); switchView("check"); });
 
-  const doAE = () => {
+  function doAE(silentRefresh = false) {
     const msg = document.getElementById("ae-msg");
     try {
-      const r = solveAE(fromDisp(document.getElementById("ae-a").value), fromDisp(document.getElementById("ae-b").value), fromDisp(document.getElementById("ae-c").value), fromDisp(document.getElementById("ae-d").value), fromDisp(document.getElementById("ae-e").value), fromDisp(document.getElementById("ae-drop").value));
-      st.fp.saddle_x = r.saddle_x; st.fp.saddle_y = r.saddle_y; st.fp.bar_x = r.bar_x; st.fp.bar_y = r.bar_y; st.label = "Point-to-Point (A–E) Fit"; st.targetSz = null;
+      st.ae.a = fromDisp(document.getElementById("ae-a").value);
+      st.ae.b = fromDisp(document.getElementById("ae-b").value);
+      st.ae.c = fromDisp(document.getElementById("ae-c").value);
+      st.ae.d = fromDisp(document.getElementById("ae-d").value);
+      st.ae.e = fromDisp(document.getElementById("ae-e").value);
+      st.ae.drop = fromDisp(document.getElementById("ae-drop").value);
+      const r = solveAE(st.ae.a, st.ae.b, st.ae.c, st.ae.d, st.ae.e, st.ae.drop);
+      if (!silentRefresh) {
+        st.fp.saddle_x = r.saddle_x; st.fp.saddle_y = r.saddle_y; st.fp.bar_x = r.bar_x; st.fp.bar_y = r.bar_y;
+        st.label = t("customAELbl"); st.targetSz = null; aeDirty = false;
+      }
       msg.className = "text-xs font-semibold px-3 py-2 rounded-lg " + (r.warn ? "bg-[var(--warning)]/15 text-[var(--warning)]" : "bg-[var(--success)]/15 text-[var(--success)]");
-      msg.textContent = `Solved: Saddle (${r.saddle_x}, ${r.saddle_y}) · Bar (${r.bar_x}, ${r.bar_y}) mm.` + (r.warn ? " ⚠ " + r.warn : "");
-      updateBannerAndCurrentPreview(); return true;
-    } catch (e) { msg.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--error)]/15 text-[var(--error)]"; msg.textContent = "⚠ " + e.message; return false; }
-  };
-  document.getElementById("btn-solve-ae").addEventListener("click", doAE);
-  document.getElementById("btn-ae-go").addEventListener("click", () => { if (doAE()) switchView("check"); });
+      msg.textContent = t("aeSolved", { sx: fmtL(r.saddle_x), sy: fmtL(r.saddle_y), bx: fmtL(r.bar_x), by: fmtL(r.bar_y) }) + (r.warn ? " ⚠ " + r.warn : "");
+      if (!silentRefresh) { syncCoordInputs(); updateBannerAndCurrentPreview(); }
+      return true;
+    } catch (e) {
+      msg.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--error)]/15 text-[var(--error)]";
+      msg.textContent = "⚠ " + e.message;
+      return false;
+    }
+  }
+  document.getElementById("btn-solve-ae").addEventListener("click", () => doAE(false));
+  document.getElementById("btn-ae-go").addEventListener("click", () => { if (doAE(false)) switchView("check"); });
 
   document.getElementById("target-brand-sel").addEventListener("change", e => {
     const first = MODELS.find(x => x.brand === e.target.value);
-    if (first) { st.targetId = first.model_id; st.targetSz = null; renderTargetBike(); }
+    if (first) { st.targetId = first.model_id; st.targetSz = null; persistState(); renderTargetBike(); }
   });
   document.getElementById("all-brand-filter")?.addEventListener("change", renderAllModels);
   document.getElementById("all-cat-filter").addEventListener("change", renderAllModels);
@@ -1556,11 +2115,14 @@
   document.getElementById("btn-close-gloss").addEventListener("click", () => document.getElementById("glossary-modal").classList.add("hidden"));
   document.getElementById("glossary-modal").addEventListener("click", e => { if (e.target.id === "glossary-modal") document.getElementById("glossary-modal").classList.add("hidden"); });
   document.querySelectorAll(".term-btn").forEach(b => b.addEventListener("click", () => {
-    const [title, desc] = GLOSS[b.dataset.term];
+    const dict = GLOSS[st.lang] || GLOSS.en;
+    const [title, desc] = dict[b.dataset.term] || GLOSS.en[b.dataset.term];
     document.getElementById("g-title").textContent = title; document.getElementById("g-body").textContent = desc;
     document.getElementById("glossary-modal").classList.remove("hidden");
   }));
 
+  syncCoordInputs();
+  syncAEInputs();
   applyUI();
   switchView("fit");
   </script>

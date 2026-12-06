@@ -219,3 +219,97 @@ def test_qa_xlab_rs7_vs_ad9_taller_xs_and_size_m():
     assert abs(ev_m["active_result"]["coordinates"]["bar_dx_mm"]) <= 5.0
     assert abs(ev_m["active_result"]["coordinates"]["bar_dy_mm"]) <= 2.0
 
+
+def test_all_stock_stems_within_cockpit_range():
+    """Every size of all 140 models must have stock_stem_mm inside its cockpit stem_lengths_mm."""
+    mismatches = []
+    for m in BIKE_MODELS:
+        allowed = set(m["cockpit"]["stem_lengths_mm"])
+        for sz in m["sizes"]:
+            if sz["stock_stem_mm"] not in allowed:
+                mismatches.append((m["model_id"], sz["size"], sz["stock_stem_mm"], sorted(allowed)))
+    assert not mismatches, f"Stock stem outside cockpit range: {mismatches}"
+
+
+def test_diverse_rider_configs_and_custom_frame_api():
+    """Exploratory QA regression coverage across petite, average, tall 2XL, upright endurance (+6°), slammed aero, and custom frame POST."""
+    from solver import compute_saddle_from_setup
+
+    def make_fp(model_id, size_lbl, h, ins, sh, sb, sl, sa, sp, crank, shoe):
+        m, sz = find_frame(model_id, size_lbl)
+        sad = compute_saddle_from_setup(sh, sb, sz["sta_deg"])
+        bar = compute_bar_position(
+            sz["stack_mm"], sz["reach_mm"], sz["hta_deg"],
+            m["cockpit"]["headset_cover_mm"], sp, m["cockpit"]["stem_clamp_height_mm"], sl, sa,
+        )
+        return sz, {
+            "saddle_x": sad["saddle_x"], "saddle_y": sad["saddle_y"],
+            "bar_x": bar["bar_x"], "bar_y": bar["bar_y"],
+            "height_mm": h, "inseam_mm": ins, "arm_span_mm": h,
+            "crank_length_mm": crank, "shoe_size_us": shoe, "tire_width_mm": 28.0,
+        }
+
+    # 1. Petite rider (155 cm) on Liv Langma Advanced XXS -> self-fit must be Exact Fit
+    cur_sz, fp = make_fp("liv-langma-advanced", "XXS", 1550, 710, 625, 30, 80, -6, 20, 165, 6.5)
+    m_liv, _ = find_frame("liv-langma-advanced", "XXS")
+    ev = evaluate_bike_all_sizes(m_liv, fp, cur_sz)
+    assert ev["recommended_size"] == "XXS"
+    assert ev["active_result"]["grade"] == "exact"
+
+    # 2. Average rider (175 cm) on Tarmac SL8 54 -> Cervélo S5 54 fits cleanly (exact or aero)
+    cur_sz, fp = make_fp("specialized-tarmac-sl8", "54", 1750, 820, 725, 55, 100, -6, 15, 170, 9.5)
+    m_s5, _ = find_frame("cervelo-s5", "54")
+    ev = evaluate_bike_all_sizes(m_s5, fp, cur_sz)
+    assert ev["recommended_size"] == "54"
+    assert ev["active_result"]["grade"] in ("exact", "aero")
+
+    # 3. Tall rider (195 cm / 930 mm inseam) on Canyon Endurace AllRoad 2XL -> self-fit Exact Fit, S5 48 Too Small
+    cur_sz, fp = make_fp("canyon-endurace-allroad", "2XL", 1950, 930, 820, 75, 110, -6, 25, 175, 12.0)
+    m_can, _ = find_frame("canyon-endurace-allroad", "2XL")
+    ev_tall = evaluate_bike_all_sizes(m_can, fp, cur_sz)
+    assert ev_tall["recommended_size"] == "2XL"
+    assert ev_tall["active_result"]["grade"] == "exact"
+    ev_s5_small = evaluate_bike_all_sizes(m_s5, fp, cur_sz, selected_size="48")
+    assert ev_s5_small["active_result"]["grade"] == "too_small"
+
+    # 4. Upright endurance rider (+6° stem, 40 mm spacers) on Trek Domane SL 56 -> self-fit Exact Fit
+    cur_sz, fp = make_fp("trek-domane-sl", "56", 1800, 840, 740, 50, 90, 6, 40, 172.5, 10.0)
+    m_dom, _ = find_frame("trek-domane-sl", "56")
+    ev_dom = evaluate_bike_all_sizes(m_dom, fp, cur_sz)
+    assert ev_dom["recommended_size"] == "56"
+    assert ev_dom["active_result"]["grade"] == "exact"
+
+    # 5. Slammed pro aero rider (0 mm spacers, 130 mm -10° stem) on Ridley Falcn RS 2.0 M
+    cur_sz, fp = make_fp("ridley-falcn-rs-2", "M", 1810, 860, 760, 60, 130, -10, 0, 170, 10.0)
+    m_rid, _ = find_frame("ridley-falcn-rs-2", "M")
+    ev_rid = evaluate_bike_all_sizes(m_rid, fp, cur_sz)
+    assert ev_rid["recommended_size"] == "M"
+    assert ev_rid["active_result"]["grade"] == "exact"
+
+    # 6. Flask POST /api/custom-frame works end-to-end (clean up SQLite row afterwards)
+    import db as app_db
+    client = flask_app.app.test_client()
+    test_id = "custom-qa-test-brand-prototype-01-52"
+    try:
+        resp = client.post("/api/custom-frame", json={
+            "brand": "QA Test Brand",
+            "model": "Prototype 01",
+            "size": "52",
+            "category": "aero",
+            "stack_mm": 528,
+            "reach_mm": 382,
+            "hta_deg": 72.5,
+            "sta_deg": 74.0,
+            "seat_tube_mm": 470,
+            "front_center_mm": 580,
+        })
+        assert resp.status_code == 201
+        body = resp.get_json()
+        assert body["model"]["model_id"] == test_id
+        assert body["validation"]["valid"] is True
+    finally:
+        with app_db._conn() as c:
+            c.execute("DELETE FROM custom_models WHERE model_id = ?", (test_id,))
+            c.commit()
+
+

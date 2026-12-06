@@ -334,7 +334,7 @@ def build_extra_models(make_model: Callable[..., Dict[str, Any]], standard_cockp
             used_price_min=1800,
             used_price_max=2600,
             source_url="https://www.specialized.com/us/en/allez-sprint",
-            cockpit=standard_cockpit,
+            cockpit={**standard_cockpit, "stem_lengths_mm": [70, 75, 80, 90, 100, 110, 120, 130]},
             seatpost=_std_post((0, 20), "proprietary-aero", "Tarmac SL7 Fact Carbon aero seatpost."),
             sizes=[
                 _sz("44", 506, 366, 70.5, 99, 75.5, 74, 574, 410, 47, 75, 380, 165, 419),

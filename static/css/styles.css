@@ -603,7 +603,9 @@ textarea:focus {
 }
 
 .guide-anim-box {
-  background: var(--surface-subtle);
+  background: #F8FAFC;
+  color: #14171A;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px;
   margin-bottom: 16px;
