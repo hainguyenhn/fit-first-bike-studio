@@ -313,3 +313,41 @@ def test_diverse_rider_configs_and_custom_frame_api():
             c.commit()
 
 
+def test_relatable_option2_math_steps():
+    """Option 2: All 4 math steps expose plain-English feel + exact math without confusing negative drop numbers."""
+    hai_fp = flask_app.HAI_PRESET["fit_profile"]
+    _, rs7_xs = find_frame("xds-xlab-rs7", "XS")
+    m_s5, _ = find_frame("cervelo-s5", "48")
+    m_dom, _ = find_frame("trek-domane-sl", "47")
+
+    # 1. Aero shift (S5 48: -40 mm lower bars)
+    ev_s5 = evaluate_bike_all_sizes(m_s5, hai_fp, rs7_xs, selected_size="48")
+    steps_s5 = ev_s5["active_result"]["math_steps"]
+    assert len(steps_s5) == 4
+    for s in steps_s5:
+        assert s.get("feel") and s.get("math") and s.get("detail")
+    assert steps_s5[3].get("feel_prefix") == "What you'll feel:"
+    assert "above saddle" in steps_s5[3]["math"] or "below saddle" in steps_s5[3]["math"]
+    assert "lower" in steps_s5[3]["feel"].lower()
+
+    # 2. Identical fit (RS7 XS -> RS7 XS)
+    m_rs7, _ = find_frame("xds-xlab-rs7", "XS")
+    ev_same = evaluate_bike_all_sizes(m_rs7, hai_fp, rs7_xs, selected_size="XS")
+    s4_same = ev_same["active_result"]["math_steps"][3]
+    assert "Virtually identical" in s4_same["feel"]
+    assert "above saddle" in s4_same["math"]
+
+    # 3. Mild lower shift still upright (Hai's RS7 XS -> X-Lab AD9 XS: -14 mm Y, bars 6 mm above saddle)
+    m_ad9, _ = find_frame("xds-xlab-ad9", "XS")
+    ev_mild = evaluate_bike_all_sizes(m_ad9, hai_fp, rs7_xs, selected_size="XS")
+    s4_mild = ev_mild["active_result"]["math_steps"][3]
+    assert "comfortably upright overall" in s4_mild["feel"]
+    assert "above saddle" in s4_mild["math"]
+    # Also verify Step 1 standover wording doesn't say "Same or lower" for a +1 mm taller standover
+    assert "Same or lower" not in ev_mild["active_result"]["math_steps"][0]["feel"]
+
+    # 4. More upright shift (Domane 47 with higher stack vs lower current bars)
+    low_fp = dict(hai_fp, bar_y=hai_fp["bar_y"] - 55.0)
+    ev_up = evaluate_bike_all_sizes(m_dom, low_fp, rs7_xs, selected_size="47")
+    s4_up = ev_up["active_result"]["math_steps"][3]
+    assert "upright" in s4_up["feel"].lower()

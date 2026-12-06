@@ -654,6 +654,13 @@
     const sign = v > 0 ? "+" : v < 0 ? "−" : "";
     return sign + (unit === "in" ? (Math.abs(v) / 25.4).toFixed(2) + " in" : Math.round(Math.abs(v)) + " mm");
   }
+  function fmtDropPos(dropMm, unit = curUnit()) {
+    const v = Number(dropMm);
+    if (Number.isNaN(v)) return "—";
+    if (Math.abs(v) < 3) return t("dropLevelPos");
+    const d = fmtL(Math.abs(v), unit);
+    return v > 0 ? t("dropBelowPos", { d }) : t("dropAbovePos", { d });
+  }
 
   const I18N = {
     en: {
@@ -736,8 +743,9 @@
       sizeWord: "Size", bestBadge: "Best",
       mBarChange: "Bar Change vs Yours", mRecStem: "Recommended Stem", mSpacers: "Spacers Under Stem", mPosture: "Posture Shift",
       maxWord: "max", dropWord: "Drop",
+      barsPosLabel: "Bars {pos}", dropAbovePos: "{d} above saddle", dropBelowPos: "{d} below saddle", dropLevelPos: "level with saddle",
       setupAdjLbl: "Setup adjustments:", setupStockOk: "✓ Stock stem & seatpost work cleanly.",
-      mathTitle: "How We Calculated This Fit (Step-by-Step Math)",
+      mathTitle: "How This Fit Feels & Step-by-Step Math",
       handlingTitle: "Handling & Toe Overlap", steeringLbl: "Steering & Stability:", toeLbl: "Toe Overlap:", seatpostLbl: "Seatpost:",
       seatpostVal: "{off} mm offset ({rail})",
       geoTitle: "Frame Geometry (Size {sz})", mfgChart: "Manufacturer Chart ↗",
@@ -770,15 +778,51 @@
       vNo: "Cannot comfortably reach your position within this frame's cockpit & seatpost limits.",
       railCentered: "centered on rails", railSlid: "saddle slid {dist} {dir}", dirFwd: "forward", dirBack: "back",
       soPub: "Published", soEst: "Estimated",
-      soCurNote: " (Same or lower standover than your current bike's {curSO}.)",
+      soCmpLower: "lower than your current bike ({curSO})",
+      soCmpSame: "virtually the same as your current bike ({curSO})",
+      soCmpTiny: "just {diff} taller than your current bike ({curSO})",
+      feelPrefix: "What you'll feel:",
       ms1Lbl: "1. Body & Standover Check",
-      ms1Det: "{kind} standover {so} vs your inseam + shoes (~{ins}) → {clr} clearance.{note}",
+      ms1FeelPlenty: "Plenty of room over the top tube — easy and comfortable to stand flat-footed at stoplights.",
+      ms1FeelOk: "Comfortable clearance over the top tube when standing flat-footed at stops.",
+      ms1FeelCur: "Top tube feels familiar at stops ({cmp}) — lean the bike slightly when putting a foot down.",
+      ms1FeelSnug: "Snug over the top tube — you'll need to tilt the bike a bit when stopping at lights.",
+      ms1FeelTall: "Top tube sits noticeably higher than your inseam — awkward to straddle at stops; size down if possible.",
+      ms1Math: "{kind} standover: {so} · Your inseam + shoes: ~{ins} · Clearance: {clr}",
       ms2Lbl: "2. Saddle Position",
-      ms2Det: "STA {sta}° with {off} mm offset post ({rail}). Saddle height {sh} (allowed {minSH}–{maxSH}).",
-      ms3Lbl: "3. Cockpit Reach & Bar Height Math",
-      ms3Det: "Frame stack {st} / reach {rc} + {hs} headset + {sp} spacers (max {maxSp}) + {sl} mm ({sa}°) stem → Bar X {bx} ({dx} vs yours), Bar Y {by} ({dy} vs yours).",
-      ms4Lbl: "4. Riding Posture Shift",
-      ms4Det: "Saddle-to-bar drop changes {curD} → {newD} ({dropDir}); back angle {curT}° → {newT}°.",
+      ms2FeelLow: "Saddle can't go low enough on this frame — your legs would be overextended at the bottom of the pedal stroke.",
+      ms2FeelHigh: "Seatpost runs out of length before reaching your leg height — your knees would stay too cramped.",
+      ms2FeelExact: "Exact match for your saddle height and knee-over-pedal position — your legs and pedaling feel stay identical.",
+      ms2FeelTiny: "Matches your saddle height with only a tiny fore/aft compromise (~{err}) — barely noticeable while pedaling.",
+      ms2FeelShift: "Seat tube angle shifts your hips ~{err} off your usual spot — may subtly change quad vs. glute feel on long rides.",
+      ms2Math: "STA {sta}° · {off} mm offset post ({rail}) · Saddle height {sh} (range {minSH}–{maxSH})",
+      ms3Lbl: "3. Cockpit Reach & Bar Height",
+      ms3FeelExact: "Handlebars land right where your hands already expect them — zero awkward stretching or cramping.",
+      ms3FeelFar: "Bars sit noticeably too far away ({dx} farther) even with the shortest stem — expect stretched shoulders and hand fatigue.",
+      ms3FeelClose: "Cockpit feels cramped ({dx} closer) even with the longest stem — knees and elbows may feel crowded climbing out of the saddle.",
+      ms3ReachSame: "Your arm reach matches your current bike",
+      ms3ReachFar: "Your arms reach slightly farther ({dx})",
+      ms3ReachClose: "Your hands sit slightly closer ({dx})",
+      ms3HgtSame: "at the same bar height.",
+      ms3HgtLowBig: "with a noticeably lower front end ({dy} lower) — check the posture feel below.",
+      ms3HgtLowMild: "with a slightly lower front end ({dy} lower).",
+      ms3HgtHighBig: "with a noticeably taller front end ({dy} higher).",
+      ms3HgtHighMild: "with a slightly taller front end ({dy} higher).",
+      ms3Math: "Stack {st} / Reach {rc} + {hs} cover + {sp} spacers (max {maxSp}) + {sl} mm ({sa}°) stem → Bar X {bx} ({dx}), Y {by} ({dy})",
+      ms4Lbl: "4. Riding Posture & Comfort",
+      ms4FeelTooFar: "Stretched out across the top tube. Reaching {dx} farther pulls extra weight onto your palms, shoulders, and lower back — likely fatiguing on rides over an hour.",
+      ms4FeelTooClose: "Cramped and bunched up. Bars sitting {dx} closer leave less room to breathe deeply or stretch out on faster flats and climbs.",
+      ms4FeelSame: "Virtually identical to your current bike. Your back angle, hand pressure, and neck comfort will feel natural from ride one.",
+      ms4FeelLowUpright: "A tiny bit lower and sportier than your current bike, but still comfortably upright overall. Expect a touch more weight on your palms and slightly better aero, with virtually no extra neck or back strain.",
+      ms4FeelLowMild: "Slightly lower and more athletic. Better aerodynamics and front-wheel grip, with a mild increase in core and palm engagement on longer rides.",
+      ms4FeelLowModUpright: "Noticeably lower than what you're used to, though the overall drop stays moderate. Expect a faster, more forward feel and a bit more weight on your hands and shoulders while you adapt.",
+      ms4FeelLowAero: "Noticeably lower and more aero. Faster into the wind, but expect more load on your hands, neck, core, and hamstrings — give yourself a few rides (or test ride) to confirm comfort.",
+      ms4FeelExtreme: "Much lower, pro-level race tuck. Very aerodynamic, but demands strong core and hamstring flexibility — higher chance of numb hands, tight neck, or lower-back soreness on long rides.",
+      ms4FeelUpMild: "Slightly more upright and relaxed. Takes pressure off your hands, wrists, and neck — nicer for long endurance rides with a tiny bit more wind drag.",
+      ms4FeelUpBig: "Noticeably more upright and comfortable. Much lighter pressure on your palms, shoulders, and lower back with better traffic visibility, at the cost of a less aerodynamic tuck.",
+      ms4FeelReachFar: "Same bar height, just slightly more stretched forward ({dx} farther). You may feel a touch more shoulder reach and slightly more forward weight bias.",
+      ms4FeelReachClose: "Same bar height, just slightly more compact ({dx} closer). Feels a bit more relaxed in the shoulders and easier to sit up on climbs.",
+      ms4Math: "Bars: {curPos} → {newPos} ({dy} Y, {dx} X) · Back angle: {curT}° → {newT}°",
       dropBelow: "bars below saddle", dropAbove: "bars above saddle",
       toeLikely: "Likely toe overlap (~{gap} in tight U-turns). Normal on small race frames — keep outside pedal down.",
       toeSlight: "Slight toe overlap possible ({clr} clearance) in sharp low-speed turns.",
@@ -878,8 +922,9 @@
       sizeWord: "Cỡ", bestBadge: "Tốt nhất",
       mBarChange: "Đổi Ghi-đông So Với Xe Cũ", mRecStem: "Pô-tăng Đề Xuất", mSpacers: "Vòng Đệm Dưới Pô-tăng", mPosture: "Thay Đổi Tư Thế",
       maxWord: "tối đa", dropWord: "Độ chênh",
+      barsPosLabel: "Ghi-đông {pos}", dropAbovePos: "cao hơn yên {d}", dropBelowPos: "thấp hơn yên {d}", dropLevelPos: "ngang bằng yên",
       setupAdjLbl: "Điều chỉnh cần thiết:", setupStockOk: "✓ Pô-tăng và cọc yên nguyên bản dùng vừa khít.",
-      mathTitle: "Cách Tính Độ Vừa Khung (Chi Tiết Từng Bước)",
+      mathTitle: "Cảm Giác Lái Thực Tế & Cách Tính Chi Tiết",
       handlingTitle: "Cảm Giác Lái & Cạ Mũi Giày", steeringLbl: "Lái & Độ ổn định:", toeLbl: "Cạ mũi giày:", seatpostLbl: "Cọc yên:",
       seatpostVal: "độ lùi {off} mm ({rail})",
       geoTitle: "Thông Số Hình Học (Cỡ {sz})", mfgChart: "Bảng Thông Số Hãng ↗",
@@ -912,15 +957,51 @@
       vNo: "Không thể đạt tư thế thoải mái trong giới hạn pô-tăng và cọc yên của khung này.",
       railCentered: "chính giữa ray yên", railSlid: "trượt yên {dist} về phía {dir}", dirFwd: "trước", dirBack: "sau",
       soPub: "Công bố", soEst: "Ước tính",
-      soCurNote: " (Độ cao gióng bằng hoặc thấp hơn xe hiện tại {curSO}.)",
+      soCmpLower: "thấp hơn xe hiện tại ({curSO})",
+      soCmpSame: "gần như y hệt xe hiện tại ({curSO})",
+      soCmpTiny: "chỉ cao hơn xe hiện tại ({curSO}) {diff}",
+      feelPrefix: "Cảm giác thực tế:",
       ms1Lbl: "1. Kiểm Tra Cơ Thể & Độ Cao Gióng",
-      ms1Det: "Độ cao gióng ({kind}) {so} so với đáy quần + giày (~{ins}) → khoảng thoáng {clr}.{note}",
+      ms1FeelPlenty: "Khoảng thoáng gióng ngang rất rộng — đứng chống chân bằng phẳng ở đèn đỏ cực kỳ thoải mái.",
+      ms1FeelOk: "Độ cao gióng vừa vặn — đứng chống chân bằng phẳng khi dừng đèn đỏ thoải mái.",
+      ms1FeelCur: "Gióng ngang quen thuộc khi dừng xe ({cmp}) — chỉ cần nghiêng nhẹ xe khi chống chân.",
+      ms1FeelSnug: "Gióng ngang hơi sát — khi dừng đèn đỏ bạn sẽ cần nghiêng nhẹ xe để chống chân.",
+      ms1FeelTall: "Gióng ngang cao hơn hẳn đáy quần — rất bất tiện khi đứng chống chân ở đèn đỏ; nên chọn cỡ nhỏ hơn.",
+      ms1Math: "Cao gióng ({kind}): {so} · Đáy quần + giày: ~{ins} · Khoảng thoáng: {clr}",
       ms2Lbl: "2. Vị Trí Yên Xe",
-      ms2Det: "Góc ống yên {sta}° với cọc yên lùi {off} mm ({rail}). Độ cao yên {sh} (cho phép {minSH}–{maxSH}).",
-      ms3Lbl: "3. Tính Tầm Với & Độ Cao Ghi-đông",
-      ms3Det: "Stack {st} / Reach {rc} + nắp chén cổ {hs} + {sp} vòng đệm (tối đa {maxSp}) + pô-tăng {sl} mm ({sa}°) → Ghi-đông X {bx} ({dx} so với xe cũ), Y {by} ({dy} so với xe cũ).",
-      ms4Lbl: "4. Thay Đổi Tư Thế Lái",
-      ms4Det: "Độ chênh yên-lái đổi từ {curD} → {newD} ({dropDir}); góc lưng {curT}° → {newT}°.",
+      ms2FeelLow: "Yên không thể hạ đủ thấp trên khung này — chân bạn sẽ bị với quá mức ở điểm thấp nhất khi đạp.",
+      ms2FeelHigh: "Cọc yên không kéo đủ cao cho chân bạn — đầu gối sẽ bị co quá mức khi đạp.",
+      ms2FeelExact: "Khớp chính xác độ cao yên và vị trí đầu gối — cảm giác đạp và lực chân giữ nguyên như xe cũ.",
+      ms2FeelTiny: "Đạt đúng độ cao yên, chỉ lệch độ lùi rất nhỏ (~{err}) — gần như không cảm nhận được khi đạp.",
+      ms2FeelShift: "Góc ống yên làm vị trí hông lệch ~{err} so với thói quen — có thể hơi đổi cảm giác dùng cơ đùi/mông trên cung đường dài.",
+      ms2Math: "Góc yên {sta}° · Cọc lùi {off} mm ({rail}) · Cao yên {sh} (cho phép {minSH}–{maxSH})",
+      ms3Lbl: "3. Tầm Với & Độ Cao Ghi-đông",
+      ms3FeelExact: "Ghi-đông nằm đúng vị trí quen tay của bạn — không bị với xa hay gò bó.",
+      ms3FeelFar: "Ghi-đông xa hơn rõ rệt ({dx}) dù đã lắp pô-tăng ngắn nhất — bạn sẽ phải rướn vai và nhanh mỏi tay.",
+      ms3FeelClose: "Khoang lái hơi chật ({dx} gần hơn) dù đã dùng pô-tăng dài nhất — dễ cảm thấy gò bó khi đứng đạp leo dốc.",
+      ms3ReachSame: "Tầm với tay khớp xe hiện tại",
+      ms3ReachFar: "Tay với xa hơn nhẹ ({dx})",
+      ms3ReachClose: "Tay đặt gần người hơn nhẹ ({dx})",
+      ms3HgtSame: "với độ cao ghi-đông tương đương.",
+      ms3HgtLowBig: "nhưng đầu xe thấp hơn khá rõ (thấp hơn {dy}) — xem thêm cảm giác tư thế bên dưới.",
+      ms3HgtLowMild: "với đầu xe thấp hơn nhẹ (thấp hơn {dy}).",
+      ms3HgtHighBig: "với đầu xe cao hơn khá rõ (cao hơn {dy}).",
+      ms3HgtHighMild: "với đầu xe cao hơn nhẹ (cao hơn {dy}).",
+      ms3Math: "Stack {st} / Reach {rc} + nắp cổ {hs} + {sp} vòng đệm (tối đa {maxSp}) + pô-tăng {sl} mm ({sa}°) → Ghi-đông X {bx} ({dx}), Y {by} ({dy})",
+      ms4Lbl: "4. Tư Thế Lái & Cảm Giác Thoải Mái",
+      ms4FeelTooFar: "Tư thế bị rướn dài về phía trước. Ghi-đông xa hơn {dx} dồn thêm lực lên lòng bàn tay, vai và thắt lưng — dễ mỏi nếu đạp trên 1 tiếng.",
+      ms4FeelTooClose: "Tư thế hơi co cụm và gò bó. Ghi-đông gần hơn {dx} làm hẹp không gian vươn người khi đạp nhanh đường bằng hoặc đứng leo dốc.",
+      ms4FeelSame: "Gần như y hệt chiếc xe hiện tại của bạn. Góc lưng, lực tì tay và sự thoải mái ở cổ vai sẽ quen thuộc ngay từ buổi đạp đầu tiên.",
+      ms4FeelLowUpright: "Hơi thấp và thể thao hơn xe cũ một chút, nhưng tổng thể vẫn ngồi khá thẳng và thoải mái. Bạn sẽ cảm thấy tay tì chắc hơn đôi chút và lướt gió tốt hơn nhẹ, hầu như không gây mỏi cổ hay đau lưng.",
+      ms4FeelLowMild: "Hơi chồm và thể thao hơn. Lướt gió tốt hơn và đầm bánh trước hơn, đồng thời cần siết nhẹ cơ bụng và tăng nhẹ lực tì tay trên cung đường dài.",
+      ms4FeelLowModUpright: "Thấp hơn khá rõ so với tư thế quen thuộc, nhưng độ chênh yên-lái tổng thể vẫn ở mức vừa phải. Xe cho cảm giác lao về trước nhanh hơn, tay và vai chịu tải nhiều hơn một chút trong thời gian đầu làm quen.",
+      ms4FeelLowAero: "Thấp và khí động học hơn rõ rệt. Đỡ cản gió hơn khi chạy nhanh, nhưng sẽ dồn nhiều lực hơn lên bàn tay, cổ, cơ bụng và gân kheo — nên chạy thử hoặc làm quen dần vài buổi.",
+      ms4FeelExtreme: "Tư thế cúi rất sâu kiểu xe đua chuyên nghiệp. Cực kỳ khí động học nhưng đòi hỏi độ dẻo gân kheo và cơ lõi rất tốt — dễ tê tay, mỏi cổ hoặc đau thắt lưng khi đạp đường dài.",
+      ms4FeelUpMild: "Ngồi thẳng và thư giãn hơn một chút. Giảm áp lực lên bàn tay, cổ tay và cổ vai — dễ chịu hơn trên cung đường dài, chỉ tăng cản gió không đáng kể.",
+      ms4FeelUpBig: "Ngồi thẳng và thoải mái hơn rõ rệt. Giảm mạnh áp lực lên bàn tay, vai và thắt lưng, tầm nhìn thoáng hơn khi đi đường đông, đổi lại tư thế ít khí động hơn khi chạy tốc độ cao.",
+      ms4FeelReachFar: "Độ cao ghi-đông giữ nguyên nhưng người hơi vươn về trước hơn (xa hơn {dx}). Bạn có thể cảm thấy vai hơi rướn nhẹ và trọng tâm dồn thêm chút lên bánh trước.",
+      ms4FeelReachClose: "Độ cao ghi-đông giữ nguyên nhưng tư thế gọn người hơn một chút (gần hơn {dx}). Vai thả lỏng hơn và dễ ngồi thẳng lưng khi leo dốc.",
+      ms4Math: "Ghi-đông: {curPos} → {newPos} ({dy} Y, {dx} X) · Góc lưng: {curT}° → {newT}°",
       dropBelow: "ghi-đông thấp hơn yên", dropAbove: "ghi-đông cao hơn yên",
       toeLikely: "Dễ cạ mũi giày (~{gap} khi quay đầu gấp). Bình thường ở khung đua cỡ nhỏ — hạ bàn đạp phía ngoài khi cua chậm.",
       toeSlight: "Có thể hơi cạ mũi giày (khoảng thoáng {clr}) khi đánh lái gấp ở tốc độ chậm.",
@@ -1104,17 +1185,69 @@
 
     const railDesc = Math.abs(bestShift) < 2 ? t("railCentered") : t("railSlid", { dist: fmtL(Math.abs(bestShift)), dir: bestShift > 0 ? t("dirFwd") : t("dirBack") });
     const soKind = standoverIsPub ? t("soPub") : t("soEst");
-    const soNote = (standoverOkVsCur && standoverClr < -5) ? t("soCurNote", { curSO: fmtL(curStandover) }) : "";
     const saStr = (best.stem_angle_deg > 0 ? "+" : "") + best.stem_angle_deg;
+
+    // Step 1 feel (plain English + accurate current-bike standover comparison)
+    let ms1Feel;
+    if (standoverClr >= 25) ms1Feel = t("ms1FeelPlenty");
+    else if (standoverClr >= 0) ms1Feel = t("ms1FeelOk");
+    else if (standoverOkVsCur) {
+      const soDiff = Math.round(standover - curStandover);
+      const cmp = soDiff <= -2 ? t("soCmpLower", { curSO: fmtL(curStandover) })
+        : soDiff <= 2 ? t("soCmpSame", { curSO: fmtL(curStandover) })
+        : t("soCmpTiny", { diff: fmtL(soDiff), curSO: fmtL(curStandover) });
+      ms1Feel = t("ms1FeelCur", { cmp });
+    } else if (effStandoverClr >= -25) ms1Feel = t("ms1FeelSnug");
+    else ms1Feel = t("ms1FeelTall");
+    const ms1Math = t("ms1Math", { kind: soKind, so: fmtL(standover), ins: fmtL(inseamShoes), clr: fmtSL(standoverClr) });
+
+    // Step 2 feel
+    const ms2Feel = !hOk ? (effSH < minSH ? t("ms2FeelLow") : t("ms2FeelHigh"))
+      : sadReachable ? t("ms2FeelExact")
+      : sadXErr <= 8 ? t("ms2FeelTiny", { err: fmtL(sadXErr) })
+      : t("ms2FeelShift", { err: fmtL(sadXErr) });
+    const ms2Math = t("ms2Math", { sta: sz.sta_deg, off: bestOff, rail: railDesc, sh: fmtL(effSH), minSH: fmtL(minSH), maxSH: fmtL(maxSH) });
+
+    // Step 3 feel
+    let ms3Feel;
+    if (absDX <= 6 && Math.abs(dy) <= 6) ms3Feel = t("ms3FeelExact");
+    else if (best.dx_mm > 20) ms3Feel = t("ms3FeelFar", { dx: fmtL(best.dx_mm) });
+    else if (best.dx_mm < -20) ms3Feel = t("ms3FeelClose", { dx: fmtL(Math.abs(best.dx_mm)) });
+    else {
+      const rPart = absDX <= 6 ? t("ms3ReachSame")
+        : best.dx_mm > 0 ? t("ms3ReachFar", { dx: fmtL(best.dx_mm) })
+        : t("ms3ReachClose", { dx: fmtL(Math.abs(best.dx_mm)) });
+      const hPart = Math.abs(dy) <= 6 ? t("ms3HgtSame")
+        : dy < -25 ? t("ms3HgtLowBig", { dy: fmtL(Math.abs(dy)) })
+        : dy < 0 ? t("ms3HgtLowMild", { dy: fmtL(Math.abs(dy)) })
+        : dy > 25 ? t("ms3HgtHighBig", { dy: fmtL(dy) })
+        : t("ms3HgtHighMild", { dy: fmtL(dy) });
+      ms3Feel = `${rPart} ${hPart}`;
+    }
+    const ms3Math = t("ms3Math", { st: fmtL(sz.stack_mm), rc: fmtL(sz.reach_mm), hs: fmtL(m.cockpit.headset_cover_mm), sp: fmtL(best.spacers_mm), maxSp: fmtL(m.cockpit.max_spacers_mm), sl: best.stem_length_mm, sa: saStr, bx: fmtL(best.bar_x), dx: fmtSL(best.dx_mm), by: fmtL(best.bar_y), dy: fmtSL(best.dy_mm) });
+
+    // Step 4 feel (relatable rider-body comfort & posture impact)
+    let ms4Feel;
+    if (best.dx_mm > 20) ms4Feel = t("ms4FeelTooFar", { dx: fmtL(best.dx_mm) });
+    else if (best.dx_mm < -20) ms4Feel = t("ms4FeelTooClose", { dx: fmtL(Math.abs(best.dx_mm)) });
+    else if (Math.abs(dy) <= 8 && absDX <= 8) ms4Feel = t("ms4FeelSame");
+    else if (dy < -45 || newDrop > 110) ms4Feel = t("ms4FeelExtreme");
+    else if (dy < -20) ms4Feel = newDrop <= 15 ? t("ms4FeelLowModUpright") : t("ms4FeelLowAero");
+    else if (dy < -8) ms4Feel = newDrop <= 10 ? t("ms4FeelLowUpright") : t("ms4FeelLowMild");
+    else if (dy > 20) ms4Feel = t("ms4FeelUpBig");
+    else if (dy > 8) ms4Feel = t("ms4FeelUpMild");
+    else ms4Feel = best.dx_mm > 0 ? t("ms4FeelReachFar", { dx: fmtL(best.dx_mm) }) : t("ms4FeelReachClose", { dx: fmtL(Math.abs(best.dx_mm)) });
+    const ms4Math = t("ms4Math", { curPos: fmtDropPos(curDrop), newPos: fmtDropPos(newDrop), dy: fmtSL(dy), dx: fmtSL(best.dx_mm), curT: curTorso, newT: newTorso });
+
     const mathSteps = [
       { label: t("ms1Lbl"), status: effStandoverClr >= -5 ? "ok" : effStandoverClr >= -25 ? "warn" : "bad",
-        detail: t("ms1Det", { kind: soKind, so: fmtL(standover), ins: fmtL(inseamShoes), clr: fmtSL(standoverClr), note: soNote }) },
+        feel: ms1Feel, math: ms1Math, detail: `${ms1Feel} (${ms1Math})` },
       { label: t("ms2Lbl"), status: sadReachable ? "ok" : (hOk && sadXErr <= 8) ? "warn" : "bad",
-        detail: t("ms2Det", { sta: sz.sta_deg, off: bestOff, rail: railDesc, sh: fmtL(effSH), minSH: fmtL(minSH), maxSH: fmtL(maxSH) }) },
+        feel: ms2Feel, math: ms2Math, detail: `${ms2Feel} (${ms2Math})` },
       { label: t("ms3Lbl"), status: (absDX <= 12 && Math.abs(dy) <= 12) ? "ok" : (grade === "aero" || grade === "upright") ? "info" : absDX <= 20 ? "warn" : "bad",
-        detail: t("ms3Det", { st: fmtL(sz.stack_mm), rc: fmtL(sz.reach_mm), hs: fmtL(m.cockpit.headset_cover_mm), sp: fmtL(best.spacers_mm), maxSp: fmtL(m.cockpit.max_spacers_mm), sl: best.stem_length_mm, sa: saStr, bx: fmtL(best.bar_x), dx: fmtSL(best.dx_mm), by: fmtL(best.bar_y), dy: fmtSL(best.dy_mm) }) },
-      { label: t("ms4Lbl"), status: Math.abs(dy) <= 12 ? "ok" : (grade === "aero" || grade === "upright") ? "info" : "warn",
-        detail: t("ms4Det", { curD: fmtSL(curDrop), newD: fmtSL(newDrop), dropDir: newDrop > 0 ? t("dropBelow") : t("dropAbove"), curT: curTorso, newT: newTorso }) }
+        feel: ms3Feel, math: ms3Math, detail: `${ms3Feel} (${ms3Math})` },
+      { label: t("ms4Lbl"), status: (Math.abs(dy) <= 12 && absDX <= 12) ? "ok" : (grade === "aero" || grade === "upright") ? "info" : "warn",
+        feelPrefix: t("feelPrefix"), feel: ms4Feel, math: ms4Math, detail: `${ms4Feel} (${ms4Math})` }
     ];
 
     const wheelR = 311 + tireW;
@@ -1862,13 +1995,13 @@
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="text-[var(--muted-foreground)]">${t("mPosture")}</div>
             <div class="font-mono font-bold text-sm mt-0.5">${t("stageBack")} ${r.posture.curTorso}° → ${r.posture.newTorso}°</div>
-            <div class="text-[var(--muted-foreground)]">${t("dropWord")} ${fmtSL(r.posture.newDrop)}</div>
+            <div class="text-[var(--muted-foreground)]">${t("barsPosLabel", { pos: fmtDropPos(r.posture.newDrop) })}</div>
           </div>
         </div>
         ${r.parts.length ? `<div class="text-xs"><b>${t("setupAdjLbl")}</b><ul class="mt-1 mb-0 pl-4 space-y-0.5">${r.parts.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : `<div class="text-xs text-[var(--success)] font-semibold">${t("setupStockOk")}</div>`}
       </div>
 
-      <!-- Transparent Step-by-Step Math Breakdown -->
+      <!-- Transparent Step-by-Step Feel & Math Breakdown -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
         <h3 class="text-sm font-bold m-0">${t("mathTitle")}</h3>
         <div class="space-y-2 text-xs">
@@ -1878,9 +2011,10 @@
               : step.status === "warn" ? "border-[var(--warning)]/40 bg-[var(--warning)]/8"
               : "border-[var(--error)]/40 bg-[var(--error)]/10";
             const icon = step.status === "ok" ? "✓" : step.status === "info" ? "↘" : step.status === "warn" ? "⚠" : "✕";
-            return `<div class="p-2.5 rounded-lg border ${stCls}">
-              <div class="font-bold mb-0.5">${icon} ${step.label}</div>
-              <div class="text-[var(--foreground)]/90">${step.detail}</div>
+            return `<div class="p-3 rounded-lg border ${stCls} space-y-1">
+              <div class="font-bold">${icon} ${step.label}</div>
+              <div class="text-[var(--foreground)] leading-relaxed">${step.feelPrefix ? `<b>${step.feelPrefix}</b> ` : ""}${step.feel}</div>
+              <div class="font-mono text-[11px] text-[var(--muted-foreground)] pt-0.5">${step.math}</div>
             </div>`;
           }).join("")}
         </div>

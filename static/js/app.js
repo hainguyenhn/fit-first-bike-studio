@@ -380,7 +380,7 @@ async function runTargetBikeComparison() {
         <div class="metric-box"><div class="metric-label">${t("mBarChange")}</div><div class="metric-val">${formatSignedLength(r.coordinates.bar_dx_mm, state.unit)} X / ${formatSignedLength(r.coordinates.bar_dy_mm, state.unit)} Y</div></div>
         <div class="metric-box"><div class="metric-label">${t("mRecStem")}</div><div class="metric-val">${r.setup.stem_length_mm} mm (${r.setup.stem_angle_deg > 0 ? "+" : ""}${r.setup.stem_angle_deg}°)</div></div>
         <div class="metric-box"><div class="metric-label">${t("mSpacers")}</div><div class="metric-val">${formatLength(r.setup.spacers_mm, state.unit)} <span class="small muted">/ ${formatLength(r.setup.max_spacers_mm, state.unit)} ${t("maxWord")}</span></div></div>
-        <div class="metric-box"><div class="metric-label">${t("mPosture")}</div><div class="metric-val">${t("backWord")} ${r.posture.current_torso_deg}° → ${r.posture.new_torso_deg}°</div><div class="small muted">${t("dropWord")} ${formatSignedLength(r.posture.new_drop_mm, state.unit)}</div></div>
+        <div class="metric-box"><div class="metric-label">${t("mPosture")}</div><div class="metric-val">${t("backWord")} ${r.posture.current_torso_deg}° → ${r.posture.new_torso_deg}°</div><div class="small muted">${t("barsPosLabel", { pos: Math.abs(r.posture.new_drop_mm) < 3 ? t("dropLevelPos") : r.posture.new_drop_mm > 0 ? t("dropBelowPos", { d: formatLength(Math.abs(r.posture.new_drop_mm), state.unit) }) : t("dropAbovePos", { d: formatLength(Math.abs(r.posture.new_drop_mm), state.unit) }) })}</div></div>
       </div>
     </div>
 
@@ -390,7 +390,11 @@ async function runTargetBikeComparison() {
         ${r.math_steps.map((step) => {
           const cls = step.status === "ok" ? "info" : step.status === "info" ? "info" : step.status === "warn" ? "medium" : "high";
           const stStyle = step.status === "ok" ? "background:var(--pass-soft); color:var(--pass);" : "";
-          return `<div class="warning-item ${cls}" style="${stStyle}"><strong>${step.label}:</strong> ${step.detail}</div>`;
+          return `<div class="warning-item ${cls}" style="${stStyle}">
+            <div style="font-weight:700; margin-bottom:2px;">${step.label}</div>
+            <div>${step.feel_prefix ? `<strong>${step.feel_prefix}</strong> ` : ""}${step.feel || step.detail}</div>
+            ${step.math ? `<div class="mono small muted" style="margin-top:3px;">${step.math}</div>` : ""}
+          </div>`;
         }).join("")}
       </div>
     </div>

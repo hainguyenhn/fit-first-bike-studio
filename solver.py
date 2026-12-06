@@ -560,50 +560,148 @@ def solve_frame_fit(
         grade_label = "Doesn't Fit"
         verdict_summary = "Cannot comfortably reach your riding position within this frame's cockpit and seatpost limits."
 
-    # 6. Transparent Step-by-Step Math Explanation ("How we got this verdict")
+    # 6. Transparent Step-by-Step Feel & Math Explanation ("How this fit feels & exact math")
+    def _fmt_drop_pos(drop_mm: float) -> str:
+        if abs(drop_mm) < 3.0:
+            return "level with saddle"
+        return f"{abs(drop_mm):.0f} mm below saddle" if drop_mm > 0 else f"{abs(drop_mm):.0f} mm above saddle"
+
     so_kind = "Published" if standover_is_published else "Estimated"
-    so_note = (
-        f" (Same or lower standover than your current bike's {cur_standover_mm:.0f} mm.)"
-        if standover_ok_vs_current and standover_clearance_mm < -5.0
-        else ""
+    if standover_clearance_mm >= 25.0:
+        ms1_feel = "Plenty of room over the top tube — easy and comfortable to stand flat-footed at stoplights."
+    elif standover_clearance_mm >= 0.0:
+        ms1_feel = "Comfortable clearance over the top tube when standing flat-footed at stops."
+    elif standover_ok_vs_current and cur_standover_mm is not None:
+        so_diff = round(standover_mm - cur_standover_mm)
+        if so_diff <= -2:
+            so_cmp = f"lower than your current bike ({cur_standover_mm:.0f} mm)"
+        elif so_diff <= 2:
+            so_cmp = f"virtually the same as your current bike ({cur_standover_mm:.0f} mm)"
+        else:
+            so_cmp = f"just {so_diff} mm taller than your current bike ({cur_standover_mm:.0f} mm)"
+        ms1_feel = f"Top tube feels familiar at stops ({so_cmp}) — lean the bike slightly when putting a foot down."
+    elif eff_standover_clr >= -25.0:
+        ms1_feel = "Snug over the top tube — you'll need to tilt the bike a bit when stopping at lights."
+    else:
+        ms1_feel = "Top tube sits noticeably higher than your inseam — awkward to straddle at stops; size down if possible."
+    ms1_math = (
+        f"{so_kind} standover: {standover_mm:.0f} mm · Your inseam + shoes: ~{inseam_with_shoes_mm:.0f} mm · "
+        f"Clearance: {standover_clearance_mm:+.0f} mm"
     )
+
+    if not saddle_res["height_ok"]:
+        ms2_feel = (
+            "Saddle can't go low enough on this frame — your legs would be overextended at the bottom of the pedal stroke."
+            if saddle_res["effective_saddle_height_mm"] < saddle_res["min_saddle_height_mm"]
+            else "Seatpost runs out of length before reaching your leg height — your knees would stay too cramped."
+        )
+    elif saddle_res["reachable"]:
+        ms2_feel = "Exact match for your saddle height and knee-over-pedal position — your legs and pedaling feel stay identical."
+    elif sad_x_err <= 8.0:
+        ms2_feel = f"Matches your saddle height with only a tiny fore/aft compromise (~{sad_x_err:.0f} mm) — barely noticeable while pedaling."
+    else:
+        ms2_feel = f"Seat tube angle shifts your hips ~{sad_x_err:.0f} mm off your usual spot — may subtly change quad vs. glute feel on long rides."
+    ms2_math = (
+        f"STA {frame_size['sta_deg']}° · {saddle_res['seatpost_offset_mm']} mm offset post ({saddle_res['rail_description']}) · "
+        f"Saddle height {saddle_res['effective_saddle_height_mm']:.0f} mm "
+        f"(range {saddle_res['min_saddle_height_mm']:.0f}–{saddle_res['max_saddle_height_mm']:.0f} mm)"
+    )
+
+    if abs_dx <= 6.0 and abs(dy) <= 6.0:
+        ms3_feel = "Handlebars land right where your hands already expect them — zero awkward stretching or cramping."
+    elif best["dx_mm"] > 20.0:
+        ms3_feel = f"Bars sit noticeably too far away ({best['dx_mm']:.0f} mm farther) even with the shortest stem — expect stretched shoulders and hand fatigue."
+    elif best["dx_mm"] < -20.0:
+        ms3_feel = f"Cockpit feels cramped ({abs(best['dx_mm']):.0f} mm closer) even with the longest stem — knees and elbows may feel crowded climbing out of the saddle."
+    else:
+        r_part = (
+            "Your arm reach matches your current bike"
+            if abs_dx <= 6.0
+            else f"Your arms reach slightly farther ({best['dx_mm']:.0f} mm)"
+            if best["dx_mm"] > 0
+            else f"Your hands sit slightly closer ({abs(best['dx_mm']):.0f} mm)"
+        )
+        h_part = (
+            "at the same bar height."
+            if abs(dy) <= 6.0
+            else f"with a noticeably lower front end ({abs(dy):.0f} mm lower) — check the posture feel below."
+            if dy < -25.0
+            else f"with a slightly lower front end ({abs(dy):.0f} mm lower)."
+            if dy < 0
+            else f"with a noticeably taller front end ({dy:.0f} mm higher)."
+            if dy > 25.0
+            else f"with a slightly taller front end ({dy:.0f} mm higher)."
+        )
+        ms3_feel = f"{r_part} {h_part}"
+    ms3_math = (
+        f"Stack {frame_size['stack_mm']} mm / Reach {frame_size['reach_mm']} mm + "
+        f"{hs_cover:.0f} mm cover + {best['spacers_mm']} mm spacers (max {max(spacers_list)} mm) + "
+        f"{best['stem_length_mm']} mm ({best['stem_angle_deg']:+}°) stem → "
+        f"Bar X {best['bar_x']:.0f} mm ({best['dx_mm']:+.0f} mm), Y {best['bar_y']:.0f} mm ({best['dy_mm']:+.0f} mm)"
+    )
+
+    if best["dx_mm"] > 20.0:
+        ms4_feel = f"Stretched out across the top tube. Reaching {best['dx_mm']:.0f} mm farther pulls extra weight onto your palms, shoulders, and lower back — likely fatiguing on rides over an hour."
+    elif best["dx_mm"] < -20.0:
+        ms4_feel = f"Cramped and bunched up. Bars sitting {abs(best['dx_mm']):.0f} mm closer leave less room to breathe deeply or stretch out on faster flats and climbs."
+    elif abs(dy) <= 8.0 and abs_dx <= 8.0:
+        ms4_feel = "Virtually identical to your current bike. Your back angle, hand pressure, and neck comfort will feel natural from ride one."
+    elif dy < -45.0 or new_drop_mm > 110.0:
+        ms4_feel = "Much lower, pro-level race tuck. Very aerodynamic, but demands strong core and hamstring flexibility — higher chance of numb hands, tight neck, or lower-back soreness on long rides."
+    elif dy < -20.0:
+        ms4_feel = (
+            "Noticeably lower than what you're used to, though the overall drop stays moderate. Expect a faster, more forward feel and a bit more weight on your hands and shoulders while you adapt."
+            if new_drop_mm <= 15.0
+            else "Noticeably lower and more aero. Faster into the wind, but expect more load on your hands, neck, core, and hamstrings — give yourself a few rides (or test ride) to confirm comfort."
+        )
+    elif dy < -8.0:
+        ms4_feel = (
+            "A tiny bit lower and sportier than your current bike, but still comfortably upright overall. Expect a touch more weight on your palms and slightly better aero, with virtually no extra neck or back strain."
+            if new_drop_mm <= 10.0
+            else "Slightly lower and more athletic. Better aerodynamics and front-wheel grip, with a mild increase in core and palm engagement on longer rides."
+        )
+    elif dy > 20.0:
+        ms4_feel = "Noticeably more upright and comfortable. Much lighter pressure on your palms, shoulders, and lower back with better traffic visibility, at the cost of a less aerodynamic tuck."
+    elif dy > 8.0:
+        ms4_feel = "Slightly more upright and relaxed. Takes pressure off your hands, wrists, and neck — nicer for long endurance rides with a tiny bit more wind drag."
+    elif best["dx_mm"] > 0:
+        ms4_feel = f"Same bar height, just slightly more stretched forward ({best['dx_mm']:.0f} mm farther). You may feel a touch more shoulder reach and slightly more forward weight bias."
+    else:
+        ms4_feel = f"Same bar height, just slightly more compact ({abs(best['dx_mm']):.0f} mm closer). Feels a bit more relaxed in the shoulders and easier to sit up on climbs."
+    ms4_math = (
+        f"Bars: {_fmt_drop_pos(current_drop_mm)} → {_fmt_drop_pos(new_drop_mm)} "
+        f"({dy:+.0f} mm Y, {best['dx_mm']:+.0f} mm X) · Back angle: {cur_torso_deg}° → {new_torso_deg}°"
+    )
+
     math_steps: List[Dict[str, str]] = [
         {
             "label": "1. Body & Standover Check",
             "status": "ok" if eff_standover_clr >= -5 else "warn" if eff_standover_clr >= -25 else "bad",
-            "detail": (
-                f"{so_kind} standover is {standover_mm:.0f} mm vs your inseam + cycling shoes (~{inseam_with_shoes_mm:.0f} mm) "
-                f"→ {standover_clearance_mm:+.0f} mm clearance.{so_note}"
-            ),
+            "feel": ms1_feel,
+            "math": ms1_math,
+            "detail": f"{ms1_feel} ({ms1_math})",
         },
         {
             "label": "2. Saddle Position",
             "status": "ok" if saddle_res["reachable"] else "warn" if saddle_res["height_ok"] and sad_x_err <= 8 else "bad",
-            "detail": (
-                f"Seat tube angle {frame_size['sta_deg']}° with {saddle_res['seatpost_offset_mm']} mm offset post "
-                f"({saddle_res['rail_description']}). Saddle height {saddle_res['effective_saddle_height_mm']:.0f} mm "
-                f"(allowed {saddle_res['min_saddle_height_mm']:.0f}–{saddle_res['max_saddle_height_mm']:.0f} mm)."
-            ),
+            "feel": ms2_feel,
+            "math": ms2_math,
+            "detail": f"{ms2_feel} ({ms2_math})",
         },
         {
-            "label": "3. Cockpit Reach & Bar Height Math",
+            "label": "3. Cockpit Reach & Bar Height",
             "status": "ok" if abs_dx <= 12 and abs(dy) <= 12 else "info" if grade in ("aero", "upright") else "warn" if abs_dx <= 20 else "bad",
-            "detail": (
-                f"Frame stack {frame_size['stack_mm']} mm / reach {frame_size['reach_mm']} mm + "
-                f"{hs_cover:.0f} mm headset cover + {best['spacers_mm']} mm spacers (max {max(spacers_list)} mm) + "
-                f"{best['stem_length_mm']} mm ({best['stem_angle_deg']:+}°) stem → "
-                f"Bar X {best['bar_x']:.0f} mm ({best['dx_mm']:+.0f} mm vs yours), "
-                f"Bar Y {best['bar_y']:.0f} mm ({best['dy_mm']:+.0f} mm vs yours)."
-            ),
+            "feel": ms3_feel,
+            "math": ms3_math,
+            "detail": f"{ms3_feel} ({ms3_math})",
         },
         {
-            "label": "4. Riding Posture Impact",
-            "status": "ok" if abs(dy) <= 12 else "info" if grade in ("aero", "upright") else "warn",
-            "detail": (
-                f"Saddle-to-bar drop changes from {current_drop_mm:+.0f} mm → {new_drop_mm:+.0f} mm "
-                f"({'bars below saddle' if new_drop_mm > 0 else 'bars above saddle'}); "
-                f"estimated back angle changes {cur_torso_deg}° → {new_torso_deg}°."
-            ),
+            "label": "4. Riding Posture & Comfort",
+            "status": "ok" if abs(dy) <= 12 and abs_dx <= 12 else "info" if grade in ("aero", "upright") else "warn",
+            "feel_prefix": "What you'll feel:",
+            "feel": ms4_feel,
+            "math": ms4_math,
+            "detail": f"{ms4_feel} ({ms4_math})",
         },
     ]
 
