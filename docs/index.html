@@ -76,8 +76,8 @@
 
       <div class="flex items-center gap-1.5 shrink-0">
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs font-mono">
-          <button type="button" data-unit="mm" class="unit-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer">mm</button>
           <button type="button" data-unit="in" class="unit-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer">in</button>
+          <button type="button" data-unit="mm" class="unit-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer">mm</button>
         </div>
         <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs font-mono">
           <button type="button" data-lang="en" class="lang-btn px-2 py-0.5 rounded-md font-semibold cursor-pointer">EN</button>
@@ -240,15 +240,16 @@
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblSadX">Saddle Rail X</span> (<span class="u-lbl">mm</span>)</span><input id="c-sx" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblSadY">Saddle Rail Y</span> (<span class="u-lbl">mm</span>)</span><input id="c-sy" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblBarX">Bar Clamp X</span> (<span class="u-lbl">mm</span>)</span><input id="c-bx" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblBarY">Bar Clamp Y</span> (<span class="u-lbl">mm</span>)</span><input id="c-by" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblHeight">Height</span> (<span class="u-lbl">mm</span>)</span><input id="c-h" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblInseam">Inseam</span> (<span class="u-lbl">mm</span>)</span><input id="c-ins" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block" data-i18n="lblCrank">Crank Length (mm)</span><input id="c-crank" type="number" step="2.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblShoe">Shoe Size (US)</span> <span class="text-[var(--muted-foreground)] font-normal" data-i18n="hintToe">(toe overlap)</span></span><input id="c-shoe" type="number" step="0.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblSadX">Saddle Rail X</span> (<span class="u-lbl">in</span>)</span><input id="c-sx" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblSadY">Saddle Rail Y</span> (<span class="u-lbl">in</span>)</span><input id="c-sy" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblBarX">Bar Clamp X</span> (<span class="u-lbl">in</span>)</span><input id="c-bx" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblBarY">Bar Clamp Y</span> (<span class="u-lbl">in</span>)</span><input id="c-by" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblHeight">Height</span> (<span class="u-lbl">in</span>)</span><input id="c-h" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblInseam">Inseam</span> (<span class="u-lbl">in</span>)</span><input id="c-ins" type="number" step="any" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block" data-i18n="lblCrank">Crank Length (mm)</span><input id="c-crank" type="number" step="2.5" min="145" max="185" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="lblShoe">Shoe Size (US)</span> <span class="text-[var(--muted-foreground)] font-normal" data-i18n="hintToe">(toe overlap)</span></span><input id="c-shoe" type="number" step="0.5" min="3" max="16" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
             </div>
+            <div id="coords-msg" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-apply-coords" data-i18n="btnUpdateFit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Update Fit &amp; Preview</button>
               <button type="button" id="btn-coords-go" data-i18n="btnCheckTarget" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Check a Target Bike →</button>
@@ -348,22 +349,22 @@
 
                 <line x1="244" y1="196" x2="244" y2="250" stroke="#14171A" stroke-width="1.3"/>
                 <rect x="164" y="250" width="160" height="20" rx="10" fill="#14171A"/>
-                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF" data-i18n="svgBBCenter">BB Center (Drop ~70mm)</text>
+                <text x="244" y="263.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF" data-i18n="svgBBCenter">BB Center (Drop ~2.8 in)</text>
               </svg>
               <ol class="text-xs text-[#475569] mt-2 mb-0 pl-4 space-y-0.5">
-                <li data-i18n-html="aeLi1"><b>Measure in millimeters (mm)</b>, not rounded inches — 1 inch of rounding adds ~25 mm of error.</li>
+                <li data-i18n-html="aeLi1"><b>Measure carefully (mm or 1/16 in)</b>, not rounded whole inches — 1 inch of rounding adds ~25 mm of error.</li>
                 <li data-i18n-html="aeLi2"><b>Measure center-to-center:</b> use the middle of the <b>saddle rail clamp</b> (not the top of the saddle), the center of the crank bolt, the center of the bar clamp, and the center of the front wheel axle.</li>
                 <li data-i18n-html="aeLi3"><b>Keep handlebars straight</b> (wheel aligned forward) and have a friend hold the zero end of the tape steady.</li>
               </ol>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-xs">
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#137A48;">A:</b> <span data-i18n="aeLblA">BB → Saddle Rail</span> (<span class="u-lbl">mm</span>)</span><input id="ae-a" type="number" step="any" value="610" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D94826;">B:</b> <span data-i18n="aeLblB">Saddle Rail → Bar</span> (<span class="u-lbl">mm</span>)</span><input id="ae-b" type="number" step="any" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#2563EB;">C:</b> <span data-i18n="aeLblC">Bar → Front Axle</span> (<span class="u-lbl">mm</span>)</span><input id="ae-c" type="number" step="any" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D97706;">D:</b> <span data-i18n="aeLblD">BB → Front Axle</span> (<span class="u-lbl">mm</span>)</span><input id="ae-d" type="number" step="any" value="584" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><b style="color:#7C3AED;">E:</b> <span data-i18n="aeLblE">Front Axle → Saddle</span> (<span class="u-lbl">mm</span>)</span><input id="ae-e" type="number" step="any" value="876" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
-              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="aeLblDrop">BB Drop</span> (<span class="u-lbl">mm</span>, <span data-i18n="aeDropHint">usually 68–75</span>)</span><input id="ae-drop" type="number" step="any" value="72" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#137A48;">A:</b> <span data-i18n="aeLblA">BB → Saddle Rail</span> (<span class="u-lbl">in</span>)</span><input id="ae-a" type="number" step="any" value="24.0" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D94826;">B:</b> <span data-i18n="aeLblB">Saddle Rail → Bar</span> (<span class="u-lbl">in</span>)</span><input id="ae-b" type="number" step="any" value="23.0" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#2563EB;">C:</b> <span data-i18n="aeLblC">Bar → Front Axle</span> (<span class="u-lbl">in</span>)</span><input id="ae-c" type="number" step="any" value="23.0" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#D97706;">D:</b> <span data-i18n="aeLblD">BB → Front Axle</span> (<span class="u-lbl">in</span>)</span><input id="ae-d" type="number" step="any" value="23.0" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><b style="color:#7C3AED;">E:</b> <span data-i18n="aeLblE">Front Axle → Saddle</span> (<span class="u-lbl">in</span>)</span><input id="ae-e" type="number" step="any" value="34.5" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
+              <label class="space-y-1"><span class="font-semibold block"><span data-i18n="aeLblDrop">BB Drop</span> (<span class="u-lbl">in</span>, <span data-i18n="aeDropHint">usually 2.7–3.0</span>)</span><input id="ae-drop" type="number" step="any" value="2.8" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-mono"/></label>
             </div>
             <div id="ae-msg" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
             <div class="flex flex-wrap gap-2">
@@ -419,17 +420,17 @@
          VIEW 3: COMPARE ALL ROAD FRAMES BY FIT (No Used/New or Prices!)
          ================================================================= -->
     <section id="view-all" class="view-section hidden space-y-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <h2 id="all-frames-heading" class="text-base font-bold m-0">All 142 Road Frames Ranked Purely by Fit</h2>
           <p id="all-frames-sub" class="text-xs text-[var(--muted-foreground)] m-0">Shows the best size for your body &amp; position across 24 brands. Tap any card for full 3D comparison &amp; math.</p>
         </div>
-        <div class="flex flex-wrap gap-2 items-center">
-          <input id="all-search-filter" type="search" data-i18n-ph="searchPh" placeholder="Search brand or model (e.g. AD8, RS7)..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold min-w-[205px]" />
-          <select id="all-brand-filter" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
+        <div class="flex flex-wrap gap-2 items-center w-full lg:w-auto lg:flex-1 lg:justify-end">
+          <input id="all-search-filter" type="search" data-i18n-ph="searchPh" placeholder="Search brand or model (e.g. AD8, RS7)..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold w-full sm:w-72 md:w-80" />
+          <select id="all-brand-filter" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold flex-1 sm:flex-none">
             <option value="">All 24 brands</option>
           </select>
-          <select id="all-cat-filter" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
+          <select id="all-cat-filter" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold flex-1 sm:flex-none">
             <option value="" data-i18n="catAll">All road types</option>
             <option value="aero" data-i18n="catAero">Aero Race</option>
             <option value="all-round" data-i18n="catAllRound">All-Round Race</option>
@@ -648,13 +649,59 @@
   function fmtL(mm, unit = curUnit()) {
     const v = Number(mm);
     if (Number.isNaN(v)) return "—";
-    return unit === "in" ? (v / 25.4).toFixed(1) + " in" : Math.round(v) + " mm";
+    if (unit === "in") {
+      const s = (v / 25.4).toFixed(1);
+      return (s === "-0.0" ? "0.0" : s) + " in";
+    }
+    const r = Math.round(v);
+    return (r === 0 ? 0 : r) + " mm";
+  }
+  function fmtPrecL(mm, unit = curUnit()) {
+    const v = Number(mm);
+    if (Number.isNaN(v)) return "—";
+    if (unit === "in") {
+      const s = (v / 25.4).toFixed(2);
+      return (s === "-0.00" ? "0.00" : s) + " in";
+    }
+    const r = Math.round(v * 10) / 10;
+    return (r === 0 ? 0 : r) + " mm";
   }
   function fmtSL(mm, unit = curUnit()) {
     const v = Number(mm);
     if (Number.isNaN(v)) return "—";
-    const sign = v > 0 ? "+" : v < 0 ? "−" : "";
-    return sign + (unit === "in" ? (Math.abs(v) / 25.4).toFixed(2) + " in" : Math.round(Math.abs(v)) + " mm");
+    if (unit === "in") {
+      const txt = (Math.abs(v) / 25.4).toFixed(2);
+      if (txt === "0.00") return "0.00 in";
+      return (v > 0 ? "+" : "−") + txt + " in";
+    }
+    const r = Math.round(v);
+    if (r === 0) return "0 mm";
+    return (r > 0 ? "+" : "−") + Math.abs(r) + " mm";
+  }
+  function fmtPrecSL(mm, unit = curUnit()) {
+    const v = Number(mm);
+    if (Number.isNaN(v)) return "—";
+    if (unit === "in") {
+      const txt = (Math.abs(v) / 25.4).toFixed(2);
+      if (txt === "0.00") return "0.00 in";
+      return (v > 0 ? "+" : "−") + txt + " in";
+    }
+    const r = Math.round(v * 10) / 10;
+    if (r === 0) return "0 mm";
+    return (r > 0 ? "+" : "−") + Math.abs(r) + " mm";
+  }
+  function safeRiderDims(fp) {
+    const rawH = Number(fp?.height_mm);
+    const H = Number.isFinite(rawH) ? Math.max(1300, Math.min(2200, rawH)) : 1600;
+    const rawIns = Number(fp?.inseam_mm);
+    const ins = Number.isFinite(rawIns) ? Math.max(550, Math.min(Math.min(1100, H * 0.62), rawIns)) : 686;
+    const rawArm = Number(fp?.arm_span_mm);
+    const arm = (Number.isFinite(rawArm) && rawArm > 0) ? Math.max(H * 0.78, Math.min(H * 1.22, rawArm)) : H;
+    const rawCrank = Number(fp?.crank_length_mm);
+    const crank = (Number.isFinite(rawCrank) && rawCrank > 0) ? Math.max(145, Math.min(185, rawCrank)) : 165;
+    const rawShoe = Number(fp?.shoe_size_us);
+    const shoe = (Number.isFinite(rawShoe) && rawShoe > 0) ? Math.max(3, Math.min(16, rawShoe)) : 8;
+    return { H, ins, arm, crank, shoe };
   }
   function fmtDropPos(dropMm, unit = curUnit()) {
     const v = Number(dropMm);
@@ -689,7 +736,7 @@
       xyLi2: "<b style=\"color:#137A48;\">Saddle X / Y:</b> Measure to the <b>center of the saddle rail clamp</b> under the seat (X is negative behind BB; Y is vertical height above BB).",
       xyLi3: "<b style=\"color:#D94826;\">Bar X / Y:</b> Measure to the <b>center of the handlebar clamp</b> inside the stem faceplate (X forward of BB, Y above BB).",
       svgSadX: "Saddle X (−)", svgSadY: "Saddle Y (+)", svgBarX: "Bar X (+)", svgBarY: "Bar Y (+)", svgBBOrigin: "BB Origin (0, 0) · Crank",
-      svgSadRail: "Saddle Rail Clamp", svgBarClamp: "Bar Clamp Center", svgFrontAxle: "Front Axle", svgBBCenter: "BB Center (Drop ~70mm)",
+      svgSadRail: "Saddle Rail Clamp", svgBarClamp: "Bar Clamp Center", svgFrontAxle: "Front Axle", svgBBCenter: "BB Center (Drop ~{drop})",
       lblSadX: "Saddle Rail X", lblSadY: "Saddle Rail Y", lblBarX: "Bar Clamp X", lblBarY: "Bar Clamp Y",
       lblHeight: "Height", lblInseam: "Inseam", lblArmSpan: "Arm Span", lblCrank: "Crank Length (mm)", lblShoe: "Shoe Size (US)",
       hintTorso: "(torso length)", hintInseam: "(standover & legs)", hintArm: "(arm reach & back angle)", hintShoeFull: "(toe overlap & foot)", hintToe: "(toe overlap)",
@@ -698,18 +745,18 @@
       btnUpdateFit: "Update Fit & Preview",
       aeTitle: "Point-to-Point Tape Method (A–E)",
       aeIntro: "Don't know your current frame's geometry? Measure these 5 straight-line distances with a tape measure and we'll triangulate your exact X/Y coordinates.",
-      aeLi1: "<b>Measure in millimeters (mm)</b>, not rounded inches — 1 inch of rounding adds ~25 mm of error.",
+      aeLi1: "<b>Measure carefully (mm or 1/16 in)</b>, not rounded whole inches — 1 inch of rounding adds ~25 mm of error.",
       aeLi2: "<b>Measure center-to-center:</b> use the middle of the <b>saddle rail clamp</b> (not the top of the saddle), the center of the crank bolt, the center of the bar clamp, and the center of the front wheel axle.",
       aeLi3: "<b>Keep handlebars straight</b> (wheel aligned forward) and have a friend hold the zero end of the tape steady.",
       aeLblA: "BB → Saddle Rail", aeLblB: "Saddle Rail → Bar", aeLblC: "Bar → Front Axle", aeLblD: "BB → Front Axle", aeLblE: "Front Axle → Saddle",
-      aeLblDrop: "BB Drop", aeDropHint: "usually 68–75",
+      aeLblDrop: "BB Drop", aeDropHint: "usually {lo}–{hi}",
       btnSolveAE: "Solve A–E Coordinates",
       aeErrD: "Front axle distance D must exceed BB drop.",
       aeErrTri: "Measurements do not form a valid triangle.",
-      aeWarnInch: "B, C, and D are identical — likely rounded to whole inches (~25 mm error). Re-measuring in mm improves accuracy.",
+      aeWarnInch: "B, C, and D are identical — likely rounded to whole inches (~25 mm error). Re-measuring more precisely improves accuracy.",
       aeSolved: "Solved: Saddle ({sx}, {sy}) · Bar ({bx}, {by}).",
       previewTitle: "Your Current Position Preview",
-      previewSub: "Drag to orbit in 3D · Tap terms below to learn",
+      previewSub: "Drag to orbit in 3D · Scrub crank or snap BDC / 3:00 / TDC",
       termStack: "Stack?", termReach: "Reach?", termStandover: "Standover?", termSpacers: "Spacers?",
       step_body_title: "Your body proportions", step_body_plain: "Height, inseam, arm span & shoe size", step_body_tip: "Measure barefoot against a wall. Inseam checks standover clearance so oversized frames are flagged Too Big.",
       step_bike_title: "Your current bike & size", step_bike_plain: "Pick your current frame", step_bike_tip: "Look for the size sticker near the bottom of the seat tube or on your purchase receipt.",
@@ -729,13 +776,23 @@
       valFarSH: "⚠ Saddle height is quite far from the typical ~{typ} for your inseam — verify crank center to saddle top.",
       valRangeSB: "⚠ Check saddle setback: typical road bikes range from {lo} to {hi}.",
       valRangeStem: "⚠ Check stem length: typical road stems are 60–140 mm.",
-      valRangeSp: "⚠ Check spacers: typical steerer stacks are 0–50 mm ({lo}–{hi}).",
+      valRangeSp: "⚠ Check spacers: typical steerer stacks are {lo}–{hi}.",
+      valCoordsRequired: "⚠ Please enter valid numbers for all coordinate and body fields.",
+      valCoordsSadX: "⚠ Check Saddle Rail X: expected roughly {lo} to {hi} (behind BB is negative).",
+      valCoordsSadY: "⚠ Check Saddle Rail Y: must sit above BB (roughly {lo}–{hi}).",
+      valCoordsBarX: "⚠ Check Bar Clamp X: must sit forward of BB (roughly {lo}–{hi}).",
+      valCoordsBarY: "⚠ Check Bar Clamp Y: must sit above BB (roughly {lo}–{hi}).",
+      valCoordsCrank: "⚠ Check crank length: expected 145–185 mm.",
+      valCoordsShoe: "⚠ Check shoe size: expected US 3–16.",
       stageCurPos: "Your current bike position",
       stageCurBike: "Current bike",
-      stageKnee: "Knee", stageBack: "Back",
+      stageKnee: "Knee", stageBack: "Back", stageElbow: "Elbow", stageHip: "Hip",
       stageLegCurrent: "Current", stageLegTarget: "Target",
       stageBtnTarget: "Target", stageBtnOverlay: "Overlay", stageBtnCurrent: "Current",
-      stageBtnReplay: "↻ Replay", stageBtnPause: "Pedal", stageBtnPlay: "Pedal",
+      stageBtnReplay: "↻ Replay", stageBtnPause: "Pause", stageBtnPlay: "Pedal",
+      stageBtnAngles: "Angles", stageBtnKops: "KOPS",
+      stageSnapBDC: "BDC", stageSnap300: "3:00", stageSnapTDC: "TDC",
+      stageCrankLbl: "Crank", stageRpm: "{rpm} rpm",
       stageBtn34: "3/4 View", stageBtnSide: "Side",
       stageAlertLeg: "⚠ Leg too short — foot misses pedal by {gap} at bottom of stroke!",
       stageAlertHand: "⚠ Reach too long — hands fall {gap} short of hoods!",
@@ -826,19 +883,19 @@
       ms4FeelReachClose: "Same bar height, just slightly more compact ({dx} closer). Feels a bit more relaxed in the shoulders and easier to sit up on climbs.",
       ms4Math: "Bars: {curPos} → {newPos} ({dy} Y, {dx} X) · Back angle: {curT}° → {newT}°",
       dropBelow: "bars below saddle", dropAbove: "bars above saddle",
-      toeLikely: "Likely toe overlap (~{gap} in tight U-turns). Normal on small race frames — keep outside pedal down.",
+      toeLikely: "Likely toe overlap (~{gap} in tight U-turns). Common on smaller road frames — keep the outside pedal down.",
       toeSlight: "Slight toe overlap possible ({clr} clearance) in sharp low-speed turns.",
       toeNone: "No toe overlap expected ({clr} clearance).",
       handBalanced: "Balanced road steering.",
-      handQuick: "Quicker, livelier steering ({dt} mm less trail{wb}).",
-      handCalm: "Calmer, steadier steering (+{dt} mm more trail{wb}).",
-      handSim: "Very similar steering feel to your current bike ({dt} mm trail).",
+      handQuick: "Quicker, livelier steering ({dt} less trail{wb}).",
+      handCalm: "Calmer, steadier steering (+{dt} more trail{wb}).",
+      handSim: "Very similar steering feel to your current bike ({dt} trail).",
       handWb: ", {dwb} wheelbase",
       partSwapStem: "Swap stock {stock} mm stem → {rec} mm ({ang}°)",
       partFlipStem: "Flip stem upward to +{ang}°",
       partCrank: "Stock crank is {stock} mm vs your {yours} mm",
       partPost: "Use {off} mm offset seatpost",
-      bdMatch: "Bars match your exact position (within 2 mm)",
+      bdMatch: "Bars match your exact position (within {tol})",
       bdPrefix: "Bars {parts}", bdAnd: " and ",
       bdHigher: "{d} higher", bdLower: "{d} lower", bdFarther: "{d} farther", bdCloser: "{d} closer",
       stdCockpit: 'Standard 1-1/8" Stem & Bar',
@@ -868,7 +925,7 @@
       xyLi2: "<b style=\"color:#137A48;\">Yên X / Y:</b> Đo đến <b>tâm ngàm kẹp ray yên</b> dưới yên (X âm nằm sau BB; Y là chiều cao thẳng đứng trên BB).",
       xyLi3: "<b style=\"color:#D94826;\">Ghi-đông X / Y:</b> Đo đến <b>tâm ngàm kẹp ghi-đông</b> ở nắp pô-tăng (X phía trước BB, Y cao hơn BB).",
       svgSadX: "Yên X (−)", svgSadY: "Yên Y (+)", svgBarX: "Lái X (+)", svgBarY: "Lái Y (+)", svgBBOrigin: "Gốc BB (0, 0) · Trục giữa",
-      svgSadRail: "Ngàm ray yên", svgBarClamp: "Tâm ghi-đông", svgFrontAxle: "Trục bánh trước", svgBBCenter: "Tâm BB (hạ ~70mm)",
+      svgSadRail: "Ngàm ray yên", svgBarClamp: "Tâm ghi-đông", svgFrontAxle: "Trục bánh trước", svgBBCenter: "Tâm BB (hạ ~{drop})",
       lblSadX: "Tọa độ X ray yên", lblSadY: "Tọa độ Y ray yên", lblBarX: "Tọa độ X ghi-đông", lblBarY: "Tọa độ Y ghi-đông",
       lblHeight: "Chiều cao", lblInseam: "Chiều dài đáy quần", lblArmSpan: "Sải tay", lblCrank: "Chiều dài giò dĩa (mm)", lblShoe: "Cỡ giày (US)",
       hintTorso: "(độ dài thân)", hintInseam: "(độ cao gióng & chân)", hintArm: "(tầm với & góc lưng)", hintShoeFull: "(cạ mũi giày & bàn chân)", hintToe: "(cạ mũi giày)",
@@ -877,18 +934,18 @@
       btnUpdateFit: "Cập Nhật & Xem Trước",
       aeTitle: "Phương Pháp Đo Dây Thẳng (A–E)",
       aeIntro: "Không biết thông số hình học khung xe hiện tại? Hãy đo 5 khoảng cách thẳng bằng thước dây để tính tam giác ra tọa độ X/Y chính xác.",
-      aeLi1: "<b>Đo bằng milimét (mm)</b>, tránh làm tròn theo inch — làm tròn 1 inch gây sai số tới ~25 mm.",
+      aeLi1: "<b>Đo chính xác (mm hoặc 1/16 in)</b>, tránh làm tròn theo inch chẵn — làm tròn 1 inch gây sai số tới ~25 mm.",
       aeLi2: "<b>Đo từ tâm đến tâm:</b> lấy điểm giữa <b>ngàm kẹp ray yên</b> (không lấy mặt yên), tâm trục giữa, tâm ngàm ghi-đông và tâm trục bánh trước.",
       aeLi3: "<b>Giữ ghi-đông thẳng</b> (bánh trước hướng thẳng) và nhờ một người giữ cố định đầu vạch 0 của thước dây.",
       aeLblA: "BB → Ngàm ray yên", aeLblB: "Ngàm ray yên → Ghi-đông", aeLblC: "Ghi-đông → Trục trước", aeLblD: "BB → Trục trước", aeLblE: "Trục trước → Ray yên",
-      aeLblDrop: "Độ hạ BB", aeDropHint: "thường 68–75",
+      aeLblDrop: "Độ hạ BB", aeDropHint: "thường {lo}–{hi}",
       btnSolveAE: "Tính Tọa Độ A–E",
       aeErrD: "Khoảng cách D (BB đến trục trước) phải lớn hơn độ hạ BB.",
       aeErrTri: "Các số đo không tạo thành tam giác hợp lệ.",
-      aeWarnInch: "B, C và D bằng nhau — có thể đã làm tròn theo inch (sai số ~25 mm). Đo lại bằng mm sẽ chính xác hơn.",
+      aeWarnInch: "B, C và D bằng nhau — có thể đã làm tròn theo inch (sai số ~25 mm). Đo lại chính xác hơn sẽ tăng độ chuẩn.",
       aeSolved: "Đã tính xong: Yên ({sx}, {sy}) · Ghi-đông ({bx}, {by}).",
       previewTitle: "Xem Trước Tư Thế Hiện Tại",
-      previewSub: "Kéo để xoay 3D · Chạm thuật ngữ bên dưới để tìm hiểu",
+      previewSub: "Kéo để xoay 3D · Kéo góc giò dĩa hoặc chọn Đáy / 3 giờ / Đỉnh",
       termStack: "Stack?", termReach: "Reach?", termStandover: "Độ cao gióng?", termSpacers: "Vòng đệm?",
       step_body_title: "Tỉ lệ cơ thể của bạn", step_body_plain: "Chiều cao, đáy quần, sải tay & cỡ giày", step_body_tip: "Đứng chân trần áp tường để đo. Chiều dài đáy quần giúp kiểm tra độ thoáng gióng ngang để cảnh báo khung Quá Lớn.",
       step_bike_title: "Xe hiện tại & cỡ khung", step_bike_plain: "Chọn mẫu xe bạn đang chạy", step_bike_tip: "Xem tem cỡ khung dán gần đáy ống yên hoặc trên hóa đơn mua xe.",
@@ -908,13 +965,23 @@
       valFarSH: "⚠ Độ cao yên lệch khá nhiều so với mức ~{typ} theo đáy quần — hãy kiểm tra lại từ tâm trục giữa đến mặt yên.",
       valRangeSB: "⚠ Kiểm tra độ lùi mũi yên: xe đua thường trong khoảng {lo} đến {hi}.",
       valRangeStem: "⚠ Kiểm tra chiều dài pô-tăng: xe đua thường từ 60–140 mm.",
-      valRangeSp: "⚠ Kiểm tra vòng đệm: chiều cao đệm cổ lái thường từ 0–50 mm ({lo}–{hi}).",
+      valRangeSp: "⚠ Kiểm tra vòng đệm: chiều cao đệm cổ lái thường từ {lo}–{hi}.",
+      valCoordsRequired: "⚠ Vui lòng nhập số hợp lệ cho tất cả các ô tọa độ và cơ thể.",
+      valCoordsSadX: "⚠ Kiểm tra tọa độ X ray yên: hợp lý khoảng {lo} đến {hi} (sau trục giữa là số âm).",
+      valCoordsSadY: "⚠ Kiểm tra tọa độ Y ray yên: phải nằm trên trục giữa (khoảng {lo}–{hi}).",
+      valCoordsBarX: "⚠ Kiểm tra tọa độ X ghi-đông: phải nằm trước trục giữa (khoảng {lo}–{hi}).",
+      valCoordsBarY: "⚠ Kiểm tra tọa độ Y ghi-đông: phải nằm trên trục giữa (khoảng {lo}–{hi}).",
+      valCoordsCrank: "⚠ Kiểm tra chiều dài giò dĩa: hợp lý từ 145–185 mm.",
+      valCoordsShoe: "⚠ Kiểm tra cỡ giày: hợp lý từ US 3–16.",
       stageCurPos: "Tư thế xe hiện tại của bạn",
       stageCurBike: "Xe hiện tại",
-      stageKnee: "Gối", stageBack: "Lưng",
+      stageKnee: "Gối", stageBack: "Lưng", stageElbow: "Khuỷu", stageHip: "Hông",
       stageLegCurrent: "Hiện tại", stageLegTarget: "Xe mới",
       stageBtnTarget: "Xe mới", stageBtnOverlay: "Chồng 2 xe", stageBtnCurrent: "Hiện tại",
-      stageBtnReplay: "↻ Xem lại", stageBtnPause: "Đạp", stageBtnPlay: "Đạp",
+      stageBtnReplay: "↻ Xem lại", stageBtnPause: "Dừng", stageBtnPlay: "Đạp",
+      stageBtnAngles: "Góc khớp", stageBtnKops: "Dây gối",
+      stageSnapBDC: "Đáy", stageSnap300: "3 giờ", stageSnapTDC: "Đỉnh",
+      stageCrankLbl: "Giò dĩa", stageRpm: "{rpm} vòng/phút",
       stageBtn34: "Góc 3/4", stageBtnSide: "Nhìn ngang",
       stageAlertLeg: "⚠ Chân không tới — hụt bàn đạp {gap} ở điểm thấp nhất!",
       stageAlertHand: "⚠ Tầm với quá dài — tay hụt tay lắc {gap}!",
@@ -1005,19 +1072,19 @@
       ms4FeelReachClose: "Độ cao ghi-đông giữ nguyên nhưng tư thế gọn người hơn một chút (gần hơn {dx}). Vai thả lỏng hơn và dễ ngồi thẳng lưng khi leo dốc.",
       ms4Math: "Ghi-đông: {curPos} → {newPos} ({dy} Y, {dx} X) · Góc lưng: {curT}° → {newT}°",
       dropBelow: "ghi-đông thấp hơn yên", dropAbove: "ghi-đông cao hơn yên",
-      toeLikely: "Dễ cạ mũi giày (~{gap} khi quay đầu gấp). Bình thường ở khung đua cỡ nhỏ — hạ bàn đạp phía ngoài khi cua chậm.",
+      toeLikely: "Dễ cạ mũi giày (~{gap} khi quay đầu gấp). Rất phổ biến ở khung xe đường trường cỡ nhỏ — hạ bàn đạp phía ngoài khi cua chậm.",
       toeSlight: "Có thể hơi cạ mũi giày (khoảng thoáng {clr}) khi đánh lái gấp ở tốc độ chậm.",
       toeNone: "Không lo cạ mũi giày (khoảng thoáng {clr}).",
       handBalanced: "Cảm giác lái cân bằng.",
-      handQuick: "Lái nhanh và lanh hơn (trail ít hơn {dt} mm{wb}).",
-      handCalm: "Lái đầm và ổn định hơn (trail tăng +{dt} mm{wb}).",
-      handSim: "Cảm giác lái rất giống xe hiện tại của bạn (trail {dt} mm).",
+      handQuick: "Lái nhanh và lanh hơn (độ kéo lái ngắn hơn {dt}{wb}).",
+      handCalm: "Lái đầm và ổn định hơn (độ kéo lái dài hơn +{dt}{wb}).",
+      handSim: "Cảm giác lái rất giống xe hiện tại của bạn (độ kéo lái {dt}).",
       handWb: ", cơ sở bánh {dwb}",
       partSwapStem: "Đổi pô-tăng nguyên bản {stock} mm → {rec} mm ({ang}°)",
       partFlipStem: "Lật ngửa pô-tăng lên +{ang}°",
       partCrank: "Giò dĩa nguyên bản {stock} mm so với {yours} mm của bạn",
       partPost: "Dùng cọc yên độ lùi {off} mm",
-      bdMatch: "Ghi-đông khớp chính xác vị trí cũ (sai lệch dưới 2 mm)",
+      bdMatch: "Ghi-đông khớp chính xác vị trí cũ (sai lệch dưới {tol})",
       bdPrefix: "Ghi-đông {parts}", bdAnd: " và ",
       bdHigher: "cao hơn {d}", bdLower: "thấp hơn {d}", bdFarther: "xa hơn {d}", bdCloser: "gần hơn {d}",
       stdCockpit: 'Pô-tăng & ghi-đông chuẩn 1-1/8"',
@@ -1063,7 +1130,8 @@
   }
 
   function estimateTorsoDeg(sx, sy, bx, by, H, ins, arm) {
-    const torso = (H - ins) * 0.51, armT = arm * 0.43;
+    const dims = safeRiderDims({ height_mm: H, inseam_mm: ins, arm_span_mm: arm });
+    const torso = (dims.H - dims.ins) * 0.51, armT = dims.arm * 0.43;
     const hx = sx - 10, hy = sy + 64, handX = bx + 65, handY = by + 20;
     const dx = handX - hx, dy = handY - hy, d = Math.max(1, Math.hypot(dx, dy));
     const tArm = Math.min(armT * 0.92, Math.max(armT * 0.62, d * 0.65));
@@ -1263,9 +1331,9 @@
     const dWb = curSz ? Math.round(sz.wheelbase_mm - curSz.wheelbase_mm) : null;
     const wbStr = dWb ? t("handWb", { dwb: fmtSL(dWb) }) : "";
     const handlingNote = dTrail === null ? t("handBalanced")
-      : dTrail <= -3 ? t("handQuick", { dt: Math.abs(dTrail), wb: wbStr })
-      : dTrail >= 3 ? t("handCalm", { dt: dTrail, wb: wbStr })
-      : t("handSim", { dt: (dTrail >= 0 ? "+" : "") + dTrail });
+      : dTrail <= -3 ? t("handQuick", { dt: fmtPrecL(Math.abs(dTrail)), wb: wbStr })
+      : dTrail >= 3 ? t("handCalm", { dt: fmtPrecL(dTrail), wb: wbStr })
+      : t("handSim", { dt: fmtPrecSL(dTrail) });
 
     const parts = [];
     if (sz.stock_stem_mm && best.stem_length_mm !== sz.stock_stem_mm) parts.push(t("partSwapStem", { stock: sz.stock_stem_mm, rec: best.stem_length_mm, ang: saStr }));
@@ -1276,7 +1344,7 @@
     const dp = [];
     if (Math.abs(best.dy_mm) >= 2) dp.push(best.dy_mm > 0 ? t("bdHigher", { d: fmtL(Math.abs(best.dy_mm)) }) : t("bdLower", { d: fmtL(Math.abs(best.dy_mm)) }));
     if (Math.abs(best.dx_mm) >= 2) dp.push(best.dx_mm > 0 ? t("bdFarther", { d: fmtL(Math.abs(best.dx_mm)) }) : t("bdCloser", { d: fmtL(Math.abs(best.dx_mm)) }));
-    const barDeltaText = dp.length ? t("bdPrefix", { parts: dp.join(t("bdAnd")) }) : t("bdMatch");
+    const barDeltaText = dp.length ? t("bdPrefix", { parts: dp.join(t("bdAnd")) }) : t("bdMatch", { tol: curUnit() === "in" ? "0.08 in" : "2 mm" });
 
     const gRank = { exact: 0, aero: 1, upright: 1, close: 2, too_small: 3, too_big: 3, no: 4 }[grade];
     const sortScore = gRank * 10000 + (m.cockpit.verified ? 0 : 1000) + absDX * 1.5 + Math.abs(dy) * 0.6 + Math.max(0, -standoverClr) * 2.0;
@@ -1299,6 +1367,12 @@
     return { x: ax + a*(dx/rawD) - (dy/rawD)*dir*h, y: ay + a*(dy/rawD) + (dx/rawD)*dir*h };
   }
 
+  function interiorDeg(v, p1, p2) {
+    const v1x = p1.x - v.x, v1y = p1.y - v.y, v2x = p2.x - v.x, v2y = p2.y - v.y;
+    const den = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1;
+    return Math.acos(Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / den))) * 180 / Math.PI;
+  }
+
   function bikePts(g, coords, tireW = 28) {
     const wR = 311 + tireW, bbD = g.bb_drop_mm, hR = g.hta_deg*Math.PI/180, sR = g.sta_deg*Math.PI/180;
     const fa = { x: Math.sqrt(Math.max(100, g.front_center_mm**2 - bbD**2)), y: bbD };
@@ -1309,26 +1383,29 @@
     const stT = { x: -stL*Math.cos(sR), y: stL*Math.sin(sR) };
     const ttF = { x: htT.x + 18*Math.cos(hR), y: htT.y - 18*Math.sin(hR) };
     const ttR = { x: -(stL-22)*Math.cos(sR), y: (stL-22)*Math.sin(sR) };
-    const ssT = { x: -(stL-52)*Math.cos(sR), y: (stL-52)*Math.sin(sR) };
+    const ssT = { x: -(stL-58)*Math.cos(sR), y: (stL-58)*Math.sin(sR) };
     const sadR = { x: coords.saddle_x, y: coords.saddle_y }, sadT = { x: sadR.x, y: sadR.y + 42 };
     const bar = { x: coords.bar_x, y: coords.bar_y };
     const stC = { x: coords.steerer_clamp_x ?? htT.x - 16, y: coords.steerer_clamp_y ?? htT.y + 44 };
-    const hoods = { x: bar.x + 75, y: bar.y + 12 }, drops = { x: bar.x + 50, y: bar.y - 125 };
+    const hoods = { x: bar.x + 75, y: bar.y + 12 }, drops = { x: bar.x + 48, y: bar.y - 122 };
     return { bb: {x:0,y:0}, fa, ra, htT, htB, stT, ttF, ttR, ssT, sadR, sadT, stC, bar, hoods, drops, wR, floorY: bbD - wR };
   }
 
   function riderPose(pts, fp, crankAng) {
-    const H = fp.height_mm || 1600, ins = fp.inseam_mm || 686, arm = fp.arm_span_mm || H, crank = fp.crank_length_mm || 165;
+    const { H, ins, arm, crank, shoe } = safeRiderDims(fp);
     // FIXED anatomical limb lengths strictly from rider inseam & arm span (NEVER stretched to fit the bike!)
     const legTotal = ins * 1.075;
     const thigh = legTotal * 0.525, shin = legTotal * 0.475;
-    const footLever = (210 + Math.max(0, (fp.shoe_size_us || 8) - 4) * 8.47) * 0.40;
-    const torso = (H - ins) * 0.51, armTotal = arm * 0.43, uArm = armTotal * 0.48, fArm = armTotal * 0.52;
-    const hip = { x: pts.sadT.x - 10, y: pts.sadT.y + 20 };
-    const hoodTgt = { x: pts.hoods.x - 10, y: pts.hoods.y + 8 };
+    const footLen = 210 + Math.max(0, shoe - 4) * 8.47;
+    const cleatToAnkle = footLen * 0.41, heelBack = footLen * 0.24, toeFwd = footLen * 0.27;
+    const torso = (H - ins) * 0.51, armTotal = arm * 0.355, uArm = armTotal * 0.52, fArm = armTotal * 0.48;
+    const safeSadY = Math.max(260, pts.sadT.y);
+    const hip = { x: pts.sadT.x - 10, y: safeSadY + 20 };
+    const hoodTgt = { x: Math.max(150, pts.hoods.x - 10), y: Math.max(220, pts.hoods.y + 8) };
 
     const distHH = Math.hypot(hoodTgt.x - hip.x, hoodTgt.y - hip.y) || 1;
-    const shRaw = solveIK(hip.x, hip.y, hoodTgt.x, hoodTgt.y, torso, Math.min(armTotal*0.92, Math.max(armTotal*0.62, distHH*0.65)), 1);
+    const targetArmChord = Math.min(armTotal * 0.96, Math.max(armTotal * 0.89, distHH * 0.78));
+    const shRaw = solveIK(hip.x, hip.y, hoodTgt.x, hoodTgt.y, torso, targetArmChord, 1);
     const bAng = Math.max(0.38, Math.min(1.13, Math.atan2(shRaw.y - hip.y, shRaw.x - hip.x)));
     const sh = { x: hip.x + torso*Math.cos(bAng), y: hip.y + torso*Math.sin(bAng) };
 
@@ -1343,29 +1420,41 @@
       hand = hoodTgt;
       elb = solveIK(sh.x, sh.y, hand.x, hand.y, uArm, fArm, -1);
     }
+    const neck = { x: sh.x + 56 * Math.cos(bAng * 0.72), y: sh.y + 56 * Math.sin(bAng * 0.72) + 22 };
     const head = { x: sh.x + 125*Math.cos(bAng*0.65), y: sh.y + 125*Math.sin(bAng*0.65) + 45 };
 
+    // Sinusoidal cycling ankle wave (BikeApp-style heel-up/toe-down articulation through stroke)
     const leg = (ang) => {
       const p = { x: crank*Math.cos(ang), y: crank*Math.sin(ang) };
-      const ha = (12 + 6*Math.sin(ang))*Math.PI/180;
-      const targetA = { x: p.x - footLever*Math.cos(ha), y: p.y + footLever*Math.sin(ha) + 52 };
+      const clockRad = (Math.PI / 2) - ang;
+      const ha = (13.5 + 7.5 * Math.sin(clockRad - 0.55)) * Math.PI / 180;
+      const ankleLift = 50;
+      const targetA = {
+        x: p.x - cleatToAnkle * Math.cos(ha) + ankleLift * Math.sin(ha) * 0.25,
+        y: p.y + cleatToAnkle * Math.sin(ha) + ankleLift,
+      };
       const dx = targetA.x - hip.x, dy = targetA.y - hip.y, dist = Math.hypot(dx, dy) || 1;
       if (dist >= thigh + shin) {
         // Leg CANNOT reach pedal! Lock straight (180°) and leave shoe hovering above pedal!
         const ux = dx / dist, uy = dy / dist;
         const k = { x: hip.x + thigh*ux, y: hip.y + thigh*uy };
         const a = { x: hip.x + (thigh+shin)*ux, y: hip.y + (thigh+shin)*uy };
-        const tip = { x: a.x + footLever*Math.cos(ha), y: a.y - footLever*Math.sin(ha) - 20 };
-        return { p, a, tip, k, kd: 180, gap: Math.round(dist - (thigh + shin)) };
+        const cleat = { x: a.x + cleatToAnkle * Math.cos(ha), y: a.y - cleatToAnkle * Math.sin(ha) - ankleLift * 0.75 };
+        const heel = { x: a.x - heelBack * Math.cos(ha), y: a.y - ankleLift * 0.65 + heelBack * Math.sin(ha) };
+        const toe = { x: cleat.x + toeFwd * Math.cos(ha), y: cleat.y - toeFwd * Math.sin(ha) + 4 };
+        return { p, a, tip: cleat, heel, toe, k, kd: 180, gap: Math.round(dist - (thigh + shin)) };
       }
       const k = solveIK(hip.x, hip.y, targetA.x, targetA.y, thigh, shin, 1);
-      const v1x = hip.x-k.x, v1y = hip.y-k.y, v2x = targetA.x-k.x, v2y = targetA.y-k.y;
-      const kd = Math.acos(Math.max(-1, Math.min(1, (v1x*v2x+v1y*v2y)/(Math.hypot(v1x,v1y)*Math.hypot(v2x,v2y)||1))))*180/Math.PI;
-      return { p, a: targetA, tip: p, k, kd, gap: 0 };
+      const kd = interiorDeg(k, hip, targetA);
+      const heel = { x: targetA.x - heelBack * Math.cos(ha), y: targetA.y - ankleLift * 0.72 + heelBack * Math.sin(ha) };
+      const toe = { x: p.x + toeFwd * Math.cos(ha), y: p.y - toeFwd * Math.sin(ha) + 5 };
+      return { p, a: targetA, tip: p, heel, toe, k, kd, gap: 0 };
     };
     const rLeg = leg(crankAng), lLeg = leg(crankAng + Math.PI);
     const bdcGap = leg(-Math.PI * 0.56).gap;
-    return { hip, sh, elb, hand, hoodTgt, handGapMm, head, rLeg, lLeg, maxPedalGapMm: bdcGap, kneeDeg: Math.round(rLeg.kd), backDeg: Math.round(bAng*180/Math.PI) };
+    const elbDeg = Math.round(interiorDeg(elb, sh, hand));
+    const hipDeg = Math.round(interiorDeg(hip, sh, rLeg.k));
+    return { hip, sh, neck, elb, hand, hoodTgt, handGapMm, head, rLeg, lLeg, maxPedalGapMm: bdcGap, kneeDeg: Math.round(rLeg.kd), backDeg: Math.round(bAng*180/Math.PI), elbDeg, hipDeg, bAng };
   }
 
   function lerpPts(a, b, t) {
@@ -1379,36 +1468,67 @@
       this.host = host; this.mode = prevState?.mode || "compare";
       this.is3D = prevState ? prevState.is3D : true;
       this.pedaling = prevState ? prevState.pedaling : true;
-      this.angle = prevState ? prevState.angle : -1.3;
+      this.speedIdx = prevState?.speedIdx ?? 1; // 0 = 0.5x (~42 rpm), 1 = 1x (~82 rpm), 2 = 1.5x (~115 rpm)
+      this.showAngles = prevState ? prevState.showAngles : true;
+      this.showKops = prevState ? prevState.showKops : false;
+      this.angle = prevState ? prevState.angle : -1.76; // starts near BDC
       this.yaw = prevState ? prevState.yaw : 0;
-      this.pitch = prevState ? prevState.pitch : 0.06;
+      this.pitch = prevState ? prevState.pitch : 0.05;
+      this.targetYaw = this.yaw; this.targetPitch = this.pitch;
+      this.snapTargetAngle = null;
       this.morphT = 1; this.morphing = false; this.morphStart = 0; this.disposed = false;
       this.baseLabel = "";
 
+      const speeds = [
+        { label: "0.5×", omega: 1.05, rpm: 42 },
+        { label: "1×", omega: 2.05, rpm: 82 },
+        { label: "1.5×", omega: 2.90, rpm: 115 },
+      ];
+      this.speeds = speeds;
+
       host.innerHTML = `
         <div class="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--background)]">
-          <div class="relative h-[296px] sm:h-[348px]">
+          <div class="relative h-[308px] sm:h-[364px]">
             <canvas class="w-full h-full block"></canvas>
             <div class="absolute top-2 left-2 right-2 flex flex-wrap justify-between gap-1.5 pointer-events-none">
               <span data-r="pill" class="px-2.5 py-1 rounded-lg bg-[var(--card)]/95 border border-[var(--border)] text-[11px] sm:text-xs leading-tight font-bold shadow-xs"></span>
-              <span class="px-2.5 py-1 rounded-lg bg-[#14171A]/85 text-[#F6F5F1] font-mono text-[11px] sm:text-xs leading-tight whitespace-nowrap"><span data-r="kneeLbl">${t("stageKnee")}</span> <b data-r="knee">—°</b> · <span data-r="backLbl">${t("stageBack")}</span> <b data-r="back">—°</b></span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#14171A]/88 text-[#F6F5F1] font-mono text-[11px] sm:text-xs leading-tight whitespace-nowrap"><span data-r="kneeLbl">${t("stageKnee")}</span> <b data-r="knee">—°</b> · <span data-r="backLbl">${t("stageBack")}</span> <b data-r="back">—°</b> · <span data-r="elbLbl">${t("stageElbow")}</span> <b data-r="elb">—°</b><span data-r="rpmWrap" class="hidden sm:inline opacity-75"> · <span data-r="rpm"></span></span></span>
             </div>
             <div class="absolute bottom-2 left-2 flex gap-2 text-xs pointer-events-none" data-r="legend">
               <span class="px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)]"><span class="inline-block w-2 h-2 rounded-full bg-[#3B82F6] mr-1"></span><span data-r="legCur">${t("stageLegCurrent")}</span></span>
               <span class="px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)]"><span class="inline-block w-2 h-2 rounded-full bg-[#D94826] mr-1"></span><span data-r="legTgt">${t("stageLegTarget")}</span></span>
             </div>
           </div>
-          <div class="px-2.5 py-2 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-xs">
+          <!-- Row 1: Comparison modes + Visual / Camera toggles -->
+          <div class="px-2.5 py-1.5 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs">
             <div class="flex flex-wrap gap-1" data-r="modes">
               <button type="button" data-m="new" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${t("stageBtnTarget")}</button>
               <button type="button" data-m="compare" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${t("stageBtnOverlay")}</button>
               <button type="button" data-m="current" class="sbtn px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${t("stageBtnCurrent")}</button>
+              <button type="button" data-a="replay" class="px-2 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">${t("stageBtnReplay")}</button>
             </div>
             <div class="flex flex-wrap gap-1">
-              <button type="button" data-a="replay" class="px-2 py-1 rounded-md border border-[var(--primary)] text-[var(--primary)] font-semibold cursor-pointer">${t("stageBtnReplay")}</button>
-              <button type="button" data-a="pedal" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">${this._pedalHtml()}</button>
+              <button type="button" data-a="angles" class="px-2 py-1 rounded-md border font-semibold cursor-pointer">${t("stageBtnAngles")}</button>
+              <button type="button" data-a="kops" class="px-2 py-1 rounded-md border font-semibold cursor-pointer">${t("stageBtnKops")}</button>
               <button type="button" data-a="rot" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${Math.abs(this.yaw) < 0.1 ? t("stageBtn34") : t("stageBtnSide")}</button>
               <button type="button" data-a="dim" class="px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer">${this.is3D ? "2D" : "3D"}</button>
+            </div>
+          </div>
+          <!-- Row 2: BikeViewer/BikeApp Playback, Cadence, Crank Scrubber & Quick-Snap Positions -->
+          <div class="px-2.5 py-1.5 bg-[var(--background)]/75 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+            <div class="flex items-center gap-1">
+              <button type="button" data-a="pedal" data-pedaling="${this.pedaling ? "true" : "false"}" aria-pressed="${this.pedaling ? "true" : "false"}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">${this._pedalHtml()}</button>
+              <button type="button" data-a="speed" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] font-mono font-bold cursor-pointer">${speeds[this.speedIdx].label}</button>
+            </div>
+            <div class="flex items-center gap-1.5 flex-1 min-w-[130px] max-w-[230px]">
+              <span data-r="crankLbl" class="font-semibold text-[var(--muted-foreground)] whitespace-nowrap">${t("stageCrankLbl")}</span>
+              <input type="range" data-r="scrub" min="0" max="359" value="191" class="w-full accent-[var(--primary)] cursor-pointer h-1.5" aria-label="Crank angle" />
+              <span data-r="crankDeg" class="font-mono font-bold w-8 text-right text-[var(--muted-foreground)]">191°</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-snap="191" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-mono font-semibold cursor-pointer" data-r="snapBdc">${t("stageSnapBDC")}</button>
+              <button type="button" data-snap="90" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-mono font-semibold cursor-pointer" data-r="snap300">${t("stageSnap300")}</button>
+              <button type="button" data-snap="11" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] font-mono font-semibold cursor-pointer" data-r="snapTdc">${t("stageSnapTDC")}</button>
             </div>
           </div>
         </div>`;
@@ -1416,24 +1536,72 @@
       this.canvas = host.querySelector("canvas"); this.ctx = this.canvas.getContext("2d");
       this.pill = host.querySelector('[data-r="pill"]');
       this.kneeEl = host.querySelector('[data-r="knee"]'); this.backEl = host.querySelector('[data-r="back"]');
+      this.elbEl = host.querySelector('[data-r="elb"]'); this.rpmEl = host.querySelector('[data-r="rpm"]');
+      this.rpmWrap = host.querySelector('[data-r="rpmWrap"]');
+      this.scrubEl = host.querySelector('[data-r="scrub"]'); this.crankDegEl = host.querySelector('[data-r="crankDeg"]');
 
       host.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => {
         this.mode = b.dataset.m; this.morphing = false; this.morphT = this.mode === "current" ? 0 : 1; this._syncBtns();
       }));
       host.querySelector('[data-a="replay"]').addEventListener("click", () => { this.morphing = true; this.morphT = 0; this.morphStart = performance.now(); });
       const pb = host.querySelector('[data-a="pedal"]');
-      pb.addEventListener("click", () => { this.pedaling = !this.pedaling; pb.innerHTML = this._pedalHtml(); });
+      const syncPedalBtn = () => {
+        pb.dataset.pedaling = this.pedaling ? "true" : "false";
+        pb.setAttribute("aria-pressed", this.pedaling ? "true" : "false");
+        pb.innerHTML = this._pedalHtml();
+      };
+      this._syncPedalBtn = syncPedalBtn;
+      pb.addEventListener("click", () => { this.pedaling = !this.pedaling; this.snapTargetAngle = null; syncPedalBtn(); });
+      const spb = host.querySelector('[data-a="speed"]');
+      spb.addEventListener("click", () => { this.speedIdx = (this.speedIdx + 1) % this.speeds.length; spb.textContent = this.speeds[this.speedIdx].label; });
+
+      const angBtn = host.querySelector('[data-a="angles"]');
+      const kopsBtn = host.querySelector('[data-a="kops"]');
+      const syncToggleBtns = () => {
+        angBtn.className = this.showAngles
+          ? "px-2 py-1 rounded-md bg-[var(--foreground)] text-[var(--background)] font-semibold cursor-pointer"
+          : "px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer";
+        kopsBtn.className = this.showKops
+          ? "px-2 py-1 rounded-md bg-[#7C3AED] text-white font-semibold cursor-pointer"
+          : "px-2 py-1 rounded-md border border-[var(--border)] font-semibold cursor-pointer";
+      };
+      syncToggleBtns();
+      angBtn.addEventListener("click", () => { this.showAngles = !this.showAngles; syncToggleBtns(); });
+      kopsBtn.addEventListener("click", () => { this.showKops = !this.showKops; syncToggleBtns(); });
+
       const rb = host.querySelector('[data-a="rot"]');
       rb.addEventListener("click", () => {
-        if (Math.abs(this.yaw) < 0.1) { this.yaw = 0.55; this.pitch = 0.18; rb.textContent = t("stageBtnSide"); }
-        else { this.yaw = 0; this.pitch = 0.05; rb.textContent = t("stageBtn34"); }
+        if (!this.is3D) { this.is3D = true; db.textContent = "2D"; }
+        if (Math.abs(this.targetYaw) < 0.1) { this.targetYaw = 0.56; this.targetPitch = 0.17; rb.textContent = t("stageBtnSide"); }
+        else { this.targetYaw = 0; this.targetPitch = 0.05; rb.textContent = t("stageBtn34"); }
       });
       const db = host.querySelector('[data-a="dim"]');
-      db.addEventListener("click", () => { this.is3D = !this.is3D; db.textContent = this.is3D ? "2D" : "3D"; if (!this.is3D) { this.yaw = 0; this.pitch = 0; } });
+      db.addEventListener("click", () => {
+        this.is3D = !this.is3D; db.textContent = this.is3D ? "2D" : "3D";
+        if (!this.is3D) { this.yaw = 0; this.pitch = 0; this.targetYaw = 0; this.targetPitch = 0; rb.textContent = t("stageBtn34"); }
+      });
+
+      this.scrubEl.addEventListener("input", () => {
+        this.pedaling = false; this.snapTargetAngle = null; syncPedalBtn();
+        const deg = parseFloat(this.scrubEl.value) || 0;
+        this.angle = (90 - deg) * Math.PI / 180;
+        this.crankDegEl.textContent = Math.round(deg) + "°";
+      });
+      host.querySelectorAll("[data-snap]").forEach(btn => btn.addEventListener("click", () => {
+        const deg = parseFloat(btn.dataset.snap);
+        this.pedaling = false; syncPedalBtn();
+        if (deg === 90 && !this.showKops) { this.showKops = true; syncToggleBtns(); }
+        this.snapTargetAngle = (90 - deg) * Math.PI / 180;
+      }));
 
       let drag = false, lx = 0, ly = 0;
       const down = (x, y) => { if (!this.is3D) return; drag = true; lx = x; ly = y; };
-      const move = (x, y) => { if (!drag) return; this.yaw -= (x-lx)*0.01; this.pitch = Math.max(-0.15, Math.min(0.65, this.pitch + (y-ly)*0.008)); lx = x; ly = y; };
+      const move = (x, y) => {
+        if (!drag) return;
+        this.yaw -= (x-lx)*0.01; this.pitch = Math.max(-0.15, Math.min(0.65, this.pitch + (y-ly)*0.008));
+        this.targetYaw = this.yaw; this.targetPitch = this.pitch;
+        lx = x; ly = y;
+      };
       this._onMouseMove = e => move(e.clientX, e.clientY);
       this._onMouseUp = () => { drag = false; };
       this._onThemeChange = () => this.draw();
@@ -1449,9 +1617,21 @@
       const loop = (now) => {
         if (this.disposed) return;
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
-        if (this.pedaling) this.angle -= dt * 1.6;
+        if (this.pedaling) {
+          this.angle -= dt * this.speeds[this.speedIdx].omega;
+        } else if (this.snapTargetAngle !== null) {
+          // Shortest angular interpolation to snap angle
+          let diff = Math.atan2(Math.sin(this.snapTargetAngle - this.angle), Math.cos(this.snapTargetAngle - this.angle));
+          if (Math.abs(diff) < 0.008) { this.angle = this.snapTargetAngle; this.snapTargetAngle = null; }
+          else { this.angle += diff * (1 - Math.exp(-dt * 14)); }
+        }
+        if (this.is3D && !drag) {
+          const k = 1 - Math.exp(-dt * 11);
+          if (Math.abs(this.targetYaw - this.yaw) > 0.002) this.yaw += (this.targetYaw - this.yaw) * k; else this.yaw = this.targetYaw;
+          if (Math.abs(this.targetPitch - this.pitch) > 0.002) this.pitch += (this.targetPitch - this.pitch) * k; else this.pitch = this.targetPitch;
+        }
         if (this.morphing) {
-          const u = (now - this.morphStart) / 1100;
+          const u = (now - this.morphStart) / 950;
           if (u >= 1) { this.morphT = 1; this.morphing = false; }
           else this.morphT = u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2;
         }
@@ -1472,20 +1652,27 @@
       const q = sel => this.host.querySelector(sel);
       if (q('[data-r="kneeLbl"]')) q('[data-r="kneeLbl"]').textContent = t("stageKnee");
       if (q('[data-r="backLbl"]')) q('[data-r="backLbl"]').textContent = t("stageBack");
+      if (q('[data-r="elbLbl"]')) q('[data-r="elbLbl"]').textContent = t("stageElbow");
       if (q('[data-r="legCur"]')) q('[data-r="legCur"]').textContent = t("stageLegCurrent");
       if (q('[data-r="legTgt"]')) q('[data-r="legTgt"]').textContent = t("stageLegTarget");
       if (q('[data-m="new"]')) q('[data-m="new"]').textContent = t("stageBtnTarget");
       if (q('[data-m="compare"]')) q('[data-m="compare"]').textContent = t("stageBtnOverlay");
       if (q('[data-m="current"]')) q('[data-m="current"]').textContent = t("stageBtnCurrent");
       if (q('[data-a="replay"]')) q('[data-a="replay"]').textContent = t("stageBtnReplay");
-      if (q('[data-a="pedal"]')) q('[data-a="pedal"]').innerHTML = this._pedalHtml();
-      if (q('[data-a="rot"]')) q('[data-a="rot"]').textContent = Math.abs(this.yaw) < 0.1 ? t("stageBtn34") : t("stageBtnSide");
+      if (q('[data-a="angles"]')) q('[data-a="angles"]').textContent = t("stageBtnAngles");
+      if (q('[data-a="kops"]')) q('[data-a="kops"]').textContent = t("stageBtnKops");
+      if (q('[data-r="crankLbl"]')) q('[data-r="crankLbl"]').textContent = t("stageCrankLbl");
+      if (q('[data-r="snapBdc"]')) q('[data-r="snapBdc"]').textContent = t("stageSnapBDC");
+      if (q('[data-r="snap300"]')) q('[data-r="snap300"]').textContent = t("stageSnap300");
+      if (q('[data-r="snapTdc"]')) q('[data-r="snapTdc"]').textContent = t("stageSnapTDC");
+      if (q('[data-a="pedal"]')) this._syncPedalBtn();
+      if (q('[data-a="rot"]')) q('[data-a="rot"]').textContent = Math.abs(this.targetYaw) < 0.1 ? t("stageBtn34") : t("stageBtnSide");
       if (q('[data-a="dim"]')) q('[data-a="dim"]').textContent = this.is3D ? "2D" : "3D";
       if (this.single) this.baseLabel = t("stageCurPos");
     }
 
     getViewState() {
-      return { angle: this.angle, yaw: this.yaw, pitch: this.pitch, is3D: this.is3D, pedaling: this.pedaling, mode: this.mode };
+      return { angle: this.angle, yaw: this.yaw, pitch: this.pitch, is3D: this.is3D, pedaling: this.pedaling, mode: this.mode, speedIdx: this.speedIdx, showAngles: this.showAngles, showKops: this.showKops };
     }
 
     _syncBtns() {
@@ -1499,7 +1686,6 @@
       this.cur = cur; this.tgt = tgt || cur; this.fp = fp; this.single = single;
       this.baseLabel = label || t("stageCurPos");
       this.host.querySelector('[data-r="modes"]').style.display = single ? "none" : "flex";
-      this.host.querySelector('[data-a="replay"]').style.display = single ? "none" : "";
       this.host.querySelector('[data-r="legend"]').style.display = single ? "none" : "flex";
       this.pill.textContent = this.baseLabel;
       if (single) this.mode = "new";
@@ -1525,15 +1711,38 @@
       const accent = "#D94826", ghostCol = "#3B82F6", alertCol = "#E11D48";
 
       ctx.clearRect(0, 0, W, H);
+      // Subtle studio background radial vignette (BikeViewer clean studio feel)
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.55, Math.max(W, H) * 0.72);
+      if (isDark) {
+        bgGrad.addColorStop(0, "rgba(38,46,58,0.45)");
+        bgGrad.addColorStop(1, "rgba(15,18,21,0)");
+      } else {
+        bgGrad.addColorStop(0, "rgba(255,255,255,0.85)");
+        bgGrad.addColorStop(1, "rgba(226,224,216,0.22)");
+      }
+      ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
       const curP = bikePts(this.cur.g, this.cur.c, this.fp.tire_width_mm);
       const tgtP = bikePts(this.tgt.g, this.tgt.c, this.fp.tire_width_mm);
       const tLerp = this.mode === "current" ? 0 : this.morphT;
       const p = tLerp <= 0.001 ? curP : tLerp >= 0.999 ? tgtP : lerpPts(curP, tgtP, tLerp);
-      // Keep the stick figure FIXED in the rider's current bike posture so ONLY the bike changes across target sizes!
+
+      // Keep rider & framing FIXED strictly to curP so ONLY the bike changes across target sizes (0-px invariance!)
       const pose = riderPose(curP, this.fp, this.angle);
       const tgtPose = (!this.single && this.mode !== "current") ? riderPose(tgtP, this.fp, this.angle) : pose;
       this.lastPose = pose;
-      this.kneeEl.textContent = pose.kneeDeg + "°"; this.backEl.textContent = pose.backDeg + "°";
+
+      const clockDeg = Math.round((((90 - (this.angle * 180 / Math.PI)) % 360) + 360) % 360);
+      this.kneeEl.textContent = pose.kneeDeg + "°";
+      this.backEl.textContent = pose.backDeg + "°";
+      this.elbEl.textContent = pose.elbDeg + "°";
+      if (this.rpmEl) {
+        this.rpmEl.textContent = this.pedaling ? t("stageRpm", { rpm: this.speeds[this.speedIdx].rpm }) : (clockDeg + "°");
+      }
+      if (this.scrubEl && document.activeElement !== this.scrubEl) {
+        this.scrubEl.value = String(clockDeg);
+        this.crankDegEl.textContent = clockDeg + "°";
+      }
 
       if (!this.single && this.mode !== "current") {
         if (tgtPose.maxPedalGapMm > 3) {
@@ -1552,13 +1761,11 @@
       }
 
       // Dynamic camera framing derived STRICTLY from curP & fixed pose (NEVER tgtP!)
-      // Fits petite 150 cm up to tall 205 cm riders cleanly with zero wheel clipping & zero HUD collision,
-      // while preserving 0-px stick figure invariance across every target frame size!
       const minX = curP.ra.x - curP.wR - 80;
-      const maxX = Math.max(curP.fa.x + curP.wR, curP.hoods.x + 60) + 110;
-      const minY = curP.floorY - 22;
-      const maxY = pose.head.y + 92;
-      const topPad = W < 480 ? 78 : 50;
+      const maxX = Math.max(curP.fa.x + curP.wR, curP.hoods.x + 65) + 110;
+      const minY = curP.floorY - 24;
+      const maxY = pose.head.y + 94;
+      const topPad = W < 520 ? 78 : 48;
       const botPad = 24;
       const sidePad = 14;
       const availW = Math.max(120, W - sidePad * 2);
@@ -1579,77 +1786,443 @@
         const persp = this.is3D ? (2800 / (2800 - rz2)) : 1;
         return { x: cxOff + rx * scale * persp, y: cyOff - ry * scale * persp, s: scale * persp };
       };
+
       const seg = (a, b, w, col, z1 = 0, z2 = 0, dash = null) => {
         const p1 = proj(a.x, a.y, z1), p2 = proj(b.x, b.y, z2);
-        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, w * p1.s); ctx.lineCap = "round";
+        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, w * p1.s); ctx.lineCap = "round";
         if (dash) ctx.setLineDash(dash);
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); ctx.restore();
       };
-      const wheel = (c, r, col, w, dash = null) => {
-        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, w * scale);
-        if (dash) ctx.setLineDash(dash);
+
+      // Tapered 3D-feel capsule tube/limb primitive (rounded caps + optional specular ridge)
+      const taperCapsule = (a, b, w1, w2, col, z1 = 0, z2 = 0, hiCol = null) => {
+        const p1 = proj(a.x, a.y, z1), p2 = proj(b.x, b.y, z2);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy);
+        if (len < 0.5) return;
+        const nx = -dy / len, ny = dx / len;
+        const r1 = Math.max(1.2, w1 * p1.s * 0.5), r2 = Math.max(1.2, w2 * p2.s * 0.5);
+        const ang = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.fillStyle = col;
         ctx.beginPath();
-        for (let i = 0; i <= 36; i++) {
-          const a = (i / 36) * Math.PI * 2, pt = proj(c.x + r*Math.cos(a), c.y + r*Math.sin(a), 0);
+        ctx.arc(p1.x, p1.y, r1, ang + Math.PI / 2, ang + Math.PI * 1.5);
+        ctx.arc(p2.x, p2.y, r2, ang - Math.PI / 2, ang + Math.PI / 2);
+        ctx.closePath();
+        ctx.fill();
+        if (hiCol) {
+          ctx.strokeStyle = hiCol;
+          ctx.lineWidth = Math.max(0.8, Math.min(r1, r2) * 0.28);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(p1.x + nx * r1 * 0.35, p1.y + ny * r1 * 0.35);
+          ctx.lineTo(p2.x + nx * r2 * 0.35, p2.y + ny * r2 * 0.35);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      const projRing = (cx, cy, r, z = 0, steps = 40) => {
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const pt = proj(cx + r * Math.cos(a), cy + r * Math.sin(a), z);
           if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
         }
-        ctx.stroke(); ctx.restore();
+        ctx.closePath();
       };
 
-      seg({ x: minX + 20, y: curP.floorY }, { x: maxX - 20, y: curP.floorY }, 3, muted + "55");
-      const drawBike = (bp, col, acc, ghost = false) => {
-        ctx.save(); if (ghost) ctx.globalAlpha = 0.36;
-        const d = ghost ? [6, 5] : null;
-        wheel(bp.ra, bp.wR, col, ghost ? 12 : 24, d); wheel(bp.fa, bp.wR, col, ghost ? 12 : 24, d);
-        seg(bp.bb, bp.ra, 12, col, 20, 50, d); seg(bp.bb, bp.ra, 12, col, -20, -50, d);
-        seg(bp.ssT, bp.ra, 10, col, 15, 50, d); seg(bp.ssT, bp.ra, 10, col, -15, -50, d);
-        seg(bp.bb, bp.stT, 20, col, 0, 0, d); seg(bp.bb, bp.htB, 26, col, 0, 0, d);
-        seg(bp.ttR, bp.ttF, 18, col, 0, 0, d); seg(bp.htB, bp.htT, 24, col, 0, 0, d);
-        seg(bp.htB, bp.fa, 14, col, 20, 48, d); seg(bp.htB, bp.fa, 14, col, -20, -48, d);
-        seg(bp.stT, bp.sadR, 14, col, 0, 0, d);
-        seg({ x: bp.sadT.x - 115, y: bp.sadT.y }, { x: bp.sadT.x + 125, y: bp.sadT.y }, 20, acc, 0, 0, d);
-        seg(bp.htT, bp.stC, 20, acc, 0, 0, d); seg(bp.stC, bp.bar, 18, col, 0, 0, d);
-        seg(bp.bar, bp.bar, 16, col, -185, 185, d);
-        [-185, 185].forEach(z => { seg(bp.bar, bp.hoods, 14, col, z, z, d); seg(bp.hoods, bp.drops, 14, col, z, z, d); });
-        ctx.restore();
-      };
-
-      const torsoCol = isDark ? "#94A3B8" : "#3B4856";
-      const thighFrontCol = isDark ? "#64748B" : "#26303B";
-      const thighRearCol = isDark ? "#475569" : "#334155";
-      const drawLeg = (legObj, zHip, zPed, alpha) => {
-        ctx.save(); ctx.globalAlpha = alpha;
-        seg(curP.bb, legObj.p, 13, muted, zHip * 0.8, zPed);
-        const pp = proj(legObj.p.x, legObj.p.y, zPed);
-        ctx.fillStyle = muted; ctx.beginPath(); ctx.arc(pp.x, pp.y, 12 * pp.s, 0, Math.PI*2); ctx.fill();
-        seg(pose.hip, legObj.k, 47, alpha < 0.7 ? thighRearCol : thighFrontCol, zHip, zPed);
-        seg(legObj.k, legObj.a, 33, "#D4A882", zPed, zPed);
-        seg(legObj.a, { x: legObj.tip.x + 42, y: legObj.tip.y }, 27, accent, zPed, zPed);
-        ctx.restore();
-      };
-
-      if (!this.single && (this.mode === "compare" || this.morphing)) drawBike(curP, ghostCol, ghostCol, true);
-      drawLeg(pose.lLeg, -70, -85, 0.45);
-      drawBike(p, fg, accent, false);
-      seg(pose.hip, pose.sh, 64, torsoCol, 0, 0);
-      [-165, 165].forEach(z => {
-        seg(pose.sh, pose.elb, 28, torsoCol, z, z);
-        seg(pose.elb, pose.hand, 22, "#D4A882", z, z > 0 ? 185 : -185);
+      // Studio ground plane + soft ambient contact shadow under both tires
+      const flL = proj(minX + 18, curP.floorY, 0), flR = proj(maxX - 18, curP.floorY, 0);
+      ctx.save();
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.22)" : "rgba(100,116,139,0.28)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(flL.x, flL.y); ctx.lineTo(flR.x, flR.y); ctx.stroke();
+      // Ambient floor contact shadows under front & rear tire patches
+      [p.ra, p.fa].forEach(ax => {
+        const shC = proj(ax.x, curP.floorY, 0);
+        const rx = 115 * shC.s, ry = Math.max(3, 12 * shC.s);
+        const gSh = ctx.createRadialGradient(shC.x, shC.y, 1, shC.x, shC.y, rx);
+        gSh.addColorStop(0, isDark ? "rgba(0,0,0,0.48)" : "rgba(15,23,42,0.18)");
+        gSh.addColorStop(1, "rgba(15,23,42,0)");
+        ctx.fillStyle = gSh;
+        ctx.beginPath(); ctx.ellipse(shC.x, shC.y + 1, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
       });
+      ctx.restore();
+
+      // Wheel rotation deterministically synced to crank rotation (50x17 gearing = 2.94x)
+      const wheelSpin = -this.angle * (50 / 17);
+
+      const drawWheel = (c, r, col, ghost = false) => {
+        ctx.save();
+        if (ghost) {
+          ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.8, 12 * scale); ctx.setLineDash([6, 5]);
+          projRing(c.x, c.y, r, 0, 36); ctx.stroke();
+          ctx.lineWidth = Math.max(1, 5 * scale); ctx.globalAlpha *= 0.6;
+          projRing(c.x, c.y, r - 38, 0, 32); ctx.stroke();
+          ctx.restore(); return;
+        }
+        // Deep-section aero carbon rim band
+        const tireCol = isDark ? "#CBD5E1" : "#1E242B";
+        const rimBandCol = isDark ? "rgba(71,85,105,0.48)" : "rgba(30,41,59,0.16)";
+        const rimInnerCol = isDark ? "#64748B" : "#475569";
+        const spokeCol = isDark ? "rgba(203,213,225,0.28)" : "rgba(71,85,105,0.26)";
+        // Spinning radial spokes (12 spokes rotating live with crank!)
+        const innerR = r - 44;
+        ctx.strokeStyle = spokeCol; ctx.lineWidth = Math.max(0.8, 2.2 * scale);
+        for (let k = 0; k < 12; k++) {
+          const a = wheelSpin + (k / 12) * Math.PI * 2;
+          const p0 = proj(c.x, c.y, 0);
+          const p1 = proj(c.x + innerR * Math.cos(a), c.y + innerR * Math.sin(a), 0);
+          ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+        }
+        // Deep aero carbon rim profile ring
+        ctx.strokeStyle = rimBandCol; ctx.lineWidth = Math.max(4, 34 * scale);
+        projRing(c.x, c.y, r - 26, 0, 44); ctx.stroke();
+        ctx.strokeStyle = rimInnerCol; ctx.lineWidth = Math.max(1, 4.5 * scale);
+        projRing(c.x, c.y, innerR, 0, 40); ctx.stroke();
+        // Outer road tire
+        ctx.strokeStyle = tireCol; ctx.lineWidth = Math.max(2.6, 20 * scale);
+        projRing(c.x, c.y, r - 6, 0, 44); ctx.stroke();
+        // Disc brake rotor (non-drive side z = -18)
+        ctx.strokeStyle = isDark ? "rgba(226,232,240,0.45)" : "rgba(100,116,139,0.52)";
+        ctx.lineWidth = Math.max(1.2, 7 * scale);
+        projRing(c.x, c.y, 76, -16, 24); ctx.stroke();
+        // Hub cap
+        const hc = proj(c.x, c.y, 0);
+        ctx.fillStyle = isDark ? "#94A3B8" : "#334155";
+        ctx.beginPath(); ctx.arc(hc.x, hc.y, Math.max(3, 18 * hc.s), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isDark ? "#0F1215" : "#F8FAFC";
+        ctx.beginPath(); ctx.arc(hc.x, hc.y, Math.max(1.4, 7 * hc.s), 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      const drawBike = (bp, col, acc, ghost = false) => {
+        ctx.save();
+        if (ghost) ctx.globalAlpha = 0.34;
+        const d = ghost ? [6, 5] : null;
+        const hi = ghost ? null : (isDark ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.30)");
+
+        // Wheels
+        drawWheel(bp.ra, bp.wR, col, ghost);
+        drawWheel(bp.fa, bp.wR, col, ghost);
+
+        // Rear cassette + moving chain + chainring (solid bike only)
+        if (!ghost) {
+          ctx.save();
+          // Cassette cluster
+          ctx.strokeStyle = isDark ? "#64748B" : "#475569"; ctx.lineWidth = Math.max(1.2, 6 * scale);
+          projRing(bp.ra.x, bp.ra.y, 46, 24, 20); ctx.stroke();
+          projRing(bp.ra.x, bp.ra.y, 30, 26, 16); ctx.stroke();
+          // Moving chain (dash phase driven by crank angle!)
+          const chainCol = isDark ? "rgba(203,213,225,0.55)" : "rgba(71,85,105,0.62)";
+          const pTopR = proj(bp.ra.x, bp.ra.y + 42, 30), pTopF = proj(bp.bb.x, bp.bb.y + 92, 34);
+          const pBotR = proj(bp.ra.x + 12, bp.ra.y - 60, 30), pBotF = proj(bp.bb.x, bp.bb.y - 92, 34);
+          ctx.strokeStyle = chainCol; ctx.lineWidth = Math.max(1.2, 5.5 * scale);
+          ctx.setLineDash([4.5, 3]);
+          ctx.lineDashOffset = -this.angle * 28;
+          ctx.beginPath(); ctx.moveTo(pTopR.x, pTopR.y); ctx.lineTo(pTopF.x, pTopF.y); ctx.stroke();
+          ctx.lineDashOffset = this.angle * 28;
+          ctx.beginPath(); ctx.moveTo(pBotR.x, pBotR.y); ctx.lineTo(pBotF.x, pBotF.y); ctx.stroke();
+          ctx.setLineDash([]);
+          // Double chainring & rotating 4-arm spider
+          ctx.fillStyle = isDark ? "rgba(30,41,59,0.55)" : "rgba(15,23,42,0.10)";
+          ctx.strokeStyle = isDark ? "#94A3B8" : "#334155"; ctx.lineWidth = Math.max(1.6, 8 * scale);
+          projRing(bp.bb.x, bp.bb.y, 96, 34, 28); ctx.fill(); ctx.stroke();
+          ctx.lineWidth = Math.max(1, 4.5 * scale);
+          projRing(bp.bb.x, bp.bb.y, 64, 32, 24); ctx.stroke();
+          for (let s = 0; s < 4; s++) {
+            const sa = this.angle + s * (Math.PI / 2);
+            seg(bp.bb, { x: bp.bb.x + 92 * Math.cos(sa), y: bp.bb.y + 92 * Math.sin(sa) }, 11, isDark ? "#64748B" : "#475569", 34, 34);
+          }
+          // Rear derailleur cage silhouette
+          seg(bp.ra, { x: bp.ra.x + 16, y: bp.ra.y - 62 }, 12, isDark ? "#64748B" : "#334155", 28, 30);
+          ctx.restore();
+        }
+
+        // Aero tapered frame tubes & fork blades
+        if (ghost) {
+          seg(bp.bb, bp.ra, 12, col, 20, 48, d); seg(bp.bb, bp.ra, 12, col, -20, -48, d);
+          seg(bp.ssT, bp.ra, 10, col, 14, 48, d); seg(bp.ssT, bp.ra, 10, col, -14, -48, d);
+          seg(bp.bb, bp.stT, 20, col, 0, 0, d); seg(bp.bb, bp.htB, 28, col, 0, 0, d);
+          seg(bp.ttR, bp.ttF, 18, col, 0, 0, d); seg(bp.htB, bp.htT, 26, col, 0, 0, d);
+          seg(bp.htB, bp.fa, 15, col, 20, 46, d); seg(bp.htB, bp.fa, 15, col, -20, -46, d);
+          seg(bp.stT, bp.sadR, 14, col, 0, 0, d);
+          seg({ x: bp.sadT.x - 115, y: bp.sadT.y }, { x: bp.sadT.x + 125, y: bp.sadT.y }, 18, acc, 0, 0, d);
+          seg(bp.htT, bp.stC, 20, acc, 0, 0, d); seg(bp.stC, bp.bar, 18, col, 0, 0, d);
+        } else {
+          // Far stays & fork blade first
+          taperCapsule(bp.bb, bp.ra, 22, 10, col, -18, -46);
+          taperCapsule(bp.ssT, bp.ra, 13, 9, col, -12, -46);
+          taperCapsule(bp.htB, bp.fa, 26, 12, col, -18, -46);
+          // Main carbon aero triangle (tapered tubes with subtle specular edge!)
+          taperCapsule(bp.bb, bp.htB, 42, 34, col, 0, 0, hi);
+          taperCapsule(bp.bb, bp.stT, 32, 22, col, 0, 0, hi);
+          taperCapsule(bp.ttR, bp.ttF, 22, 26, col, 0, 0, hi);
+          taperCapsule(bp.htB, bp.htT, 34, 30, col, 0, 0, hi);
+          // Near stays & fork blade
+          taperCapsule(bp.bb, bp.ra, 22, 10, col, 18, 46, hi);
+          taperCapsule(bp.ssT, bp.ra, 13, 9, col, 12, 46);
+          taperCapsule(bp.htB, bp.fa, 26, 12, col, 18, 46, hi);
+          // Seatpost + visible rails + sculpted saddle
+          taperCapsule(bp.stT, bp.sadR, 18, 15, isDark ? "#94A3B8" : "#334155", 0, 0);
+          seg({ x: bp.sadR.x - 62, y: bp.sadR.y + 4 }, { x: bp.sadR.x + 68, y: bp.sadR.y + 4 }, 8, isDark ? "#64748B" : "#64748B", 0, 0);
+          // Contoured saddle shell
+          const sBack = proj(bp.sadT.x - 122, bp.sadT.y + 6, 0);
+          const sMid = proj(bp.sadT.x - 10, bp.sadT.y - 2, 0);
+          const sNose = proj(bp.sadT.x + 128, bp.sadT.y + 2, 0);
+          ctx.save();
+          ctx.fillStyle = isDark ? "#E2E8F0" : "#181C21";
+          ctx.beginPath();
+          ctx.moveTo(sBack.x, sBack.y - 6 * sBack.s);
+          ctx.quadraticCurveTo(sMid.x, sMid.y + 4 * sMid.s, sNose.x, sNose.y - 2 * sNose.s);
+          ctx.quadraticCurveTo(sNose.x + 6 * sNose.s, sNose.y + 8 * sNose.s, sNose.x - 12 * sNose.s, sNose.y + 12 * sNose.s);
+          ctx.quadraticCurveTo(sMid.x, sMid.y + 16 * sMid.s, sBack.x + 6 * sBack.s, sBack.y + 14 * sBack.s);
+          ctx.closePath(); ctx.fill();
+          // Coral saddle accent strip
+          ctx.strokeStyle = acc; ctx.lineWidth = Math.max(1.5, 6 * sMid.s); ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(sBack.x + 8 * sBack.s, sBack.y + 5 * sBack.s); ctx.lineTo(sMid.x + 35 * sMid.s, sMid.y + 7 * sMid.s); ctx.stroke();
+          ctx.restore();
+          // Spacer stack (coral accent!) & sculpted aero stem
+          taperCapsule(bp.htT, bp.stC, 26, 24, acc, 0, 0, hi);
+          taperCapsule(bp.stC, bp.bar, 24, 22, isDark ? "#CBD5E1" : "#1E293B", 0, 0, hi);
+        }
+
+        // Drop handlebars + smooth drop hook + brake hoods
+        seg(bp.bar, bp.bar, 18, col, -185, 185, d);
+        [-185, 185].forEach(z => {
+          const b0 = proj(bp.bar.x, bp.bar.y, z);
+          const bH = proj(bp.hoods.x, bp.hoods.y, z);
+          const bCtrl = proj(bp.hoods.x + 42, bp.bar.y - 45, z);
+          const bDrop = proj(bp.drops.x, bp.drops.y, z);
+          const bTail = proj(bp.drops.x - 62, bp.drops.y + 4, z);
+          ctx.save();
+          ctx.strokeStyle = ghost ? col : (isDark ? "#E2E8F0" : "#181C21");
+          ctx.lineWidth = Math.max(2, (ghost ? 12 : 17) * b0.s);
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          if (d) ctx.setLineDash(d);
+          ctx.beginPath();
+          ctx.moveTo(b0.x, b0.y);
+          ctx.lineTo(bH.x, bH.y);
+          ctx.quadraticCurveTo(bCtrl.x, bCtrl.y, bDrop.x, bDrop.y);
+          ctx.lineTo(bTail.x, bTail.y);
+          ctx.stroke();
+          // Brake hood horn & lever (solid bike)
+          if (!ghost) {
+            const hoodTip = proj(bp.hoods.x + 14, bp.hoods.y + 48, z);
+            const levBot = proj(bp.hoods.x + 26, bp.hoods.y - 72, z);
+            ctx.strokeStyle = isDark ? "#94A3B8" : "#334155";
+            ctx.lineWidth = Math.max(2.2, 18 * bH.s);
+            ctx.beginPath(); ctx.moveTo(bH.x, bH.y); ctx.lineTo(hoodTip.x, hoodTip.y); ctx.stroke();
+            ctx.strokeStyle = muted; ctx.lineWidth = Math.max(1.2, 7 * bH.s);
+            ctx.beginPath(); ctx.moveTo(hoodTip.x, hoodTip.y - 2); ctx.quadraticCurveTo(levBot.x + 6 * bH.s, (hoodTip.y + levBot.y) / 2, levBot.x, levBot.y); ctx.stroke();
+          }
+          ctx.restore();
+        });
+        ctx.restore();
+      };
+
+      // Dual-layer rider colors (translucent anatomical capsules + internal bone skeleton!)
+      const jerseyCol = isDark ? "rgba(148,163,184,0.82)" : "rgba(51,65,85,0.84)";
+      const bibNearCol = isDark ? "rgba(100,116,139,0.74)" : "rgba(30,41,59,0.74)";
+      const bibFarCol = isDark ? "rgba(71,85,105,0.60)" : "rgba(51,65,85,0.58)";
+      const skinNearCol = "rgba(212,168,130,0.84)";
+      const skinFarCol = "rgba(186,144,110,0.65)";
+      const boneCol = isDark ? "rgba(96,165,250,0.82)" : "rgba(37,99,235,0.72)";
+
+      const drawJointDot = (pt, z, rMm = 13, ringCol = boneCol) => {
+        const j = proj(pt.x, pt.y, z);
+        ctx.save();
+        ctx.fillStyle = isDark ? "#0F1215" : "#FFFFFF";
+        ctx.strokeStyle = ringCol;
+        ctx.lineWidth = Math.max(1.4, 4.5 * j.s);
+        ctx.beginPath(); ctx.arc(j.x, j.y, Math.max(2.5, rMm * j.s), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      };
+
+      const drawLeg = (legObj, zHip, zPed, isNear) => {
+        ctx.save();
+        if (!isNear) ctx.globalAlpha = 0.42;
+        // Crank arm & pedal spindle
+        taperCapsule(curP.bb, legObj.p, 22, 14, isDark ? "#94A3B8" : "#475569", zHip * 0.72, zPed);
+        const pp = proj(legObj.p.x, legObj.p.y, zPed);
+        ctx.fillStyle = isDark ? "#CBD5E1" : "#1E293B";
+        ctx.beginPath(); ctx.arc(pp.x, pp.y, Math.max(2.4, 12 * pp.s), 0, Math.PI * 2); ctx.fill();
+
+        // Tapered anatomical thigh & calf capsules (near leg slightly translucent so frame shows behind!)
+        taperCapsule(pose.hip, legObj.k, 74, 46, isNear ? bibNearCol : bibFarCol, zHip, zPed);
+        taperCapsule(legObj.k, legObj.a, 46, 26, isNear ? skinNearCol : skinFarCol, zPed, zPed);
+
+        // Contoured road cycling shoe (heel -> cleat -> toe -> ankle)
+        const pH = proj(legObj.heel.x, legObj.heel.y, zPed);
+        const pA = proj(legObj.a.x, legObj.a.y, zPed);
+        const pC = proj(legObj.tip.x, legObj.tip.y, zPed);
+        const pT = proj(legObj.toe.x, legObj.toe.y, zPed);
+        ctx.save();
+        ctx.fillStyle = isNear ? (isDark ? "#F1F5F9" : "#181C21") : "#475569";
+        ctx.beginPath();
+        ctx.moveTo(pH.x, pH.y);
+        ctx.lineTo(pA.x, pA.y);
+        ctx.lineTo(pT.x, pT.y - 6 * pT.s);
+        ctx.quadraticCurveTo(pT.x + 8 * pT.s, pT.y + 4 * pT.s, pT.x - 4 * pT.s, pT.y + 10 * pT.s);
+        ctx.lineTo(pC.x, pC.y + 8 * pC.s);
+        ctx.lineTo(pH.x + 4 * pH.s, pH.y + 10 * pH.s);
+        ctx.closePath(); ctx.fill();
+        if (isNear) {
+          // Coral sole / cleat accent
+          ctx.strokeStyle = accent; ctx.lineWidth = Math.max(1.6, 6 * pC.s); ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(pH.x + 6 * pH.s, pH.y + 8 * pH.s); ctx.lineTo(pT.x - 4 * pT.s, pT.y + 8 * pT.s); ctx.stroke();
+          // Crisp internal skeleton centerline (BikeApp dual-layer clarity!)
+          seg(pose.hip, legObj.k, 5, boneCol, zHip, zPed);
+          seg(legObj.k, legObj.a, 5, boneCol, zPed, zPed);
+          seg(legObj.a, legObj.tip, 4, boneCol, zPed, zPed);
+          drawJointDot(legObj.k, zPed, 13);
+          drawJointDot(legObj.a, zPed, 10);
+        }
+        ctx.restore();
+        ctx.restore();
+      };
+
+      // BikeViewer-style on-canvas biomechanics joint angle sector wedge + target window arc + pill
+      const drawJointArc = (vPt, aPt, bPt, radiusMm, degVal, statusColor, z, lblRadMult = 1.55) => {
+        const pv = proj(vPt.x, vPt.y, z), pa = proj(aPt.x, aPt.y, z), pb = proj(bPt.x, bPt.y, z);
+        let a1 = Math.atan2(pa.y - pv.y, pa.x - pv.x);
+        let a2 = Math.atan2(pb.y - pv.y, pb.x - pv.x);
+        let diff = Math.atan2(Math.sin(a2 - a1), Math.cos(a2 - a1));
+        const rPx = Math.max(16, radiusMm * pv.s);
+        ctx.save();
+        ctx.fillStyle = statusColor + "26";
+        ctx.beginPath();
+        ctx.moveTo(pv.x, pv.y);
+        ctx.arc(pv.x, pv.y, rPx, a1, a1 + diff, diff < 0);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = statusColor;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(pv.x, pv.y, rPx, a1, a1 + diff, diff < 0);
+        ctx.stroke();
+        // Compact degree badge along bisector
+        const midA = a1 + diff * 0.5;
+        const lx = pv.x + Math.cos(midA) * (rPx * lblRadMult);
+        const ly = pv.y + Math.sin(midA) * (rPx * lblRadMult);
+        const txt = degVal + "°";
+        ctx.font = "700 10px 'JetBrains Mono', ui-monospace, monospace";
+        const tw = ctx.measureText(txt).width + 10;
+        ctx.fillStyle = isDark ? "rgba(15,18,21,0.88)" : "rgba(255,255,255,0.92)";
+        ctx.strokeStyle = statusColor;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 8, tw, 16, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isDark ? "#F1F5F9" : "#14171A";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, lx, ly + 0.5);
+        ctx.restore();
+      };
+
+      // 1. Ghost current bike (Overlay / Replay)
+      if (!this.single && (this.mode === "compare" || this.morphing)) drawBike(curP, ghostCol, ghostCol, true);
+
+      // 2. Far-side leg & arm behind the main bike frame
+      drawLeg(pose.lLeg, -64, -82, false);
+      ctx.save(); ctx.globalAlpha = 0.42;
+      taperCapsule(pose.sh, pose.elb, 36, 26, jerseyCol, -145, -155);
+      taperCapsule(pose.elb, pose.hand, 26, 18, skinFarCol, -155, -185);
+      ctx.restore();
+
+      // 3. Main active bike frame (morphed smoothly between curP -> tgtP!)
+      drawBike(p, fg, accent, false);
+
+      // 4. Rider torso, neck, aero road helmet & near arm
+      taperCapsule(pose.hip, pose.sh, 78, 86, jerseyCol, 0, 0);
+      taperCapsule(pose.sh, pose.neck, 34, 28, skinNearCol, 0, 0);
+      // Internal spine centerline + hip/shoulder joints
+      seg(pose.hip, pose.sh, 5.5, boneCol, 18, 18);
+      drawJointDot(pose.hip, 22, 13);
+      drawJointDot(pose.sh, 24, 13);
+
+      // Head + sculpted aero road helmet + visor
       const hp = proj(pose.head.x, pose.head.y, 0);
-      ctx.fillStyle = "#D4A882"; ctx.beginPath(); ctx.arc(hp.x, hp.y, 64 * hp.s, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = "#F6F5F1"; ctx.strokeStyle = "#14171A"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(hp.x, hp.y - 4*hp.s, 72 * hp.s, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-      drawLeg(pose.rLeg, 70, 85, 1.0);
+      const hr = 60 * hp.s;
+      ctx.save();
+      ctx.fillStyle = "#D4A882";
+      ctx.beginPath(); ctx.arc(hp.x, hp.y + hr * 0.08, hr * 0.92, 0, Math.PI * 2); ctx.fill();
+      // Sunglasses lens
+      ctx.fillStyle = "#0F172A";
+      ctx.beginPath(); ctx.roundRect(hp.x + hr * 0.28, hp.y - hr * 0.16, hr * 0.62, hr * 0.30, 3); ctx.fill();
+      // Aero road helmet shell with sleek tail
+      ctx.fillStyle = isDark ? "#F8FAFC" : "#FFFFFF";
+      ctx.strokeStyle = isDark ? "#334155" : "#14171A";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(hp.x - hr * 1.28, hp.y - hr * 0.12);
+      ctx.quadraticCurveTo(hp.x - hr * 0.72, hp.y - hr * 1.18, hp.x + hr * 0.45, hp.y - hr * 0.98);
+      ctx.quadraticCurveTo(hp.x + hr * 1.18, hp.y - hr * 0.82, hp.x + hr * 1.06, hp.y - hr * 0.18);
+      ctx.lineTo(hp.x - hr * 1.28, hp.y - hr * 0.12);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Aero helmet vent stripe (coral accent!)
+      ctx.strokeStyle = accent; ctx.lineWidth = Math.max(1.5, 5.5 * hp.s); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(hp.x - hr * 0.75, hp.y - hr * 0.46); ctx.quadraticCurveTo(hp.x, hp.y - hr * 0.74, hp.x + hr * 0.68, hp.y - hr * 0.44); ctx.stroke();
+      ctx.restore();
+
+      // Near arm (translucent anatomical capsule + internal bone + joint dots)
+      taperCapsule(pose.sh, pose.elb, 38, 28, jerseyCol, 145, 155);
+      taperCapsule(pose.elb, pose.hand, 27, 19, skinNearCol, 155, 185);
+      seg(pose.sh, pose.elb, 4.5, boneCol, 145, 155);
+      seg(pose.elb, pose.hand, 4.5, boneCol, 155, 185);
+      drawJointDot(pose.elb, 155, 11);
+      drawJointDot(pose.hand, 185, 9);
+
+      // 5. Near-side leg (translucent BikeApp hybrid with crisp internal skeleton)
+      drawLeg(pose.rLeg, 64, 82, true);
+
+      // 6. Optional KOPS vertical plumb line (Knee Over Pedal Spindle!)
+      if (this.showKops) {
+        const kTop = proj(pose.rLeg.k.x, pose.rLeg.k.y, 92);
+        const kBot = proj(pose.rLeg.k.x, Math.min(pose.rLeg.p.y - 55, curP.floorY + 30), 92);
+        const pSp = proj(pose.rLeg.p.x, pose.rLeg.p.y, 92);
+        const kAtPed = proj(pose.rLeg.k.x, pose.rLeg.p.y, 92);
+        ctx.save();
+        ctx.strokeStyle = "#7C3AED"; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(kTop.x, kTop.y); ctx.lineTo(kBot.x, kBot.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(kAtPed.x, kAtPed.y); ctx.lineTo(pSp.x, pSp.y); ctx.stroke();
+        ctx.fillStyle = "#7C3AED";
+        ctx.beginPath(); ctx.arc(kAtPed.x, kAtPed.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // 7. On-Canvas Biomechanics Joint-Angle Arcs (BikeViewer style!)
+      if (this.showAngles) {
+        // Knee: green/amber window around BDC (160°–220°), calm blue elsewhere in stroke
+        const nearBdc = clockDeg >= 160 && clockDeg <= 220;
+        const kneeCol = nearBdc
+          ? (pose.kneeDeg >= 136 && pose.kneeDeg <= 152 ? "#16A34A" : "#D97706")
+          : "#2563EB";
+        drawJointArc(pose.rLeg.k, pose.hip, pose.rLeg.a, 96, pose.kneeDeg, kneeCol, 90, 1.48);
+
+        // Back / Torso angle relative to horizontal reference ray from hip
+        const hRef = { x: pose.hip.x + 170, y: pose.hip.y };
+        const backCol = (pose.backDeg >= 34 && pose.backDeg <= 54) ? "#16A34A" : "#D97706";
+        seg(pose.hip, hRef, 4, backCol + "88", 25, 25, [4, 4]);
+        drawJointArc(pose.hip, hRef, pose.sh, 118, pose.backDeg, backCol, 26, 1.38);
+
+        // Elbow bend angle
+        const elbCol = (pose.elbDeg >= 128 && pose.elbDeg <= 172) ? "#16A34A" : "#D97706";
+        drawJointArc(pose.elb, pose.sh, pose.hand, 68, pose.elbDeg, elbCol, 160, 1.65);
+      }
+
+      // 8. Target-vs-Current contact delta indicators (bar & saddle shift)
       if (!this.single && this.mode !== "current") {
         if (Math.hypot(p.bar.x - curP.bar.x, p.bar.y - curP.bar.y) > 3) {
-          seg(curP.bar, p.bar, 10, accent, 200, 200, [6, 5]);
+          seg(curP.bar, p.bar, 9, accent, 200, 200, [5, 4]);
+          const pbDot = proj(p.bar.x, p.bar.y, 200);
+          ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(pbDot.x, pbDot.y, 4, 0, Math.PI * 2); ctx.fill();
         }
         if (Math.hypot(p.sadT.x - curP.sadT.x, p.sadT.y - curP.sadT.y) > 3) {
-          seg(curP.sadT, p.sadT, 10, alertCol, 0, 0, [6, 5]);
+          seg(curP.sadT, p.sadT, 9, alertCol, 0, 0, [5, 4]);
         }
       }
     }
+
     dispose() {
       this.disposed = true;
       window.removeEventListener("mousemove", this._onMouseMove);
@@ -1672,7 +2245,16 @@
   ];
 
   function localizeStepSvg(svg) {
-    if (st.lang !== "vi") return svg;
+    let out = svg;
+    if (st.unit === "in") {
+      const unitPairs = [
+        [">Saddle Height (mm)<", ">Saddle Height (in)<"],
+        [">Setback (20–75 mm)<", ">Setback (0.8–3.0 in)<"],
+        [">Spacers (e.g. 30 mm)<", ">Spacers (e.g. 1.2 in)<"],
+      ];
+      for (const [mmTxt, inTxt] of unitPairs) out = out.replaceAll(mmTxt, inTxt);
+    }
+    if (st.lang !== "vi") return out;
     const pairs = [
       [">WALL<", ">TƯỜNG<"],
       [">Height<", ">Chiều cao<"],
@@ -1683,11 +2265,14 @@
       [">Check seat tube, top tube, or purchase receipt<", ">Xem trên ống yên, gióng ngang hoặc hóa đơn mua xe<"],
       [">Top center of saddle<", ">Mặt trên giữa yên<"],
       [">Saddle Height (mm)<", ">Độ cao yên (mm)<"],
+      [">Saddle Height (in)<", ">Độ cao yên (in)<"],
       [">Crank Bolt Center<", ">Tâm ốc trục giữa<"],
       [">Drop weighted string from nose<", ">Thả dây dọi từ mũi yên<"],
       [">Setback (20–75 mm)<", ">Độ lùi (20–75 mm)<"],
+      [">Setback (0.8–3.0 in)<", ">Độ lùi (0.8–3.0 in)<"],
       [">Stem Length (mm)<", ">Dài pô-tăng (mm)<"],
       [">Spacers (e.g. 30 mm)<", ">Vòng đệm (vd 30 mm)<"],
+      [">Spacers (e.g. 1.2 in)<", ">Vòng đệm (vd 1.2 in)<"],
       [">Negative (−6°) angles down · Positive (+6°) angles up<", ">Góc âm (−6°) chúc xuống · Góc dương (+6°) hướng lên<"],
       [">Crank Length (mm)<", ">Dài giò dĩa (mm)<"],
       [">Stamped on inside of crank arm near pedal<", ">Số dập mặt trong giò dĩa gần bàn đạp<"],
@@ -1696,7 +2281,6 @@
       [">Nose → Bar Clamp<", ">Mũi yên → Ghi-đông<"],
       [">Bar Drop<", ">Độ chênh lái<"],
     ];
-    let out = svg;
     for (const [en, vi] of pairs) out = out.replaceAll(en, vi);
     return out;
   }
@@ -1705,19 +2289,19 @@
     en: {
       stack: ["How tall the front of the frame is (Stack)", "Vertical height from crank center to the top of the head tube. Aero bikes have lower stack for a faster, more tucked posture."],
       reach: ["How far forward the frame is (Reach)", "Horizontal distance from crank center to top of head tube. Paired with stem length, this sets how stretched out you feel."],
-      standover: ["Top tube clearance when standing (Standover)", "Height from the ground to the middle of the top tube. If standover is much taller than your inseam + cycling shoes (~28 mm), the frame is Too Big for safe stops."],
-      spacers: ["Height rings under the stem (Spacers)", "Rings stacked under the stem to raise your handlebars. Integrated aero cockpits often cap spacers at 15–30 mm."],
+      standover: ["Top tube clearance when standing (Standover)", "Height from the ground to the middle of the top tube. If standover is much taller than your inseam + cycling shoes (~1.1 in / 28 mm), the frame is Too Big for safe stops."],
+      spacers: ["Height rings under the stem (Spacers)", "Rings stacked under the stem to raise your handlebars. Integrated aero cockpits often cap spacers at 0.6–1.2 in (15–30 mm)."],
     },
     vi: {
       stack: ["Độ cao đầu khung xe (Stack)", "Khoảng cách thẳng đứng từ tâm trục giữa lên đến đỉnh ống cổ lái. Xe đua khí động (Aero) có Stack thấp hơn giúp tư thế cúi núp gió nhanh hơn."],
       reach: ["Độ vươn về trước của khung (Reach)", "Khoảng cách ngang từ tâm trục giữa tới đỉnh ống cổ lái. Kết hợp cùng chiều dài pô-tăng, thông số này quyết định cảm giác rướn tay xa hay gần."],
-      standover: ["Độ thoáng gióng ngang khi đứng (Standover)", "Chiều cao từ mặt đất tới giữa gióng ngang. Nếu cao hơn đáng kể so với đáy quần + đế giày (~28 mm), khung sẽ bị Quá Lớn khi dừng xe."],
-      spacers: ["Vòng đệm nâng cổ lái (Spacers)", "Các vòng chêm đặt dưới pô-tăng để nâng cao ghi-đông. Ghi-đông liền khối aero thường giới hạn tổng vòng đệm ở mức 15–30 mm."],
+      standover: ["Độ thoáng gióng ngang khi đứng (Standover)", "Chiều cao từ mặt đất tới giữa gióng ngang. Nếu cao hơn đáng kể so với đáy quần + đế giày (~1.1 in / 28 mm), khung sẽ bị Quá Lớn khi dừng xe."],
+      spacers: ["Vòng đệm nâng cổ lái (Spacers)", "Các vòng chêm đặt dưới pô-tăng để nâng cao ghi-đông. Ghi-đông liền khối aero thường giới hạn tổng vòng đệm ở mức 0.6–1.2 in (15–30 mm)."],
     }
   };
 
   const st = {
-    lang: "en", unit: "mm", view: "fit", fmode: "guide", step: 0,
+    lang: "en", unit: "in", view: "fit", fmode: "guide", step: 0,
     label: "Hai's XDS X-Lab RS7 (XS)", curId: "xds-xlab-rs7", curSz: "XS",
     targetId: "cervelo-s5", targetSz: null,
     g: { height_mm:1600, inseam_mm:686, arm_span_mm:1600, shoe_size_us:7.5, saddle_height_mm:610, saddle_setback_mm:25, stem_length_mm:90, stem_angle_deg:-6, spacers_mm:30, crank_length_mm:165, tire_width_mm:28 },
@@ -1726,7 +2310,13 @@
   };
 
   const toDisp = (mm, u = st.unit) => u === "in" ? (mm / 25.4).toFixed(1) : Math.round(mm);
-  const fromDisp = (v, u = st.unit) => { const n = parseFloat(v) || 0; return u === "in" ? Math.round(n * 25.4 * 10) / 10 : n; };
+  const parseDisp = (v, u = st.unit) => {
+    if (v === null || v === undefined || String(v).trim() === "") return NaN;
+    const n = Number(v);
+    if (!Number.isFinite(n)) return NaN;
+    return u === "in" ? Math.round(n * 25.4 * 10) / 10 : n;
+  };
+  const fromDisp = (v, u = st.unit) => { const n = parseDisp(v, u); return Number.isFinite(n) ? n : 0; };
   const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.style.opacity = "1"; clearTimeout(toast._t); toast._t = setTimeout(() => e.style.opacity = "0", 2400); };
 
   let coordsDirty = false, aeDirty = false;
@@ -1777,7 +2367,7 @@
 
   function persistState() {
     try {
-      localStorage.setItem("ff_studio_v4", JSON.stringify({
+      localStorage.setItem("ff_studio_v5", JSON.stringify({
         lang: st.lang, unit: st.unit, label: st.label,
         curId: st.curId, curSz: st.curSz, targetId: st.targetId,
         g: st.g, fp: st.fp, ae: st.ae,
@@ -1811,32 +2401,34 @@
     if (!chk) return;
     const warns = [];
     if (stepId === "body") {
-      const hEl = document.getElementById("gi-h"), iEl = document.getElementById("gi-i"), aEl = document.getElementById("gi-a");
-      const h = hEl ? fromDisp(hEl.value) : st.g.height_mm;
-      const ins = iEl ? fromDisp(iEl.value) : st.g.inseam_mm;
-      const arm = aEl ? fromDisp(aEl.value) : st.g.arm_span_mm;
-      if (st.unit === "mm" && h > 0 && h < 260) warns.push(t("valCmHintH"));
-      else if (h < 1300 || h > 2200) warns.push(t("valRangeH", { lo: fmtL(1300), hi: fmtL(2200) }));
-      if (ins < 550 || ins > 1100) warns.push(t("valRangeIns", { lo: fmtL(550), hi: fmtL(1100) }));
-      else if (h >= 1300 && ins >= h * 0.6) warns.push(t("valInsRatio"));
-      if (h >= 1300 && arm > 0 && (arm < h * 0.8 || arm > h * 1.2)) warns.push(t("valArmRatio"));
+      const hEl = document.getElementById("gi-h"), iEl = document.getElementById("gi-i"), aEl = document.getElementById("gi-a"), sEl = document.getElementById("gi-s");
+      const h = hEl ? parseDisp(hEl.value) : st.g.height_mm;
+      const ins = iEl ? parseDisp(iEl.value) : st.g.inseam_mm;
+      const arm = aEl ? parseDisp(aEl.value) : st.g.arm_span_mm;
+      const shoe = sEl ? Number(sEl.value) : st.g.shoe_size_us;
+      if (st.unit === "mm" && Number.isFinite(h) && h > 0 && h < 260) warns.push(t("valCmHintH"));
+      else if (!Number.isFinite(h) || h < 1300 || h > 2200) warns.push(t("valRangeH", { lo: fmtL(1300), hi: fmtL(2200) }));
+      if (!Number.isFinite(ins) || ins < 550 || ins > 1100) warns.push(t("valRangeIns", { lo: fmtL(550), hi: fmtL(1100) }));
+      else if (Number.isFinite(h) && h >= 1300 && ins >= h * 0.6) warns.push(t("valInsRatio"));
+      if (Number.isFinite(h) && h >= 1300 && (!Number.isFinite(arm) || arm <= 0 || arm < h * 0.8 || arm > h * 1.2)) warns.push(t("valArmRatio"));
+      if (!Number.isFinite(shoe) || shoe < 3 || shoe > 16) warns.push(t("valCoordsShoe"));
     } else if (stepId === "sh") {
       const el = document.getElementById("gi-sh");
-      const sh = el ? fromDisp(el.value) : st.g.saddle_height_mm;
+      const sh = el ? parseDisp(el.value) : st.g.saddle_height_mm;
       const typ = st.g.inseam_mm * 0.883;
-      if (st.unit === "mm" && sh > 0 && sh < 120) warns.push(t("valCmHintSH"));
-      else if (sh < 450 || sh > 920) warns.push(t("valRangeSH", { lo: fmtL(450), hi: fmtL(920) }));
+      if (st.unit === "mm" && Number.isFinite(sh) && sh > 0 && sh < 120) warns.push(t("valCmHintSH"));
+      else if (!Number.isFinite(sh) || sh < 450 || sh > 920) warns.push(t("valRangeSH", { lo: fmtL(450), hi: fmtL(920) }));
       else if (typ >= 450 && Math.abs(sh - typ) > 55) warns.push(t("valFarSH", { typ: fmtL(typ) }));
     } else if (stepId === "sb") {
       const el = document.getElementById("gi-sb");
-      const sb = el ? fromDisp(el.value) : st.g.saddle_setback_mm;
-      if (sb < -20 || sb > 120) warns.push(t("valRangeSB", { lo: fmtL(0), hi: fmtL(100) }));
+      const sb = el ? parseDisp(el.value) : st.g.saddle_setback_mm;
+      if (!Number.isFinite(sb) || sb < -20 || sb > 120) warns.push(t("valRangeSB", { lo: fmtL(0), hi: fmtL(100) }));
     } else if (stepId === "stem") {
       const slEl = document.getElementById("gi-sl"), spEl = document.getElementById("gi-sp");
-      const sl = slEl ? parseFloat(slEl.value) : st.g.stem_length_mm;
-      const sp = spEl ? fromDisp(spEl.value) : st.g.spacers_mm;
-      if (sl < 50 || sl > 150) warns.push(t("valRangeStem"));
-      if (sp < 0 || sp > 70) warns.push(t("valRangeSp", { lo: fmtL(0), hi: fmtL(50) }));
+      const sl = slEl ? Number(slEl.value) : st.g.stem_length_mm;
+      const sp = spEl ? parseDisp(spEl.value) : st.g.spacers_mm;
+      if (!Number.isFinite(sl) || sl < 50 || sl > 150) warns.push(t("valRangeStem"));
+      if (!Number.isFinite(sp) || sp < 0 || sp > 70) warns.push(t("valRangeSp", { lo: fmtL(0), hi: fmtL(50) }));
     }
     if (warns.length) {
       chk.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)]";
@@ -1860,22 +2452,27 @@
 
     if (s.id === "body") {
       box.innerHTML = `<div class="grid grid-cols-2 gap-2.5 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">${t("lblHeight")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintTorso")}</span></span><input id="gi-h" type="number" step="any" value="${toDisp(g.height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblInseam")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintInseam")}</span></span><input id="gi-i" type="number" step="any" value="${toDisp(g.inseam_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblArmSpan")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintArm")}</span></span><input id="gi-a" type="number" step="any" value="${toDisp(g.arm_span_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblShoe")} <span class="text-[var(--muted-foreground)] font-normal">${t("hintShoeFull")}</span></span><input id="gi-s" type="number" step="0.5" value="${g.shoe_size_us}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblHeight")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintTorso")}</span></span><input id="gi-h" type="number" step="any" min="${toDisp(1300)}" max="${toDisp(2200)}" value="${toDisp(g.height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblInseam")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintInseam")}</span></span><input id="gi-i" type="number" step="any" min="${toDisp(550)}" max="${toDisp(1100)}" value="${toDisp(g.inseam_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblArmSpan")} (${u}) <span class="text-[var(--muted-foreground)] font-normal">${t("hintArm")}</span></span><input id="gi-a" type="number" step="any" min="${toDisp(1100)}" max="${toDisp(2400)}" value="${toDisp(g.arm_span_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblShoe")} <span class="text-[var(--muted-foreground)] font-normal">${t("hintShoeFull")}</span></span><input id="gi-s" type="number" step="0.5" min="3" max="16" value="${g.shoe_size_us}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
       </div>`;
       const upd = () => {
-        g.height_mm = fromDisp(document.getElementById("gi-h").value);
-        g.inseam_mm = fromDisp(document.getElementById("gi-i").value);
-        g.arm_span_mm = fromDisp(document.getElementById("gi-a").value);
-        g.shoe_size_us = +document.getElementById("gi-s").value || 8;
-        st.fp.height_mm = g.height_mm; st.fp.inseam_mm = g.inseam_mm; st.fp.arm_span_mm = g.arm_span_mm; st.fp.shoe_size_us = g.shoe_size_us;
-        syncCoordInputs(); updateBannerAndCurrentPreview(); validateGuideStep("body");
+        const h = parseDisp(document.getElementById("gi-h").value);
+        const ins = parseDisp(document.getElementById("gi-i").value);
+        const arm = parseDisp(document.getElementById("gi-a").value);
+        const shoe = Number(document.getElementById("gi-s").value);
+        let changed = false;
+        if (Number.isFinite(h) && h >= 1300 && h <= 2200) { g.height_mm = h; st.fp.height_mm = h; changed = true; }
+        if (Number.isFinite(ins) && ins >= 550 && ins <= 1100) { g.inseam_mm = ins; st.fp.inseam_mm = ins; changed = true; }
+        if (Number.isFinite(arm) && arm >= 1000 && arm <= 2500) { g.arm_span_mm = arm; st.fp.arm_span_mm = arm; changed = true; }
+        if (Number.isFinite(shoe) && shoe >= 3 && shoe <= 16) { g.shoe_size_us = shoe; st.fp.shoe_size_us = shoe; changed = true; }
+        validateGuideStep("body");
+        if (changed) { syncCoordInputs(); updateBannerAndCurrentPreview(); }
       };
       ["gi-h","gi-i","gi-a","gi-s"].forEach(id => {
+        document.getElementById(id).addEventListener("input", upd);
         document.getElementById(id).addEventListener("change", upd);
-        document.getElementById(id).addEventListener("input", () => validateGuideStep("body"));
       });
     } else if (s.id === "bike") {
       const m = MODELS.find(x => x.model_id === st.curId) || MODELS[0];
@@ -1884,35 +2481,49 @@
       box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <label class="space-y-1"><span class="font-semibold block">${t("lblBrand")}</span><select id="gi-br" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${brands.map(br=>`<option value="${br}" ${br===m.brand?"selected":""}>${br}</option>`).join("")}</select></label>
         <label class="space-y-1"><span class="font-semibold block">${t("lblModel")}</span><select id="gi-m" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${bModels.map(x=>`<option value="${x.model_id}" ${x.model_id===st.curId?"selected":""}>${x.model}</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblFrameSize")}</span><select id="gi-sz" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${m.sizes.map(z=>`<option value="${z.size}" ${z.size===st.curSz?"selected":""}>${t("sizeWord")} ${z.size} (${z.stack_mm}/${z.reach_mm})</option>`).join("")}</select></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblFrameSize")}</span><select id="gi-sz" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${m.sizes.map(z=>`<option value="${z.size}" ${z.size===st.curSz?"selected":""}>${t("sizeWord")} ${z.size} (${toDisp(z.stack_mm)}/${toDisp(z.reach_mm)} ${u})</option>`).join("")}</select></label>
       </div>`;
       document.getElementById("gi-br").addEventListener("change", e => { const first = MODELS.find(x=>x.brand===e.target.value); if (first) { st.curId = first.model_id; st.curSz = first.sizes[0].size; st.label = `${first.brand} ${first.model} (${st.curSz})`; renderStep(); deriveFromGuide(); } });
       document.getElementById("gi-m").addEventListener("change", e => { st.curId = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.curSz = nm.sizes[0].size; st.label = `${nm.brand} ${nm.model} (${st.curSz})`; renderStep(); deriveFromGuide(); });
       document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; deriveFromGuide(); });
     } else if (s.id === "sh") {
-      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSaddleH", { u, typ: fmtL(g.inseam_mm * 0.883) })}</span><input id="gi-sh" type="number" step="any" value="${toDisp(g.saddle_height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
-      document.getElementById("gi-sh").addEventListener("change", e => { g.saddle_height_mm = fromDisp(e.target.value); deriveFromGuide(); validateGuideStep("sh"); });
-      document.getElementById("gi-sh").addEventListener("input", () => validateGuideStep("sh"));
+      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSaddleH", { u, typ: fmtL(g.inseam_mm * 0.883) })}</span><input id="gi-sh" type="number" step="any" min="${toDisp(450)}" max="${toDisp(920)}" value="${toDisp(g.saddle_height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
+      const updSh = e => {
+        const sh = parseDisp(e.target.value);
+        validateGuideStep("sh");
+        if (Number.isFinite(sh) && sh >= 450 && sh <= 920) { g.saddle_height_mm = sh; deriveFromGuide(); }
+      };
+      document.getElementById("gi-sh").addEventListener("input", updSh);
+      document.getElementById("gi-sh").addEventListener("change", updSh);
     } else if (s.id === "sb") {
-      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSetback", { u })}</span><input id="gi-sb" type="number" step="any" value="${toDisp(g.saddle_setback_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
-      document.getElementById("gi-sb").addEventListener("change", e => { g.saddle_setback_mm = fromDisp(e.target.value); deriveFromGuide(); validateGuideStep("sb"); });
-      document.getElementById("gi-sb").addEventListener("input", () => validateGuideStep("sb"));
+      box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSetback", { u })}</span><input id="gi-sb" type="number" step="any" min="${toDisp(-20)}" max="${toDisp(120)}" value="${toDisp(g.saddle_setback_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
+      const updSb = e => {
+        const sb = parseDisp(e.target.value);
+        validateGuideStep("sb");
+        if (Number.isFinite(sb) && sb >= -20 && sb <= 120) { g.saddle_setback_mm = sb; deriveFromGuide(); }
+      };
+      document.getElementById("gi-sb").addEventListener("input", updSb);
+      document.getElementById("gi-sb").addEventListener("change", updSb);
     } else if (s.id === "stem") {
       box.innerHTML = `<div class="grid grid-cols-3 gap-2 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">${t("lblStemMm")}</span><input id="gi-sl" type="number" step="5" value="${g.stem_length_mm}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblStemMm")}</span><input id="gi-sl" type="number" step="5" min="50" max="150" value="${g.stem_length_mm}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
         <label class="space-y-1"><span class="font-semibold block">${t("lblAngle")}</span><select id="gi-sa" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono">${[-17,-12,-10,-8,-7,-6,0,6,7,10].map(a=>`<option value="${a}" ${g.stem_angle_deg===a?"selected":""}>${a>0?"+"+a:a}°</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblSpacers", { u })}</span><input id="gi-sp" type="number" step="any" value="${toDisp(g.spacers_mm)}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        <label class="space-y-1"><span class="font-semibold block">${t("lblSpacers", { u })}</span><input id="gi-sp" type="number" step="any" min="0" max="${toDisp(70)}" value="${toDisp(g.spacers_mm)}" class="w-full px-2 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
       </div>`;
       const upd = () => {
-        g.stem_length_mm = +document.getElementById("gi-sl").value || 90;
+        const sl = Number(document.getElementById("gi-sl").value);
         const sa = parseFloat(document.getElementById("gi-sa").value);
-        g.stem_angle_deg = Number.isNaN(sa) ? -6 : sa;
-        g.spacers_mm = fromDisp(document.getElementById("gi-sp").value);
-        deriveFromGuide(); validateGuideStep("stem");
+        const sp = parseDisp(document.getElementById("gi-sp").value);
+        let changed = false;
+        if (Number.isFinite(sl) && sl >= 50 && sl <= 150) { g.stem_length_mm = sl; changed = true; }
+        if (!Number.isNaN(sa)) { g.stem_angle_deg = sa; changed = true; }
+        if (Number.isFinite(sp) && sp >= 0 && sp <= 70) { g.spacers_mm = sp; changed = true; }
+        validateGuideStep("stem");
+        if (changed) deriveFromGuide();
       };
       ["gi-sl","gi-sa","gi-sp"].forEach(id => {
+        document.getElementById(id).addEventListener("input", upd);
         document.getElementById(id).addEventListener("change", upd);
-        document.getElementById(id).addEventListener("input", () => validateGuideStep("stem"));
       });
     } else if (s.id === "crank") {
       box.innerHTML = `<div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -1960,7 +2571,7 @@
           ${isRec ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${t("bestBadge")}</span>` : ""}
         </div>
         <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span></div>
-        <div class="mt-1 font-mono text-[11px] whitespace-nowrap text-[var(--muted-foreground)]">${fmtSL(r.coords.bar_dx_mm)} X · ${fmtSL(r.coords.bar_dy_mm)} Y</div>
+        <div class="mt-1 font-mono text-[10px] sm:text-[11px] leading-tight text-[var(--muted-foreground)]">${fmtSL(r.coords.bar_dx_mm)} X · ${fmtSL(r.coords.bar_dy_mm)} Y</div>
       </button>`;
     }).join("");
     strip.querySelectorAll("[data-pick-sz]").forEach(b => b.addEventListener("click", () => { st.targetSz = b.dataset.pickSz; renderTargetBike(); }));
@@ -2035,7 +2646,7 @@
           <div class="grid grid-cols-2 gap-1.5 font-mono">
             <div>${t("geoStack")}: <b>${fmtL(r.sz.stack_mm)}</b></div><div>${t("geoReach")}: <b>${fmtL(r.sz.reach_mm)}</b></div>
             <div>${t("geoHTA")}: <b>${r.sz.hta_deg}°</b></div><div>${t("geoSTA")}: <b>${r.sz.sta_deg}°</b></div>
-            <div>${t("geoStandover")}: <b>${r.posture.standoverIsPub ? "" : "~"}${fmtL(r.posture.standover)}</b></div><div>${t("geoTrail")}: <b>${r.sz.trail_mm} mm</b></div>
+            <div>${t("geoStandover")}: <b>${r.posture.standoverIsPub ? "" : "~"}${fmtL(r.posture.standover)}</b></div><div>${t("geoTrail")}: <b>${fmtPrecL(r.sz.trail_mm)}</b></div>
             <div>${t("geoFC")}: <b>${fmtL(r.sz.front_center_mm)}</b></div><div>${t("geoWB")}: <b>${fmtL(r.sz.wheelbase_mm)}</b></div>
           </div>
         </div>
@@ -2126,7 +2737,13 @@
   function applyUI() {
     document.documentElement.lang = st.lang;
     document.title = t("pageTitle");
-    document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[st.lang]?.[k]) el.textContent = t(k); });
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (!I18N[st.lang]?.[k]) return;
+      if (k === "svgBBCenter") el.textContent = t(k, { drop: fmtL(70) });
+      else if (k === "aeDropHint") el.textContent = t(k, { lo: toDisp(68), hi: toDisp(75) });
+      else el.textContent = t(k);
+    });
     document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.dataset.i18nHtml; if (I18N[st.lang]?.[k]) el.innerHTML = t(k); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (I18N[st.lang]?.[k]) el.placeholder = t(k); });
     document.querySelectorAll(".u-lbl").forEach(el => el.textContent = st.unit);
@@ -2137,6 +2754,8 @@
     renderStep();
     if (!coordsDirty) syncCoordInputs();
     if (!aeDirty) syncAEInputs();
+    const cMsg = document.getElementById("coords-msg");
+    if (cMsg && !cMsg.classList.contains("hidden")) validateCoords(true);
     const aeMsg = document.getElementById("ae-msg");
     if (aeMsg && !aeMsg.classList.contains("hidden")) doAE(true);
     curStage?.syncLabels();
@@ -2147,17 +2766,29 @@
   }
 
   try {
-    const sv = JSON.parse(localStorage.getItem("ff_studio_v4") || "null");
-    if (sv) {
-      if (sv.lang === "en" || sv.lang === "vi") st.lang = sv.lang;
-      if (sv.unit === "mm" || sv.unit === "in") st.unit = sv.unit;
-      if (sv.label) st.label = sv.label;
-      if (sv.curId) st.curId = sv.curId;
-      if (sv.curSz) st.curSz = sv.curSz;
-      if (sv.targetId) st.targetId = sv.targetId;
-      if (sv.g) Object.assign(st.g, sv.g);
-      if (sv.fp) Object.assign(st.fp, sv.fp);
-      if (sv.ae) Object.assign(st.ae, sv.ae);
+    const sv5 = JSON.parse(localStorage.getItem("ff_studio_v5") || "null");
+    if (sv5) {
+      if (sv5.lang === "en" || sv5.lang === "vi") st.lang = sv5.lang;
+      if (sv5.unit === "mm" || sv5.unit === "in") st.unit = sv5.unit;
+      if (sv5.label) st.label = sv5.label;
+      if (sv5.curId) st.curId = sv5.curId;
+      if (sv5.curSz) st.curSz = sv5.curSz;
+      if (sv5.targetId) st.targetId = sv5.targetId;
+      if (sv5.g) Object.assign(st.g, sv5.g);
+      if (sv5.fp) Object.assign(st.fp, sv5.fp);
+      if (sv5.ae) Object.assign(st.ae, sv5.ae);
+    } else {
+      // Migrate measurements from v4 if present, while applying new EN + inches default
+      const sv4 = JSON.parse(localStorage.getItem("ff_studio_v4") || "null");
+      if (sv4) {
+        if (sv4.label) st.label = sv4.label;
+        if (sv4.curId) st.curId = sv4.curId;
+        if (sv4.curSz) st.curSz = sv4.curSz;
+        if (sv4.targetId) st.targetId = sv4.targetId;
+        if (sv4.g) Object.assign(st.g, sv4.g);
+        if (sv4.fp) Object.assign(st.fp, sv4.fp);
+        if (sv4.ae) Object.assign(st.ae, sv4.ae);
+      }
     }
   } catch(_) {}
 
@@ -2173,12 +2804,12 @@
     let draftCoords = null;
     if (coordsDirty) {
       draftCoords = {
-        sx: fromDisp(document.getElementById("c-sx").value, oldUnit),
-        sy: fromDisp(document.getElementById("c-sy").value, oldUnit),
-        bx: fromDisp(document.getElementById("c-bx").value, oldUnit),
-        by: fromDisp(document.getElementById("c-by").value, oldUnit),
-        h: fromDisp(document.getElementById("c-h").value, oldUnit),
-        ins: fromDisp(document.getElementById("c-ins").value, oldUnit),
+        sx: parseDisp(document.getElementById("c-sx").value, oldUnit),
+        sy: parseDisp(document.getElementById("c-sy").value, oldUnit),
+        bx: parseDisp(document.getElementById("c-bx").value, oldUnit),
+        by: parseDisp(document.getElementById("c-by").value, oldUnit),
+        h: parseDisp(document.getElementById("c-h").value, oldUnit),
+        ins: parseDisp(document.getElementById("c-ins").value, oldUnit),
       };
     }
     if (aeDirty) {
@@ -2191,12 +2822,13 @@
     }
     st.unit = nextUnit;
     if (draftCoords) {
-      document.getElementById("c-sx").value = toDisp(draftCoords.sx, nextUnit);
-      document.getElementById("c-sy").value = toDisp(draftCoords.sy, nextUnit);
-      document.getElementById("c-bx").value = toDisp(draftCoords.bx, nextUnit);
-      document.getElementById("c-by").value = toDisp(draftCoords.by, nextUnit);
-      document.getElementById("c-h").value = toDisp(draftCoords.h, nextUnit);
-      document.getElementById("c-ins").value = toDisp(draftCoords.ins, nextUnit);
+      const setOrBlank = (id, v) => { document.getElementById(id).value = Number.isFinite(v) ? toDisp(v, nextUnit) : ""; };
+      setOrBlank("c-sx", draftCoords.sx);
+      setOrBlank("c-sy", draftCoords.sy);
+      setOrBlank("c-bx", draftCoords.bx);
+      setOrBlank("c-by", draftCoords.by);
+      setOrBlank("c-h", draftCoords.h);
+      setOrBlank("c-ins", draftCoords.ins);
     } else {
       syncCoordInputs();
     }
@@ -2205,8 +2837,50 @@
   }));
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { st.lang = b.dataset.lang; applyUI(); }));
 
+  function validateCoords(show = true) {
+    const msg = document.getElementById("coords-msg");
+    const sx = parseDisp(document.getElementById("c-sx").value);
+    const sy = parseDisp(document.getElementById("c-sy").value);
+    const bx = parseDisp(document.getElementById("c-bx").value);
+    const by = parseDisp(document.getElementById("c-by").value);
+    const h = parseDisp(document.getElementById("c-h").value);
+    const ins = parseDisp(document.getElementById("c-ins").value);
+    const crankRaw = document.getElementById("c-crank").value;
+    const shoeRaw = document.getElementById("c-shoe").value;
+    const crank = String(crankRaw).trim() === "" ? NaN : Number(crankRaw);
+    const shoe = String(shoeRaw).trim() === "" ? NaN : Number(shoeRaw);
+    const errs = [];
+    if (![sx, sy, bx, by, h, ins, crank, shoe].every(Number.isFinite)) {
+      errs.push(t("valCoordsRequired"));
+    } else {
+      if (sx < -400 || sx > 50) errs.push(t("valCoordsSadX", { lo: fmtL(-400), hi: fmtL(50) }));
+      if (sy < 350 || sy > 950) errs.push(t("valCoordsSadY", { lo: fmtL(350), hi: fmtL(950) }));
+      if (bx < 200 || bx > 750) errs.push(t("valCoordsBarX", { lo: fmtL(200), hi: fmtL(750) }));
+      if (by < 300 || by > 950) errs.push(t("valCoordsBarY", { lo: fmtL(300), hi: fmtL(950) }));
+      if (h < 1300 || h > 2200) errs.push(t("valRangeH", { lo: fmtL(1300), hi: fmtL(2200) }));
+      if (ins < 550 || ins > 1100) errs.push(t("valRangeIns", { lo: fmtL(550), hi: fmtL(1100) }));
+      else if (ins >= h * 0.65) errs.push(t("valInsRatio"));
+      if (crank < 145 || crank > 185) errs.push(t("valCoordsCrank"));
+      if (shoe < 3 || shoe > 16) errs.push(t("valCoordsShoe"));
+    }
+    if (msg && show) {
+      if (errs.length) {
+        msg.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--error)]/15 text-[var(--error)]";
+        msg.innerHTML = errs.join("<br/>");
+      } else {
+        msg.className = "hidden text-xs font-semibold px-3 py-2 rounded-lg";
+        msg.textContent = "";
+      }
+    }
+    return { ok: errs.length === 0, sx, sy, bx, by, h, ins, crank, shoe };
+  }
+
   ["c-sx","c-sy","c-bx","c-by","c-h","c-ins","c-crank","c-shoe"].forEach(id => {
-    document.getElementById(id).addEventListener("input", () => { coordsDirty = true; });
+    document.getElementById(id).addEventListener("input", () => {
+      coordsDirty = true;
+      const msg = document.getElementById("coords-msg");
+      if (msg && !msg.classList.contains("hidden")) validateCoords(true);
+    });
   });
   ["ae-a","ae-b","ae-c","ae-d","ae-e","ae-drop"].forEach(id => {
     document.getElementById(id).addEventListener("input", () => { aeDirty = true; });
@@ -2215,7 +2889,11 @@
   document.querySelectorAll("[data-fmode]").forEach(b => b.addEventListener("click", () => {
     st.fmode = b.dataset.fmode;
     ["guide","coords","ae"].forEach(k => document.getElementById(`fpanel-${k}`).classList.toggle("hidden", k !== st.fmode));
-    if (st.fmode === "coords") syncCoordInputs();
+    if (st.fmode === "coords") {
+      syncCoordInputs();
+      const msg = document.getElementById("coords-msg");
+      if (msg) { msg.className = "hidden text-xs font-semibold px-3 py-2 rounded-lg"; msg.textContent = ""; }
+    }
     if (st.fmode === "ae") syncAEInputs();
     applyUI();
   }));
@@ -2231,21 +2909,24 @@
   document.getElementById("guide-next").addEventListener("click", () => { if (st.step < STEPS.length - 1) { st.step++; renderStep(); } else switchView("check"); });
 
   const applyC = () => {
-    st.fp.saddle_x = fromDisp(document.getElementById("c-sx").value);
-    st.fp.saddle_y = fromDisp(document.getElementById("c-sy").value);
-    st.fp.bar_x = fromDisp(document.getElementById("c-bx").value);
-    st.fp.bar_y = fromDisp(document.getElementById("c-by").value);
-    st.fp.height_mm = fromDisp(document.getElementById("c-h").value);
-    st.fp.inseam_mm = fromDisp(document.getElementById("c-ins").value);
-    st.fp.crank_length_mm = +document.getElementById("c-crank").value || 170;
-    st.fp.shoe_size_us = +document.getElementById("c-shoe").value || 8.5;
-    st.g.height_mm = st.fp.height_mm; st.g.inseam_mm = st.fp.inseam_mm;
-    st.g.crank_length_mm = st.fp.crank_length_mm; st.g.shoe_size_us = st.fp.shoe_size_us;
+    const v = validateCoords(true);
+    if (!v.ok) return false;
+    st.fp.saddle_x = v.sx;
+    st.fp.saddle_y = v.sy;
+    st.fp.bar_x = v.bx;
+    st.fp.bar_y = v.by;
+    st.fp.height_mm = v.h;
+    st.fp.inseam_mm = v.ins;
+    st.fp.crank_length_mm = v.crank;
+    st.fp.shoe_size_us = v.shoe;
+    st.g.height_mm = v.h; st.g.inseam_mm = v.ins;
+    st.g.crank_length_mm = v.crank; st.g.shoe_size_us = v.shoe;
     st.label = t("customFitterLbl"); st.targetSz = null; coordsDirty = false;
     updateBannerAndCurrentPreview(); toast(t("toastCoords"));
+    return true;
   };
   document.getElementById("btn-apply-coords").addEventListener("click", applyC);
-  document.getElementById("btn-coords-go").addEventListener("click", () => { applyC(); switchView("check"); });
+  document.getElementById("btn-coords-go").addEventListener("click", () => { if (applyC()) switchView("check"); });
 
   function doAE(silentRefresh = false) {
     const msg = document.getElementById("ae-msg");

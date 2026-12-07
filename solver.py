@@ -254,7 +254,7 @@ def estimate_toe_overlap(
 
     if clearance_mm < -10:
         level = "high"
-        note = f"Likely toe overlap (~{abs(clearance_mm):.0f} mm in sharp U-turns). Normal on small race frames — keep the outside pedal down."
+        note = f"Likely toe overlap (~{abs(clearance_mm):.0f} mm in sharp U-turns). Common on smaller road frames — keep the outside pedal down."
     elif clearance_mm < 5:
         level = "moderate"
         note = f"Slight toe overlap possible ({clearance_mm:+.0f} mm clearance) during sharp low-speed turns."

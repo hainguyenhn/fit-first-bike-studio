@@ -6,11 +6,11 @@ import { GLOSSARY, tr, trGrade, formatLength, formatSignedLength } from "./i18n.
 import { GUIDE_STEPS } from "./guide.js";
 import { FitStage } from "./viewer3d.js";
 
-const STORAGE_KEY = "fitfirst_studio_v4";
+const STORAGE_KEY = "fitfirst_studio_v5";
 
 const state = {
   lang: "en",
-  unit: "mm",
+  unit: "in",
   activeView: "fit",
   fitMode: "guide",
   guideStep: 0,
