@@ -744,6 +744,7 @@
       termStack: "Stack?", termReach: "Reach?", termStandover: "Standover?", termSpacers: "Spacers?",
       step_body_title: "Your body proportions", step_body_plain: "Height, inseam, arm span & shoe size", step_body_tip: "Measure barefoot against a wall. Inseam checks standover clearance so oversized frames are flagged Too Big.",
       step_bike_title: "Your current bike & size", step_bike_plain: "Pick a stock frame or enter custom CAD geometry", step_bike_tip: "Look for the size sticker near the bottom of the seat tube — or switch to Custom Geometry (mm) for bespoke / 3D-printed frames.",
+      step_bike_custom_title: "Your current bike (Custom Geometry)", step_bike_custom_plain: "Enter your frame's CAD measurements in mm", step_bike_custom_tip: "Enter Stack, Reach, HTA, and STA from your builder's CAD sheet — or tap any chip / ? icon for DIY measuring instructions on your bike.",
       step_sh_title: "How high your saddle is", step_sh_plain: "Crank center → top of saddle", step_sh_tip: "Measure straight along the seat tube from the center of the crank bolt to the TOP surface of the saddle.",
       step_sb_title: "How far back your saddle sits", step_sb_plain: "Level gap from saddle nose to crank center", step_sb_tip: "Hang a weighted string from the saddle nose on level ground and measure horizontally back to the crank center.",
       step_stem_title: "Stem & spacer rings under it", step_stem_plain: "Stem length, angle & spacer stack", step_stem_tip: "Read the printed stem length (e.g. 90 mm) and measure the height of spacer rings below the stem.",
@@ -981,6 +982,7 @@
       termStack: "Stack?", termReach: "Reach?", termStandover: "Độ cao gióng?", termSpacers: "Vòng đệm?",
       step_body_title: "Tỉ lệ cơ thể của bạn", step_body_plain: "Chiều cao, đáy quần, sải tay & cỡ giày", step_body_tip: "Đứng chân trần áp tường để đo. Chiều dài đáy quần giúp kiểm tra độ thoáng gióng ngang để cảnh báo khung Quá Lớn.",
       step_bike_title: "Xe hiện tại & cỡ khung", step_bike_plain: "Chọn mẫu có sẵn hoặc nhập hình học tùy chỉnh", step_bike_tip: "Xem tem cỡ khung dán gần đáy ống yên — hoặc chuyển sang Khung Tùy Chỉnh (mm) cho khung đặt làm riêng / in 3D.",
+      step_bike_custom_title: "Xe hiện tại (Khung Tùy Chỉnh)", step_bike_custom_plain: "Nhập thông số hình học khung theo mm", step_bike_custom_tip: "Nhập Stack, Reach, HTA và STA từ bản vẽ CAD của thợ làm khung — hoặc chạm các thẻ / dấu ? phía trên để xem cách tự đo trên xe.",
       step_sh_title: "Độ cao yên xe hiện tại", step_sh_plain: "Tâm trục giữa → mặt trên yên", step_sh_tip: "Đo thẳng dọc theo ống yên từ tâm ốc trục giữa lên đến MẶT TRÊN ở giữa yên.",
       step_sb_title: "Độ lùi của yên xe", step_sb_plain: "Khoảng ngang từ mũi yên tới tâm trục giữa", step_sb_tip: "Đặt xe trên nền phẳng, thả dây dọi từ mũi yên xuống rồi đo khoảng cách ngang tới tâm trục giữa.",
       step_stem_title: "Pô-tăng & vòng đệm dưới cổ lái", step_stem_plain: "Chiều dài, góc pô-tăng & chiều cao vòng đệm", step_stem_tip: "Đọc chiều dài in trên thân pô-tăng (vd: 90 mm) và đo tổng chiều cao các vòng đệm nằm dưới pô-tăng.",
@@ -3325,11 +3327,13 @@
     const s = STEPS[st.step], u = st.unit, g = st.g;
     document.getElementById("guide-progress").innerHTML = STEPS.map((x, i) => `<div data-si="${i}" class="flex-1 h-1.5 rounded-full cursor-pointer ${i < st.step ? "bg-[var(--success)]" : i === st.step ? "bg-[var(--primary)]" : "bg-[var(--border)]"}"></div>`).join("");
     document.querySelectorAll("[data-si]").forEach(el => el.addEventListener("click", () => { st.step = +el.dataset.si; renderStep(); }));
+    const isBikeCustom = s.id === "bike" && st.curMode === "custom";
+    const stepKey = isBikeCustom ? "bike_custom" : s.id;
     document.getElementById("guide-counter").textContent = t("stepCounter", { i: st.step + 1, n: STEPS.length });
-    document.getElementById("guide-plain").textContent = t(`step_${s.id}_plain`);
-    document.getElementById("guide-title").textContent = t(`step_${s.id}_title`);
-    document.getElementById("guide-svg-box").innerHTML = localizeStepSvg(s.svg);
-    document.getElementById("guide-tip").textContent = t(`step_${s.id}_tip`);
+    document.getElementById("guide-plain").textContent = t(`step_${stepKey}_plain`);
+    document.getElementById("guide-title").textContent = t(`step_${stepKey}_title`);
+    document.getElementById("guide-svg-box").innerHTML = isBikeCustom ? "" : localizeStepSvg(s.svg);
+    document.getElementById("guide-tip").textContent = t(`step_${stepKey}_tip`);
     const box = document.getElementById("guide-fields");
 
     if (s.id === "body") {
