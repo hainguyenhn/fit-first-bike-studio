@@ -111,7 +111,7 @@
           <div id="fpanel-guide" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
             <div id="guide-progress" class="flex gap-1.5"></div>
             <div class="flex items-center justify-between gap-2">
-              <span id="guide-counter" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--background)] text-[var(--muted-foreground)]">Step 1 of 7</span>
+              <span id="guide-counter" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--background)] text-[var(--muted-foreground)] shrink-0 whitespace-nowrap">Step 1 of 7</span>
               <span id="guide-plain" class="text-xs text-[var(--muted-foreground)] truncate"></span>
             </div>
             <h2 id="guide-title" class="text-base sm:text-lg font-bold m-0"></h2>
@@ -399,21 +399,39 @@
          ================================================================= -->
     <section id="view-check" class="view-section hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="max-w-sm">
-          <label for="target-brand-sel" id="target-brand-lbl" class="block text-xs font-bold mb-1">Pick a Brand (24 brands · 142 models)</label>
-          <select id="target-brand-sel" class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-semibold"></select>
+        <!-- Catalog vs Custom Target Frame Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+            <button type="button" data-tmode="catalog" id="tmode-catalog" class="tmode-btn px-3 py-1.5 rounded-md font-semibold cursor-pointer">Pick from 142 Bikes</button>
+            <button type="button" data-tmode="custom" id="tmode-custom" class="tmode-btn px-3 py-1.5 rounded-md font-semibold cursor-pointer">Custom Target Frame (mm)</button>
+          </div>
         </div>
-        <div id="target-brand-models-strip" class="flex flex-wrap gap-1.5" aria-label="Models for selected brand"></div>
 
-        <!-- All Sizes Selector Strip -->
-        <div>
-          <div class="text-xs text-[var(--muted-foreground)] mb-1.5" data-i18n="sizeStripIntro">Every size of this frame compared to your body &amp; current bike (tap any size to inspect):</div>
-          <div id="size-cards-strip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
+        <div id="target-catalog-panel" class="space-y-3">
+          <div class="max-w-sm">
+            <label for="target-brand-sel" id="target-brand-lbl" class="block text-xs font-bold mb-1">Pick a Brand (24 brands · 142 models)</label>
+            <select id="target-brand-sel" class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-semibold"></select>
+          </div>
+          <div id="target-brand-models-strip" class="flex flex-wrap gap-1.5" aria-label="Models for selected brand"></div>
+
+          <!-- All Sizes Selector Strip -->
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)] mb-1.5" data-i18n="sizeStripIntro">Every size of this frame compared to your body &amp; current bike (tap any size to inspect):</div>
+            <div id="size-cards-strip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+
+        <div id="target-custom-panel" class="hidden space-y-3">
+          <div id="target-custom-fields"></div>
+          <div id="target-custom-check" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
         </div>
       </div>
 
       <!-- Active Size Full Fit Breakdown (Leads with 3D/2D Animation!) -->
-      <div id="target-detail-area" class="space-y-4"></div>
+      <div id="target-detail-area" class="space-y-4">
+        <div id="target-stage-host"></div>
+        <div id="target-detail-cards" class="space-y-4"></div>
+      </div>
     </section>
 
     <!-- =================================================================
@@ -759,7 +777,7 @@
       previewSub: "Drag to orbit in 3D · Scrub crank or snap BDC / 3:00 / TDC",
       termStack: "Stack?", termReach: "Reach?", termStandover: "Standover?", termSpacers: "Spacers?",
       step_body_title: "Your body proportions", step_body_plain: "Height, inseam, arm span & shoe size", step_body_tip: "Measure barefoot against a wall. Inseam checks standover clearance so oversized frames are flagged Too Big.",
-      step_bike_title: "Your current bike & size", step_bike_plain: "Pick your current frame", step_bike_tip: "Look for the size sticker near the bottom of the seat tube or on your purchase receipt.",
+      step_bike_title: "Your current bike & size", step_bike_plain: "Pick a stock frame or enter custom CAD geometry", step_bike_tip: "Look for the size sticker near the bottom of the seat tube — or switch to Custom Geometry (mm) for bespoke / 3D-printed frames.",
       step_sh_title: "How high your saddle is", step_sh_plain: "Crank center → top of saddle", step_sh_tip: "Measure straight along the seat tube from the center of the crank bolt to the TOP surface of the saddle.",
       step_sb_title: "How far back your saddle sits", step_sb_plain: "Level gap from saddle nose to crank center", step_sb_tip: "Hang a weighted string from the saddle nose on level ground and measure horizontally back to the crank center.",
       step_stem_title: "Stem & spacer rings under it", step_stem_plain: "Stem length, angle & spacer stack", step_stem_tip: "Read the printed stem length (e.g. 90 mm) and measure the height of spacer rings below the stem.",
@@ -900,6 +918,39 @@
       bdHigher: "{d} higher", bdLower: "{d} lower", bdFarther: "{d} farther", bdCloser: "{d} closer",
       stdCockpit: 'Standard 1-1/8" Stem & Bar',
       stdCockpitUnder: 'Standard 1-1/8" Stem (Under-stem routing)',
+      customCockpit: 'Custom / Standard 1-1/8" Cockpit',
+      customTabCatalog: `Pick from ${N_MODELS} Bikes`,
+      customTabCur: "Custom Geometry (mm)",
+      customTabTgt: "Custom Target Frame (mm)",
+      customBrandOpt: "＋ Custom Frame Geometry (mm)",
+      customTgtBrandOpt: "＋ Custom Target Frame (mm)",
+      customMmNotice: "CAD inputs below are ALWAYS in millimeters (mm) — even while the app is set to inches (in).",
+      customNameLbl: "Frame Name",
+      customNamePhCur: "e.g. Custom 3D-Printed Ti",
+      customNamePhTgt: "e.g. Dream Custom Ti Build",
+      customCopySel: "Copy selected bike specs",
+      customCopyCur: "Copy current bike specs",
+      customCopyTgt: "Copy last target bike",
+      customMoreSpecs: "More CAD specs (optional — auto-calculated if blank)",
+      customHsCover: "Headset Cover",
+      customMaxSpacers: "Max Spacers",
+      customBbDrop: "BB Drop",
+      customForkOffset: "Fork Offset",
+      customChainstay: "Chainstay",
+      customFrontCenter: "Front-Center",
+      customHeadTube: "Head Tube",
+      customSeatTube: "Seat Tube (C–T)",
+      customStandover: "Standover",
+      customAutoPh: "Auto: {v}",
+      customAutoSummary: "Computed CAD: Front-Ctr {fc} · Wheelbase {wb} · Trail {tr} · ETT {ett}",
+      customSizeBadge: "Custom",
+      customBrandLabel: "Custom",
+      valCustomStack: "⚠ Check Frame Stack: expected 420–720 mm.",
+      valCustomReach: "⚠ Check Frame Reach: expected 300–480 mm.",
+      valCustomHTA: "⚠ Check Head Tube Angle: expected 68°–76°.",
+      valCustomSTA: "⚠ Check Seat Tube Angle: expected 69°–78°.",
+      valCustomOpt: "⚠ Check {field}: expected {lo}–{hi} mm.",
+      valCustomFCWarn: "⚠ Entered Front-Center ({fc} mm) differs noticeably from Stack/Reach/HTA geometry (~{calc} mm) — double-check your CAD sheet.",
     },
     vi: {
       pageTitle: `Fit-First Đo Dáng Xe — So Sánh Hình Học Xe Đua (${N_MODELS} Mẫu · ${N_BRANDS} Hãng)`,
@@ -948,7 +999,7 @@
       previewSub: "Kéo để xoay 3D · Kéo góc giò dĩa hoặc chọn Đáy / 3 giờ / Đỉnh",
       termStack: "Stack?", termReach: "Reach?", termStandover: "Độ cao gióng?", termSpacers: "Vòng đệm?",
       step_body_title: "Tỉ lệ cơ thể của bạn", step_body_plain: "Chiều cao, đáy quần, sải tay & cỡ giày", step_body_tip: "Đứng chân trần áp tường để đo. Chiều dài đáy quần giúp kiểm tra độ thoáng gióng ngang để cảnh báo khung Quá Lớn.",
-      step_bike_title: "Xe hiện tại & cỡ khung", step_bike_plain: "Chọn mẫu xe bạn đang chạy", step_bike_tip: "Xem tem cỡ khung dán gần đáy ống yên hoặc trên hóa đơn mua xe.",
+      step_bike_title: "Xe hiện tại & cỡ khung", step_bike_plain: "Chọn mẫu có sẵn hoặc nhập hình học tùy chỉnh", step_bike_tip: "Xem tem cỡ khung dán gần đáy ống yên — hoặc chuyển sang Khung Tùy Chỉnh (mm) cho khung đặt làm riêng / in 3D.",
       step_sh_title: "Độ cao yên xe hiện tại", step_sh_plain: "Tâm trục giữa → mặt trên yên", step_sh_tip: "Đo thẳng dọc theo ống yên từ tâm ốc trục giữa lên đến MẶT TRÊN ở giữa yên.",
       step_sb_title: "Độ lùi của yên xe", step_sb_plain: "Khoảng ngang từ mũi yên tới tâm trục giữa", step_sb_tip: "Đặt xe trên nền phẳng, thả dây dọi từ mũi yên xuống rồi đo khoảng cách ngang tới tâm trục giữa.",
       step_stem_title: "Pô-tăng & vòng đệm dưới cổ lái", step_stem_plain: "Chiều dài, góc pô-tăng & chiều cao vòng đệm", step_stem_tip: "Đọc chiều dài in trên thân pô-tăng (vd: 90 mm) và đo tổng chiều cao các vòng đệm nằm dưới pô-tăng.",
@@ -1089,6 +1140,39 @@
       bdHigher: "cao hơn {d}", bdLower: "thấp hơn {d}", bdFarther: "xa hơn {d}", bdCloser: "gần hơn {d}",
       stdCockpit: 'Pô-tăng & ghi-đông chuẩn 1-1/8"',
       stdCockpitUnder: 'Pô-tăng chuẩn 1-1/8" (đi dây dưới pô-tăng)',
+      customCockpit: 'Khoang lái tùy chỉnh / chuẩn 1-1/8"',
+      customTabCatalog: `Chọn từ ${N_MODELS} Mẫu Xe`,
+      customTabCur: "Khung Tùy Chỉnh (mm)",
+      customTabTgt: "Khung Mới Tùy Chỉnh (mm)",
+      customBrandOpt: "＋ Nhập Khung Tùy Chỉnh (mm)",
+      customTgtBrandOpt: "＋ Nhập Khung Mới Tùy Chỉnh (mm)",
+      customMmNotice: "Thông số khung tùy chỉnh (CAD) LUÔN nhập theo milimét (mm) — kể cả khi ứng dụng đang để đơn vị inch (in).",
+      customNameLbl: "Tên Khung Xe",
+      customNamePhCur: "vd: Khung Titan in 3D tùy chỉnh",
+      customNamePhTgt: "vd: Khung Titan tùy chỉnh mới",
+      customCopySel: "Chép thông số từ xe đang chọn",
+      customCopyCur: "Chép từ xe hiện tại",
+      customCopyTgt: "Chép từ xe mới gần nhất",
+      customMoreSpecs: "Thông số CAD mở rộng (tùy chọn — tự động tính nếu để trống)",
+      customHsCover: "Nắp chén cổ",
+      customMaxSpacers: "Vòng đệm tối đa",
+      customBbDrop: "Độ hạ trục giữa (BB Drop)",
+      customForkOffset: "Độ lệch phuộc (Fork Offset)",
+      customChainstay: "Chiều dài đuôi (Chainstay)",
+      customFrontCenter: "Tâm trục trước (Front-Center)",
+      customHeadTube: "Chiều dài ống cổ lái",
+      customSeatTube: "Ống yên (C–T)",
+      customStandover: "Chiều cao gióng ngang",
+      customAutoPh: "Tự tính: {v}",
+      customAutoSummary: "CAD tự tính: Tâm trước {fc} · Cơ sở bánh {wb} · Độ kéo lái {tr} · Gióng ảo {ett}",
+      customSizeBadge: "Tùy chỉnh",
+      customBrandLabel: "Tùy chỉnh",
+      valCustomStack: "⚠ Kiểm tra Stack khung: mức hợp lý 420–720 mm.",
+      valCustomReach: "⚠ Kiểm tra Reach khung: mức hợp lý 300–480 mm.",
+      valCustomHTA: "⚠ Kiểm tra góc ống cổ (HTA): mức hợp lý 68°–76°.",
+      valCustomSTA: "⚠ Kiểm tra góc ống yên (STA): mức hợp lý 69°–78°.",
+      valCustomOpt: "⚠ Kiểm tra {field}: mức hợp lý {lo}–{hi} mm.",
+      valCustomFCWarn: "⚠ Tâm trục trước bạn nhập ({fc} mm) lệch khá nhiều so với Stack/Reach/HTA (~{calc} mm) — hãy kiểm tra lại bản vẽ CAD.",
     }
   };
 
@@ -1105,6 +1189,7 @@
     if (curLang() !== "vi") return name;
     if (name === 'Standard 1-1/8" Stem & Bar') return t("stdCockpit");
     if (name === 'Standard 1-1/8" Stem (Under-stem routing)') return t("stdCockpitUnder");
+    if (name === 'Custom / Standard 1-1/8" Cockpit') return t("customCockpit");
     return name;
   }
 
@@ -1668,7 +1753,10 @@
       if (q('[data-a="pedal"]')) this._syncPedalBtn();
       if (q('[data-a="rot"]')) q('[data-a="rot"]').textContent = Math.abs(this.targetYaw) < 0.1 ? t("stageBtn34") : t("stageBtnSide");
       if (q('[data-a="dim"]')) q('[data-a="dim"]').textContent = this.is3D ? "2D" : "3D";
-      if (this.single) this.baseLabel = t("stageCurPos");
+      if (this.single) {
+        const curName = (typeof st !== "undefined" && st.curMode === "custom") ? curModelSz().m.model : "";
+        this.baseLabel = curName ? `${t("stageCurPos")} · ${curName}` : t("stageCurPos");
+      }
     }
 
     getViewState() {
@@ -1682,7 +1770,7 @@
       });
     }
 
-    setData({ cur, tgt, fp, label, single = false }) {
+    setData({ cur, tgt, fp, label, single = false, noMorph = false }) {
       this.cur = cur; this.tgt = tgt || cur; this.fp = fp; this.single = single;
       this.baseLabel = label || t("stageCurPos");
       this.host.querySelector('[data-r="modes"]').style.display = single ? "none" : "flex";
@@ -1691,8 +1779,9 @@
       if (single) this.mode = "new";
       else if (this.mode !== "new" && this.mode !== "compare" && this.mode !== "current") this.mode = "compare";
       this._syncBtns();
-      if (!single && this.mode !== "current") { this.morphing = true; this.morphT = 0; this.morphStart = performance.now(); }
+      if (!single && !noMorph && this.mode !== "current") { this.morphing = true; this.morphT = 0; this.morphStart = performance.now(); }
       else { this.morphing = false; this.morphT = this.mode === "current" ? 0 : 1; }
+      this.draw();
     }
 
     draw() {
@@ -1756,7 +1845,7 @@
           this.pill.style.color = "";
         }
       } else {
-        this.pill.textContent = this.single ? t("stageCurPos") : t("stageCurBike");
+        this.pill.textContent = this.single ? this.baseLabel : t("stageCurBike");
         this.pill.style.color = "";
       }
 
@@ -2302,11 +2391,26 @@
 
   const st = {
     lang: "en", unit: "in", view: "fit", fmode: "guide", step: 0,
+    curMode: "catalog", targetMode: "catalog",
     label: "Hai's XDS X-Lab RS7 (XS)", curId: "xds-xlab-rs7", curSz: "XS",
     targetId: "cervelo-s5", targetSz: null,
     g: { height_mm:1600, inseam_mm:686, arm_span_mm:1600, shoe_size_us:7.5, saddle_height_mm:610, saddle_setback_mm:25, stem_length_mm:90, stem_angle_deg:-6, spacers_mm:30, crank_length_mm:165, tire_width_mm:28 },
     fp: { saddle_x:-160, saddle_y:544.2, bar_x:426.1, bar_y:606.0, crank_length_mm:165, shoe_size_us:7.5, tire_width_mm:28, height_mm:1600, inseam_mm:686, arm_span_mm:1600 },
     ae: { a:610, b:584, c:584, d:584, e:876, drop:72 },
+    customCur: {
+      name: "",
+      stack_mm: 526, reach_mm: 368, hta_deg: 71.5, sta_deg: 74.5,
+      headset_cover_mm: 10, bb_drop_mm: 72, fork_offset_mm: 48,
+      chainstay_mm: 410, front_center_mm: null, ht_length_mm: null,
+      seat_tube_mm: null, standover_mm: null,
+    },
+    customTgt: {
+      name: "",
+      stack_mm: 555, reach_mm: 382, hta_deg: 73.0, sta_deg: 73.5,
+      headset_cover_mm: 10, max_spacers_mm: 40, bb_drop_mm: 72,
+      fork_offset_mm: 45, chainstay_mm: 410, front_center_mm: null,
+      ht_length_mm: null, seat_tube_mm: null, standover_mm: null,
+    },
   };
 
   const toDisp = (mm, u = st.unit) => u === "in" ? (mm / 25.4).toFixed(1) : Math.round(mm);
@@ -2317,7 +2421,256 @@
     return u === "in" ? Math.round(n * 25.4 * 10) / 10 : n;
   };
   const fromDisp = (v, u = st.unit) => { const n = parseDisp(v, u); return Number.isFinite(n) ? n : 0; };
+  const parseRawNum = (v) => {
+    if (v === null || v === undefined || String(v).trim() === "") return NaN;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : NaN;
+  };
+  const escHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const toast = (m) => { const e = document.getElementById("toast"); e.textContent = m; e.style.opacity = "1"; clearTimeout(toast._t); toast._t = setTimeout(() => e.style.opacity = "0", 2400); };
+
+  function buildCustomModel(cfg, role = "cur") {
+    const clampN = (v, lo, hi, fb) => { const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fb; };
+    const optN = (v, lo, hi) => {
+      if (v === null || v === undefined || String(v).trim() === "") return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null;
+    };
+    const stack_mm = clampN(cfg.stack_mm, 420, 720, 540);
+    const reach_mm = clampN(cfg.reach_mm, 300, 480, 380);
+    const hta_deg = clampN(cfg.hta_deg, 68, 76, 72.5);
+    const sta_deg = clampN(cfg.sta_deg, 69, 78, 73.5);
+    const hsCover = clampN(cfg.headset_cover_mm, 0, 45, 10);
+    const maxSpacers = clampN(cfg.max_spacers_mm, 0, 60, 40);
+    const bb_drop_mm = clampN(cfg.bb_drop_mm, 45, 95, 70);
+    const defaultFO = hta_deg < 71.5 ? 50 : 45;
+    const fork_offset_mm = clampN(cfg.fork_offset_mm, 30, 70, defaultFO);
+    const chainstay_mm = clampN(cfg.chainstay_mm, 380, 460, 412);
+    const htaR = hta_deg * Math.PI / 180;
+    const staR = sta_deg * Math.PI / 180;
+    const calcFC = Math.round(Math.hypot(reach_mm + (stack_mm - bb_drop_mm) / Math.tan(htaR) + fork_offset_mm / Math.sin(htaR), bb_drop_mm) * 10) / 10;
+    const front_center_mm = optN(cfg.front_center_mm, 520, 690) ?? calcFC;
+    const wheelbase_mm = Math.round((Math.sqrt(Math.max(100, front_center_mm ** 2 - bb_drop_mm ** 2)) + Math.sqrt(Math.max(100, chainstay_mm ** 2 - bb_drop_mm ** 2))) * 10) / 10;
+    const trail_mm = Math.round(((339 * Math.cos(htaR) - fork_offset_mm) / Math.sin(htaR)) * 10) / 10;
+    const ett_mm = Math.round((reach_mm + stack_mm / Math.tan(staR)) * 10) / 10;
+    const calcHT = Math.max(85, Math.min(245, Math.round(stack_mm - 405)));
+    const ht_length_mm = optN(cfg.ht_length_mm, 70, 260) ?? calcHT;
+    const calcST = Math.max(410, Math.min(620, Math.round(stack_mm * 0.86)));
+    const seat_tube_mm = optN(cfg.seat_tube_mm, 380, 660) ?? calcST;
+    const standover_mm = optN(cfg.standover_mm, 640, 920);
+    const sz = {
+      size: "Custom", stack_mm, reach_mm, hta_deg, ht_length_mm, sta_deg, ett_mm,
+      bb_drop_mm, front_center_mm, chainstay_mm, wheelbase_mm, fork_offset_mm, trail_mm,
+      stock_stem_mm: 90, stock_crank_mm: st.g.crank_length_mm || 170, seat_tube_mm, standover_mm,
+    };
+    const rawName = String(cfg.name || "").trim();
+    const displayName = rawName || (role === "tgt" ? t("customTabTgt").replace(" (mm)", "") : t("customTabCur").replace(" (mm)", ""));
+    const m = {
+      model_id: role === "tgt" ? "custom-target-frame" : "custom-current-frame",
+      brand: "",
+      model: displayName,
+      year_min: 2026, year_max: 2026, category: "all-round",
+      brand_category_label: t("customBrandLabel"),
+      source_url: "",
+      cockpit: {
+        type: "standard", verified: true, name: 'Custom / Standard 1-1/8" Cockpit',
+        stem_lengths_mm: [70, 80, 90, 100, 110, 120, 130, 140],
+        stem_angles_deg: [-17, -12, -10, -8, -7, -6, 0, 6, 7, 10],
+        headset_cover_mm: hsCover, stem_clamp_height_mm: 40, max_spacers_mm: maxSpacers,
+      },
+      seatpost: {
+        type: "standard-27.2", offsets_mm: [0, 15, 20, 25],
+        min_saddle_height_mm: Math.round(seat_tube_mm + 125),
+        max_saddle_height_mm: Math.round(seat_tube_mm + 320),
+        rail_range_mm: 25,
+      },
+      sizes: [sz],
+    };
+    return { m, sz, auto: { fc: calcFC, ht: calcHT, st: calcST, wb: wheelbase_mm, trail: trail_mm, ett: ett_mm } };
+  }
+
+  function copyModelIntoCustom(srcM, srcSz, dst, includeMaxSp = false) {
+    dst.name = `${srcM.brand ? srcM.brand + " " : ""}${srcM.model}${srcSz.size && srcSz.size !== "Custom" ? " (" + srcSz.size + ")" : ""}`;
+    dst.stack_mm = srcSz.stack_mm;
+    dst.reach_mm = srcSz.reach_mm;
+    dst.hta_deg = srcSz.hta_deg;
+    dst.sta_deg = srcSz.sta_deg;
+    dst.headset_cover_mm = srcM.cockpit?.headset_cover_mm ?? 10;
+    if (includeMaxSp) dst.max_spacers_mm = srcM.cockpit?.max_spacers_mm ?? 40;
+    dst.bb_drop_mm = srcSz.bb_drop_mm;
+    dst.fork_offset_mm = srcSz.fork_offset_mm;
+    dst.chainstay_mm = srcSz.chainstay_mm;
+    dst.front_center_mm = srcSz.front_center_mm;
+    dst.ht_length_mm = srcSz.ht_length_mm;
+    dst.seat_tube_mm = srcSz.seat_tube_mm;
+    dst.standover_mm = srcSz.standover_mm ?? null;
+  }
+
+  function validateCustomInputs(prefix, chkEl) {
+    if (!chkEl) return true;
+    const get = (k) => document.getElementById(`${prefix}-${k}`);
+    const warns = [];
+    const sk = parseRawNum(get("stack")?.value);
+    const rc = parseRawNum(get("reach")?.value);
+    const hta = parseRawNum(get("hta")?.value);
+    const sta = parseRawNum(get("sta")?.value);
+    if (!Number.isFinite(sk) || sk < 420 || sk > 720) warns.push(t("valCustomStack"));
+    if (!Number.isFinite(rc) || rc < 300 || rc > 480) warns.push(t("valCustomReach"));
+    if (!Number.isFinite(hta) || hta < 68 || hta > 76) warns.push(t("valCustomHTA"));
+    if (!Number.isFinite(sta) || sta < 69 || sta > 78) warns.push(t("valCustomSTA"));
+
+    const optChecks = [
+      ["hs", "customHsCover", 0, 45],
+      ["maxsp", "customMaxSpacers", 0, 60],
+      ["bbd", "customBbDrop", 45, 95],
+      ["fo", "customForkOffset", 30, 70],
+      ["cs", "customChainstay", 380, 460],
+      ["fc", "customFrontCenter", 520, 690],
+      ["ht", "customHeadTube", 70, 260],
+      ["st", "customSeatTube", 380, 660],
+      ["so", "customStandover", 640, 920],
+    ];
+    for (const [key, lblKey, lo, hi] of optChecks) {
+      const el = get(key);
+      if (!el || String(el.value).trim() === "") continue;
+      const v = Number(el.value);
+      if (!Number.isFinite(v) || v < lo || v > hi) warns.push(t("valCustomOpt", { field: t(lblKey), lo, hi }));
+    }
+    const fcEl = get("fc");
+    if (fcEl && String(fcEl.value).trim() !== "" && Number.isFinite(sk) && Number.isFinite(rc) && Number.isFinite(hta) && hta >= 68 && hta <= 76) {
+      const fcV = Number(fcEl.value);
+      const bbdV = parseRawNum(get("bbd")?.value);
+      const foV = parseRawNum(get("fo")?.value);
+      const bbd = Number.isFinite(bbdV) ? bbdV : 70;
+      const fo = Number.isFinite(foV) ? foV : (hta < 71.5 ? 50 : 45);
+      const hR = hta * Math.PI / 180;
+      const calcFC = Math.round(Math.hypot(rc + (sk - bbd) / Math.tan(hR) + fo / Math.sin(hR), bbd));
+      if (Number.isFinite(fcV) && fcV >= 520 && fcV <= 690 && Math.abs(fcV - calcFC) > 22) {
+        warns.push(t("valCustomFCWarn", { fc: Math.round(fcV), calc: calcFC }));
+      }
+    }
+    if (warns.length) {
+      chkEl.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)]";
+      chkEl.innerHTML = warns.join("<br/>");
+      return false;
+    }
+    chkEl.className = "hidden text-xs font-semibold px-3 py-2 rounded-lg";
+    chkEl.textContent = "";
+    return true;
+  }
+
+  function mountCustomForm(container, prefix, cfg, opts) {
+    const isIn = st.unit === "in";
+    const mmTag = isIn
+      ? '<span class="text-[#DC2626] dark:text-[#F87171] font-extrabold">(mm)</span>'
+      : '<span class="text-[var(--muted-foreground)] font-normal">(mm)</span>';
+    const prevDetails = container.querySelector("details");
+    const keepOpen = prevDetails ? prevDetails.open : false;
+    const built = buildCustomModel(cfg, opts.role);
+    const valOrBlank = (v) => (v === null || v === undefined || v === "") ? "" : v;
+
+    container.innerHTML = `
+      <div class="space-y-3 text-xs">
+        ${isIn ? `<div data-r="mm-notice" class="px-3 py-2 rounded-lg border border-[#DC2626]/45 bg-[#DC2626]/10 text-[#DC2626] dark:text-[#F87171] font-bold flex items-start gap-1.5 leading-snug"><span>⚠</span><span>${t("customMmNotice")}</span></div>` : ""}
+
+        <div class="flex flex-wrap items-end gap-2">
+          <label class="space-y-1 flex-1 min-w-[180px]">
+            <span class="font-semibold block">${t("customNameLbl")}</span>
+            <input id="${prefix}-name" type="text" maxlength="60" placeholder="${escHtml(opts.namePh)}" value="${escHtml(cfg.name || "")}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold"/>
+          </label>
+          <div class="flex flex-wrap gap-1.5">
+            ${opts.copyBtns.map(b => `<button type="button" data-copy="${b.id}" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold cursor-pointer whitespace-nowrap">${b.label}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end">
+          <label class="space-y-1"><span class="font-semibold block">${t("geoStack")} ${mmTag}</span><input id="${prefix}-stack" type="number" step="1" min="420" max="720" value="${cfg.stack_mm}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1"><span class="font-semibold block">${t("geoReach")} ${mmTag}</span><input id="${prefix}-reach" type="number" step="1" min="300" max="480" value="${cfg.reach_mm}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1"><span class="font-semibold block">${t("geoHTA")} (°)</span><input id="${prefix}-hta" type="number" step="0.1" min="68" max="76" value="${cfg.hta_deg}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1"><span class="font-semibold block">${t("geoSTA")} (°)</span><input id="${prefix}-sta" type="number" step="0.1" min="69" max="78" value="${cfg.sta_deg}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+        </div>
+
+        <div data-r="auto-cad" class="font-mono text-[11px] text-[var(--muted-foreground)] px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]"></div>
+
+        <details ${keepOpen ? "open" : ""} class="rounded-lg border border-[var(--border)] bg-[var(--background)]/60">
+          <summary class="px-3 py-2 cursor-pointer font-semibold select-none text-[var(--foreground)]">${t("customMoreSpecs")}</summary>
+          <div class="p-3 pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end border-t border-[var(--border)]">
+            <label class="space-y-1"><span class="font-semibold block">${t("customHsCover")} ${mmTag}</span><input id="${prefix}-hs" type="number" step="1" min="0" max="45" value="${valOrBlank(cfg.headset_cover_mm)}" placeholder="10" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            ${opts.role === "tgt" ? `<label class="space-y-1"><span class="font-semibold block">${t("customMaxSpacers")} ${mmTag}</span><input id="${prefix}-maxsp" type="number" step="5" min="0" max="60" value="${valOrBlank(cfg.max_spacers_mm)}" placeholder="40" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>` : ""}
+            <label class="space-y-1"><span class="font-semibold block">${t("customBbDrop")} ${mmTag}</span><input id="${prefix}-bbd" type="number" step="0.5" min="45" max="95" value="${valOrBlank(cfg.bb_drop_mm)}" placeholder="70" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1"><span class="font-semibold block">${t("customForkOffset")} ${mmTag}</span><input id="${prefix}-fo" type="number" step="0.5" min="30" max="70" value="${valOrBlank(cfg.fork_offset_mm)}" placeholder="45" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1"><span class="font-semibold block">${t("customChainstay")} ${mmTag}</span><input id="${prefix}-cs" type="number" step="1" min="380" max="460" value="${valOrBlank(cfg.chainstay_mm)}" placeholder="412" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1"><span class="font-semibold block">${t("customFrontCenter")} ${mmTag}</span><input id="${prefix}-fc" type="number" step="1" min="520" max="690" value="${valOrBlank(cfg.front_center_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.fc }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1"><span class="font-semibold block">${t("customHeadTube")} ${mmTag}</span><input id="${prefix}-ht" type="number" step="1" min="70" max="260" value="${valOrBlank(cfg.ht_length_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.ht }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1"><span class="font-semibold block">${t("customSeatTube")} ${mmTag}</span><input id="${prefix}-st" type="number" step="1" min="380" max="660" value="${valOrBlank(cfg.seat_tube_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.st }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1"><span class="font-semibold block">${t("customStandover")} ${mmTag}</span><input id="${prefix}-so" type="number" step="1" min="640" max="920" value="${valOrBlank(cfg.standover_mm)}" placeholder="${escHtml(t("customAutoPh", { v: Math.round(estimateStandover({ ...built.sz, standover_mm: null }, st.fp.tire_width_mm)) }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+          </div>
+        </details>
+      </div>`;
+
+    const refreshAutoSummary = () => {
+      const b = buildCustomModel(cfg, opts.role);
+      const bar = container.querySelector('[data-r="auto-cad"]');
+      if (bar) {
+        bar.textContent = t("customAutoSummary", {
+          fc: `${Math.round(b.sz.front_center_mm)} mm`,
+          wb: `${Math.round(b.sz.wheelbase_mm)} mm`,
+          tr: `${(Math.round(b.sz.trail_mm * 10) / 10).toFixed(1)} mm`,
+          ett: `${Math.round(b.sz.ett_mm)} mm`,
+        });
+      }
+      const fcEl = document.getElementById(`${prefix}-fc`);
+      if (fcEl) fcEl.placeholder = t("customAutoPh", { v: b.auto.fc });
+      const htEl = document.getElementById(`${prefix}-ht`);
+      if (htEl) htEl.placeholder = t("customAutoPh", { v: b.auto.ht });
+      const stEl = document.getElementById(`${prefix}-st`);
+      if (stEl) stEl.placeholder = t("customAutoPh", { v: b.auto.st });
+      const soEl = document.getElementById(`${prefix}-so`);
+      if (soEl) soEl.placeholder = t("customAutoPh", { v: Math.round(estimateStandover({ ...b.sz, standover_mm: null }, st.fp.tire_width_mm)) });
+    };
+    refreshAutoSummary();
+
+    const commit = () => {
+      cfg.name = document.getElementById(`${prefix}-name`).value;
+      const setCore = (id, prop, lo, hi) => {
+        const n = parseRawNum(document.getElementById(`${prefix}-${id}`)?.value);
+        if (Number.isFinite(n) && n >= lo && n <= hi) cfg[prop] = n;
+      };
+      const setOpt = (id, prop, lo, hi, fallback = null) => {
+        const el = document.getElementById(`${prefix}-${id}`);
+        if (!el) return;
+        const raw = String(el.value).trim();
+        if (raw === "") { cfg[prop] = fallback; return; }
+        const n = Number(raw);
+        if (Number.isFinite(n) && n >= lo && n <= hi) cfg[prop] = n;
+      };
+      setCore("stack", "stack_mm", 420, 720);
+      setCore("reach", "reach_mm", 300, 480);
+      setCore("hta", "hta_deg", 68, 76);
+      setCore("sta", "sta_deg", 69, 78);
+      setOpt("hs", "headset_cover_mm", 0, 45, 10);
+      if (opts.role === "tgt") setOpt("maxsp", "max_spacers_mm", 0, 60, 40);
+      setOpt("bbd", "bb_drop_mm", 45, 95, 70);
+      setOpt("fo", "fork_offset_mm", 30, 70, cfg.hta_deg < 71.5 ? 50 : 45);
+      setOpt("cs", "chainstay_mm", 380, 460, 412);
+      setOpt("fc", "front_center_mm", 520, 690, null);
+      setOpt("ht", "ht_length_mm", 70, 260, null);
+      setOpt("st", "seat_tube_mm", 380, 660, null);
+      setOpt("so", "standover_mm", 640, 920, null);
+      validateCustomInputs(prefix, opts.chkEl());
+      refreshAutoSummary();
+      opts.onChange();
+    };
+
+    container.querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("input", commit);
+      inp.addEventListener("change", commit);
+    });
+    container.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => opts.onCopy(btn.dataset.copy));
+    });
+    validateCustomInputs(prefix, opts.chkEl());
+  }
 
   let coordsDirty = false, aeDirty = false;
   function syncCoordInputs() {
@@ -2348,9 +2701,17 @@
     return "bg-[var(--error)]/15 text-[var(--error)]";
   }
 
-  function curModelSz() {
+  function curCatalogModelSz() {
     const m = MODELS.find(x => x.model_id === st.curId) || MODELS[0];
     return { m, sz: m.sizes.find(s => s.size === st.curSz) || m.sizes[0] };
+  }
+
+  function curModelSz() {
+    if (st.curMode === "custom") {
+      const b = buildCustomModel(st.customCur, "cur");
+      return { m: b.m, sz: b.sz };
+    }
+    return curCatalogModelSz();
   }
 
   function curBikeCoords() {
@@ -2369,8 +2730,10 @@
     try {
       localStorage.setItem("ff_studio_v5", JSON.stringify({
         lang: st.lang, unit: st.unit, label: st.label,
+        curMode: st.curMode, targetMode: st.targetMode,
         curId: st.curId, curSz: st.curSz, targetId: st.targetId,
         g: st.g, fp: st.fp, ae: st.ae,
+        customCur: st.customCur, customTgt: st.customTgt,
       }));
     } catch(_) {}
   }
@@ -2378,9 +2741,10 @@
   function updateBannerAndCurrentPreview() {
     if (st.view === "fit") {
       if (!curStage) curStage = new FitCanvasStage(document.getElementById("current-stage-host"));
-      const { sz } = curModelSz();
+      const { m, sz } = curModelSz();
       const b = { g: sz, c: curBikeCoords() };
-      curStage.setData({ cur: b, tgt: b, fp: st.fp, single: true });
+      const curLbl = st.curMode === "custom" ? `${t("stageCurPos")} · ${m.model}` : t("stageCurPos");
+      curStage.setData({ cur: b, tgt: b, fp: st.fp, label: curLbl, single: true });
     }
     persistState();
   }
@@ -2399,6 +2763,10 @@
   function validateGuideStep(stepId) {
     const chk = document.getElementById("guide-check");
     if (!chk) return;
+    if (stepId === "bike" && st.curMode === "custom") {
+      validateCustomInputs("cc", chk);
+      return;
+    }
     const warns = [];
     if (stepId === "body") {
       const hEl = document.getElementById("gi-h"), iEl = document.getElementById("gi-i"), aEl = document.getElementById("gi-a"), sEl = document.getElementById("gi-s");
@@ -2478,14 +2846,66 @@
       const m = MODELS.find(x => x.model_id === st.curId) || MODELS[0];
       const brands = [...new Set(MODELS.map(x => x.brand))].sort((a,b) => a.localeCompare(b));
       const bModels = MODELS.filter(x => x.brand === m.brand);
-      box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-        <label class="space-y-1"><span class="font-semibold block">${t("lblBrand")}</span><select id="gi-br" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${brands.map(br=>`<option value="${br}" ${br===m.brand?"selected":""}>${br}</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblModel")}</span><select id="gi-m" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${bModels.map(x=>`<option value="${x.model_id}" ${x.model_id===st.curId?"selected":""}>${x.model}</option>`).join("")}</select></label>
-        <label class="space-y-1"><span class="font-semibold block">${t("lblFrameSize")}</span><select id="gi-sz" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${m.sizes.map(z=>`<option value="${z.size}" ${z.size===st.curSz?"selected":""}>${t("sizeWord")} ${z.size} (${toDisp(z.stack_mm)}/${toDisp(z.reach_mm)} ${u})</option>`).join("")}</select></label>
+      const isCustom = st.curMode === "custom";
+      const segOn = "px-3 py-1.5 rounded-md font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]";
+      const segOff = "px-3 py-1.5 rounded-md font-semibold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      box.innerHTML = `<div class="space-y-3">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+          <button type="button" data-cmode="catalog" id="cmode-catalog" class="${!isCustom ? segOn : segOff}">${t("customTabCatalog")}</button>
+          <button type="button" data-cmode="custom" id="cmode-custom" class="${isCustom ? segOn : segOff}">${t("customTabCur")}</button>
+        </div>
+        ${!isCustom ? `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <label class="space-y-1"><span class="font-semibold block">${t("lblBrand")}</span><select id="gi-br" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]"><option value="__custom__">${t("customBrandOpt")}</option>${brands.map(br=>`<option value="${br}" ${br===m.brand?"selected":""}>${br}</option>`).join("")}</select></label>
+          <label class="space-y-1"><span class="font-semibold block">${t("lblModel")}</span><select id="gi-m" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${bModels.map(x=>`<option value="${x.model_id}" ${x.model_id===st.curId?"selected":""}>${x.model}</option>`).join("")}</select></label>
+          <label class="space-y-1"><span class="font-semibold block">${t("lblFrameSize")}</span><select id="gi-sz" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">${m.sizes.map(z=>`<option value="${z.size}" ${z.size===st.curSz?"selected":""}>${t("sizeWord")} ${z.size} (${toDisp(z.stack_mm)}/${toDisp(z.reach_mm)} ${u})</option>`).join("")}</select></label>
+        </div>` : `<div id="guide-custom-host"></div>`}
       </div>`;
-      document.getElementById("gi-br").addEventListener("change", e => { const first = MODELS.find(x=>x.brand===e.target.value); if (first) { st.curId = first.model_id; st.curSz = first.sizes[0].size; st.label = `${first.brand} ${first.model} (${st.curSz})`; renderStep(); deriveFromGuide(); } });
-      document.getElementById("gi-m").addEventListener("change", e => { st.curId = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.curSz = nm.sizes[0].size; st.label = `${nm.brand} ${nm.model} (${st.curSz})`; renderStep(); deriveFromGuide(); });
-      document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; deriveFromGuide(); });
+      box.querySelectorAll("[data-cmode]").forEach(btn => btn.addEventListener("click", () => {
+        const nextMode = btn.dataset.cmode;
+        if (nextMode === st.curMode) return;
+        st.curMode = nextMode;
+        if (st.curMode === "custom") {
+          st.label = buildCustomModel(st.customCur, "cur").m.model;
+        } else {
+          const cm = curCatalogModelSz();
+          st.label = `${cm.m.brand} ${cm.m.model} (${cm.sz.size})`;
+        }
+        renderStep();
+        deriveFromGuide();
+      }));
+      if (!isCustom) {
+        document.getElementById("gi-br").addEventListener("change", e => {
+          if (e.target.value === "__custom__") {
+            st.curMode = "custom";
+            st.label = buildCustomModel(st.customCur, "cur").m.model;
+            renderStep();
+            deriveFromGuide();
+            return;
+          }
+          const first = MODELS.find(x=>x.brand===e.target.value);
+          if (first) { st.curId = first.model_id; st.curSz = first.sizes[0].size; st.label = `${first.brand} ${first.model} (${st.curSz})`; renderStep(); deriveFromGuide(); }
+        });
+        document.getElementById("gi-m").addEventListener("change", e => { st.curId = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.curSz = nm.sizes[0].size; st.label = `${nm.brand} ${nm.model} (${st.curSz})`; renderStep(); deriveFromGuide(); });
+        document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; deriveFromGuide(); });
+      } else {
+        mountCustomForm(document.getElementById("guide-custom-host"), "cc", st.customCur, {
+          role: "cur",
+          namePh: t("customNamePhCur"),
+          copyBtns: [{ id: "sel", label: t("customCopySel") }],
+          chkEl: () => document.getElementById("guide-check"),
+          onChange: () => {
+            st.label = buildCustomModel(st.customCur, "cur").m.model;
+            deriveFromGuide();
+          },
+          onCopy: () => {
+            const { m: cm, sz: csz } = curCatalogModelSz();
+            copyModelIntoCustom(cm, csz, st.customCur, false);
+            st.label = buildCustomModel(st.customCur, "cur").m.model;
+            renderStep();
+            deriveFromGuide();
+          },
+        });
+      }
     } else if (s.id === "sh") {
       box.innerHTML = `<label class="block space-y-1 text-xs"><span class="font-semibold">${t("lblSaddleH", { u, typ: fmtL(g.inseam_mm * 0.883) })}</span><input id="gi-sh" type="number" step="any" min="${toDisp(450)}" max="${toDisp(920)}" value="${toDisp(g.saddle_height_mm)}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>`;
       const updSh = e => {
@@ -2543,49 +2963,24 @@
   // =========================================================================
   // VIEW 2: TARGET BIKE FIT CHECKER (All Sizes + 3D + Transparent Math!)
   // =========================================================================
-  function renderTargetBike() {
-    const brandSel = document.getElementById("target-brand-sel");
-    const stripModels = document.getElementById("target-brand-models-strip");
-    const brands = [...new Set(MODELS.map(x => x.brand))].sort((a,b) => a.localeCompare(b));
-    const counts = {}; MODELS.forEach(x => counts[x.brand] = (counts[x.brand] || 0) + 1);
-    const m = MODELS.find(x => x.model_id === st.targetId) || MODELS[1];
-    brandSel.innerHTML = brands.map(br => `<option value="${br}">${br} (${counts[br]} ${counts[br]===1 ? t("modelWord1") : t("modelWordN")})</option>`).join("");
-    brandSel.value = m.brand;
-    const bModels = MODELS.filter(x => x.brand === m.brand);
-    stripModels.innerHTML = bModels.map(x => `<button type="button" data-bmodel="${x.model_id}" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${x.model_id===m.model_id ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${x.model}</button>`).join("");
-    stripModels.querySelectorAll("[data-bmodel]").forEach(b => b.addEventListener("click", () => { st.targetId = b.dataset.bmodel; st.targetSz = null; persistState(); renderTargetBike(); }));
+  function renderTargetDetails(r, isCustomTarget, noMorph = false) {
     const { sz: curSz } = curModelSz();
+    const titlePrefix = r.model.brand ? `${r.model.brand} ` : "";
+    const sizeText = isCustomTarget ? t("customSizeBadge") : `${t("sizeWord")} ${r.sz.size}`;
+    const geoHead = isCustomTarget
+      ? t("geoTitle", { sz: t("customSizeBadge") }).replace(t("sizeWord") + " ", "")
+      : t("geoTitle", { sz: r.sz.size });
+    const mfgLink = r.model.source_url
+      ? `<a href="${r.model.source_url}" target="_blank" rel="noopener" class="text-[var(--link)] font-semibold">${t("mfgChart")}</a>`
+      : "";
 
-    const perSz = m.sizes.map(s => solveFrameFit(m, s, st.fp, curSz));
-    const rec = [...perSz].sort((a,b) => a.sortScore - b.sortScore)[0];
-    const active = perSz.find(r => r.sz.size === st.targetSz) || rec;
-    st.targetSz = active.sz.size;
-
-    const strip = document.getElementById("size-cards-strip");
-    strip.innerHTML = perSz.map(r => {
-      const isAct = r.sz.size === active.sz.size;
-      const isRec = r.sz.size === rec.sz.size;
-      return `<button type="button" data-pick-sz="${r.sz.size}" class="text-left p-2.5 rounded-xl border cursor-pointer transition-all ${isAct ? "border-[var(--primary)] bg-[var(--primary)]/8 ring-1 ring-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--foreground)]"}">
-        <div class="flex items-center justify-between gap-1">
-          <span class="font-mono font-extrabold text-sm">${t("sizeWord")} ${r.sz.size}</span>
-          ${isRec ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${t("bestBadge")}</span>` : ""}
-        </div>
-        <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span></div>
-        <div class="mt-1 font-mono text-[10px] sm:text-[11px] leading-tight text-[var(--muted-foreground)]">${fmtSL(r.coords.bar_dx_mm)} X · ${fmtSL(r.coords.bar_dy_mm)} Y</div>
-      </button>`;
-    }).join("");
-    strip.querySelectorAll("[data-pick-sz]").forEach(b => b.addEventListener("click", () => { st.targetSz = b.dataset.pickSz; renderTargetBike(); }));
-
-    const r = active;
-    const detail = document.getElementById("target-detail-area");
-    detail.innerHTML = `
-      <div id="target-stage-host"></div>
-
+    const cards = document.getElementById("target-detail-cards");
+    cards.innerHTML = `
       <!-- Verdict & Setup Card -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-base sm:text-lg font-extrabold m-0">${r.model.brand} ${r.model.model} — ${t("sizeWord")} ${r.sz.size}</h2>
+            <h2 class="text-base sm:text-lg font-extrabold m-0">${escHtml(titlePrefix + r.model.model)} — ${sizeText}</h2>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span>
           </div>
           <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${cockpitDisplayName(r.model.cockpit.name)}</span>
@@ -2642,7 +3037,7 @@
           <p class="m-0"><b>${t("seatpostLbl")}</b> ${t("seatpostVal", { off: r.setup.seatpost_offset_mm, rail: r.setup.rail_desc })}</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between"><h3 class="text-sm font-bold m-0">${t("geoTitle", { sz: r.sz.size })}</h3><a href="${r.model.source_url}" target="_blank" rel="noopener" class="text-[var(--link)] font-semibold">${t("mfgChart")}</a></div>
+          <div class="flex items-center justify-between"><h3 class="text-sm font-bold m-0">${geoHead}</h3>${mfgLink}</div>
           <div class="grid grid-cols-2 gap-1.5 font-mono">
             <div>${t("geoStack")}: <b>${fmtL(r.sz.stack_mm)}</b></div><div>${t("geoReach")}: <b>${fmtL(r.sz.reach_mm)}</b></div>
             <div>${t("geoHTA")}: <b>${r.sz.hta_deg}°</b></div><div>${t("geoSTA")}: <b>${r.sz.sta_deg}°</b></div>
@@ -2653,14 +3048,95 @@
       </div>
     `;
 
-    const prevState = targetStage ? targetStage.getViewState() : null;
-    if (targetStage) targetStage.dispose();
-    targetStage = new FitCanvasStage(document.getElementById("target-stage-host"), prevState);
+    if (!targetStage) {
+      targetStage = new FitCanvasStage(document.getElementById("target-stage-host"));
+    }
     targetStage.setData({
       cur: { g: curSz, c: curBikeCoords() },
       tgt: { g: r.sz, c: { saddle_x: r.coords.achieved_saddle_x, saddle_y: r.coords.achieved_saddle_y, bar_x: r.coords.achieved_bar_x, bar_y: r.coords.achieved_bar_y, steerer_clamp_x: r.coords.steerer_clamp_x, steerer_clamp_y: r.coords.steerer_clamp_y } },
-      fp: st.fp, label: `${r.gradeLabel} · ${r.barDeltaText}`, single: false
+      fp: st.fp, label: `${r.gradeLabel} · ${r.barDeltaText}`, single: false, noMorph
     });
+  }
+
+  function renderTargetBike() {
+    const isCustomTgt = st.targetMode === "custom";
+    const segOn = "tmode-btn px-3 py-1.5 rounded-md font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]";
+    const segOff = "tmode-btn px-3 py-1.5 rounded-md font-semibold cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+    const btnCat = document.getElementById("tmode-catalog");
+    const btnCus = document.getElementById("tmode-custom");
+    if (btnCat) { btnCat.textContent = t("customTabCatalog"); btnCat.className = !isCustomTgt ? segOn : segOff; }
+    if (btnCus) { btnCus.textContent = t("customTabTgt"); btnCus.className = isCustomTgt ? segOn : segOff; }
+    document.getElementById("target-catalog-panel").classList.toggle("hidden", isCustomTgt);
+    document.getElementById("target-custom-panel").classList.toggle("hidden", !isCustomTgt);
+
+    const { sz: curSz } = curModelSz();
+
+    if (isCustomTgt) {
+      mountCustomForm(document.getElementById("target-custom-fields"), "ct", st.customTgt, {
+        role: "tgt",
+        namePh: t("customNamePhTgt"),
+        copyBtns: [
+          { id: "cur", label: t("customCopyCur") },
+          { id: "tgt", label: t("customCopyTgt") },
+        ],
+        chkEl: () => document.getElementById("target-custom-check"),
+        onChange: () => {
+          persistState();
+          const b = buildCustomModel(st.customTgt, "tgt");
+          const r = solveFrameFit(b.m, b.sz, st.fp, curModelSz().sz);
+          renderTargetDetails(r, true, true);
+        },
+        onCopy: (which) => {
+          if (which === "cur") {
+            const { m: cm, sz: csz } = curModelSz();
+            copyModelIntoCustom(cm, csz, st.customTgt, true);
+          } else {
+            const tm = MODELS.find(x => x.model_id === st.targetId) || MODELS[1];
+            const tsz = tm.sizes.find(s => s.size === st.targetSz) || tm.sizes[0];
+            copyModelIntoCustom(tm, tsz, st.customTgt, true);
+          }
+          persistState();
+          renderTargetBike();
+        },
+      });
+      const b = buildCustomModel(st.customTgt, "tgt");
+      const r = solveFrameFit(b.m, b.sz, st.fp, curSz);
+      renderTargetDetails(r, true, false);
+      return;
+    }
+
+    const brandSel = document.getElementById("target-brand-sel");
+    const stripModels = document.getElementById("target-brand-models-strip");
+    const brands = [...new Set(MODELS.map(x => x.brand))].sort((a,b) => a.localeCompare(b));
+    const counts = {}; MODELS.forEach(x => counts[x.brand] = (counts[x.brand] || 0) + 1);
+    const m = MODELS.find(x => x.model_id === st.targetId) || MODELS[1];
+    brandSel.innerHTML = `<option value="__custom__">${t("customTgtBrandOpt")}</option>` + brands.map(br => `<option value="${br}">${br} (${counts[br]} ${counts[br]===1 ? t("modelWord1") : t("modelWordN")})</option>`).join("");
+    brandSel.value = m.brand;
+    const bModels = MODELS.filter(x => x.brand === m.brand);
+    stripModels.innerHTML = bModels.map(x => `<button type="button" data-bmodel="${x.model_id}" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${x.model_id===m.model_id ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${x.model}</button>`).join("");
+    stripModels.querySelectorAll("[data-bmodel]").forEach(b => b.addEventListener("click", () => { st.targetId = b.dataset.bmodel; st.targetSz = null; persistState(); renderTargetBike(); }));
+
+    const perSz = m.sizes.map(s => solveFrameFit(m, s, st.fp, curSz));
+    const rec = [...perSz].sort((a,b) => a.sortScore - b.sortScore)[0];
+    const active = perSz.find(r => r.sz.size === st.targetSz) || rec;
+    st.targetSz = active.sz.size;
+
+    const strip = document.getElementById("size-cards-strip");
+    strip.innerHTML = perSz.map(r => {
+      const isAct = r.sz.size === active.sz.size;
+      const isRec = r.sz.size === rec.sz.size;
+      return `<button type="button" data-pick-sz="${r.sz.size}" class="text-left p-2.5 rounded-xl border cursor-pointer transition-all ${isAct ? "border-[var(--primary)] bg-[var(--primary)]/8 ring-1 ring-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--foreground)]"}">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-mono font-extrabold text-sm">${t("sizeWord")} ${r.sz.size}</span>
+          ${isRec ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">${t("bestBadge")}</span>` : ""}
+        </div>
+        <div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${gradeBadgeClass(r.grade)}">${r.gradeLabel}</span></div>
+        <div class="mt-1 font-mono text-[10px] sm:text-[11px] leading-tight text-[var(--muted-foreground)]">${fmtSL(r.coords.bar_dx_mm)} X · ${fmtSL(r.coords.bar_dy_mm)} Y</div>
+      </button>`;
+    }).join("");
+    strip.querySelectorAll("[data-pick-sz]").forEach(b => b.addEventListener("click", () => { st.targetSz = b.dataset.pickSz; renderTargetBike(); }));
+
+    renderTargetDetails(active, false, false);
   }
 
   // =========================================================================
@@ -2703,6 +3179,7 @@
     `).join("") : `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">${t("emptySearch", { q: q.replace(/</g, "&lt;") })}</div>`;
 
     grid.querySelectorAll("[data-open-id]").forEach(el => el.addEventListener("click", () => {
+      st.targetMode = "catalog";
       st.targetId = el.dataset.openId;
       st.targetSz = el.dataset.openSz;
       persistState();
@@ -2771,12 +3248,16 @@
       if (sv5.lang === "en" || sv5.lang === "vi") st.lang = sv5.lang;
       if (sv5.unit === "mm" || sv5.unit === "in") st.unit = sv5.unit;
       if (sv5.label) st.label = sv5.label;
+      if (sv5.curMode === "catalog" || sv5.curMode === "custom") st.curMode = sv5.curMode;
+      if (sv5.targetMode === "catalog" || sv5.targetMode === "custom") st.targetMode = sv5.targetMode;
       if (sv5.curId) st.curId = sv5.curId;
       if (sv5.curSz) st.curSz = sv5.curSz;
       if (sv5.targetId) st.targetId = sv5.targetId;
       if (sv5.g) Object.assign(st.g, sv5.g);
       if (sv5.fp) Object.assign(st.fp, sv5.fp);
       if (sv5.ae) Object.assign(st.ae, sv5.ae);
+      if (sv5.customCur) Object.assign(st.customCur, sv5.customCur);
+      if (sv5.customTgt) Object.assign(st.customTgt, sv5.customTgt);
     } else {
       // Migrate measurements from v4 if present, while applying new EN + inches default
       const sv4 = JSON.parse(localStorage.getItem("ff_studio_v4") || "null");
@@ -2899,6 +3380,7 @@
   }));
 
   document.getElementById("btn-load-hai")?.addEventListener("click", () => {
+    st.curMode = "catalog";
     st.label = "Hai's XDS X-Lab RS7 (XS)"; st.curId = "xds-xlab-rs7"; st.curSz = "XS";
     Object.assign(st.fp, { saddle_x:-160, saddle_y:544.2, bar_x:426.1, bar_y:606.0, crank_length_mm:165, shoe_size_us:7.5, tire_width_mm:28, height_mm:1600, inseam_mm:686, arm_span_mm:1600 });
     Object.assign(st.g, { height_mm:1600, inseam_mm:686, arm_span_mm:1600, shoe_size_us:7.5, saddle_height_mm:610, saddle_setback_mm:25, stem_length_mm:90, stem_angle_deg:-6, spacers_mm:30, crank_length_mm:165, tire_width_mm:28 });
@@ -2955,7 +3437,20 @@
   document.getElementById("btn-solve-ae").addEventListener("click", () => doAE(false));
   document.getElementById("btn-ae-go").addEventListener("click", () => { if (doAE(false)) switchView("check"); });
 
+  document.querySelectorAll("[data-tmode]").forEach(b => b.addEventListener("click", () => {
+    const nextMode = b.dataset.tmode;
+    if (nextMode === st.targetMode) return;
+    st.targetMode = nextMode;
+    persistState();
+    renderTargetBike();
+  }));
   document.getElementById("target-brand-sel").addEventListener("change", e => {
+    if (e.target.value === "__custom__") {
+      st.targetMode = "custom";
+      persistState();
+      renderTargetBike();
+      return;
+    }
     const first = MODELS.find(x => x.brand === e.target.value);
     if (first) { st.targetId = first.model_id; st.targetSz = null; persistState(); renderTargetBike(); }
   });
