@@ -479,12 +479,12 @@
 
   <!-- Glossary Modal -->
   <div id="glossary-modal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
-    <div class="bg-[var(--card)] border border-[var(--border)] w-full max-w-md rounded-2xl p-4 space-y-3 shadow-2xl">
+    <div class="bg-[var(--card)] border border-[var(--border)] w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-4 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between gap-2">
-        <h3 id="g-title" class="text-sm font-bold m-0"></h3>
-        <button type="button" id="btn-close-gloss" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer">✕</button>
+        <h3 id="g-title" class="text-sm sm:text-base font-bold m-0"></h3>
+        <button type="button" id="btn-close-gloss" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer shrink-0">✕</button>
       </div>
-      <div id="g-body" class="text-xs space-y-2"></div>
+      <div id="g-body" class="text-xs space-y-2.5"></div>
     </div>
   </div>
 
@@ -951,6 +951,21 @@
       valCustomSTA: "⚠ Check Seat Tube Angle: expected 69°–78°.",
       valCustomOpt: "⚠ Check {field}: expected {lo}–{hi} mm.",
       valCustomFCWarn: "⚠ Entered Front-Center ({fc} mm) differs noticeably from Stack/Reach/HTA geometry (~{calc} mm) — double-check your CAD sheet.",
+      helpAria: "Explain {field} and how to measure it",
+      glossWhat: "What it means",
+      glossHow: "How to get or measure it",
+      glossTyp: "Typical road bike range",
+      cadChipAll: "All 5 Core",
+      cadOverviewHint: "Tap any measurement below (or click into a field) to spotlight how to measure it on your bike — or tap ? for a full guide.",
+      cadTipPrefix: "How to measure:",
+      cadFloorLbl: "LEVEL FLOOR",
+      cadAxleLbl: "Wheel axle line",
+      cadSteererLbl: "Steerer axis",
+      cadBbLbl: "BB Center",
+      cadTopHtLbl: "Top of Head Tube",
+      cadWallHint: "Measure vertically from floor: (Top of Head Tube) − (BB Center)",
+      cadReachHint: "Back tire against wall: (Wall → Head Tube Top) − (Wall → BB Center)",
+      cadDropHint: "(Wheel Axle Height) − (BB Center Height)",
     },
     vi: {
       pageTitle: `Fit-First Đo Dáng Xe — So Sánh Hình Học Xe Đua (${N_MODELS} Mẫu · ${N_BRANDS} Hãng)`,
@@ -1173,6 +1188,21 @@
       valCustomSTA: "⚠ Kiểm tra góc ống yên (STA): mức hợp lý 69°–78°.",
       valCustomOpt: "⚠ Kiểm tra {field}: mức hợp lý {lo}–{hi} mm.",
       valCustomFCWarn: "⚠ Tâm trục trước bạn nhập ({fc} mm) lệch khá nhiều so với Stack/Reach/HTA (~{calc} mm) — hãy kiểm tra lại bản vẽ CAD.",
+      helpAria: "Giải thích {field} và cách đo",
+      glossWhat: "Ý nghĩa thông số",
+      glossHow: "Cách xem hoặc tự đo trên xe của bạn",
+      glossTyp: "Mức phổ biến trên xe đua",
+      cadChipAll: "5 Thông Số Chính",
+      cadOverviewHint: "Chạm vào thông số bên dưới (hoặc bấm vào ô nhập) để phóng lớn cách đo trên xe — hoặc bấm dấu ? để xem hướng dẫn chi tiết.",
+      cadTipPrefix: "Cách đo:",
+      cadFloorLbl: "MẶT SÀN PHẲNG",
+      cadAxleLbl: "Đường tâm trục bánh",
+      cadSteererLbl: "Trục cổ lái",
+      cadBbLbl: "Tâm trục giữa (BB)",
+      cadTopHtLbl: "Đỉnh ống cổ lái",
+      cadWallHint: "Đo thẳng đứng từ sàn: (Đỉnh ống cổ) − (Tâm trục giữa BB)",
+      cadReachHint: "Ép lốp sau vào tường: (Tường → Đỉnh cổ) − (Tường → Tâm BB)",
+      cadDropHint: "(Cao tâm trục bánh) − (Cao tâm trục giữa BB)",
     }
   };
 
@@ -2376,22 +2406,524 @@
 
   const GLOSS = {
     en: {
-      stack: ["How tall the front of the frame is (Stack)", "Vertical height from crank center to the top of the head tube. Aero bikes have lower stack for a faster, more tucked posture."],
-      reach: ["How far forward the frame is (Reach)", "Horizontal distance from crank center to top of head tube. Paired with stem length, this sets how stretched out you feel."],
-      standover: ["Top tube clearance when standing (Standover)", "Height from the ground to the middle of the top tube. If standover is much taller than your inseam + cycling shoes (~1.1 in / 28 mm), the frame is Too Big for safe stops."],
-      spacers: ["Height rings under the stem (Spacers)", "Rings stacked under the stem to raise your handlebars. Integrated aero cockpits often cap spacers at 0.6–1.2 in (15–30 mm)."],
+      stack: {
+        title: "Frame Stack (mm) — How tall the front is",
+        what: "Vertical height from the center of the crank bolt (bottom bracket) straight up to the top-center of the head tube. Lower stack gives a lower, more aero posture; higher stack puts your bars higher and more upright.",
+        how: "Check 'Stack' on your frame builder's CAD drawing first. To measure your own bike: stand it upright on a level floor, measure vertically from the floor to the top-center of the head tube (where the headset cover meets the frame), then subtract the floor-to-crank-center height.",
+        shortHow: "Vertical height from crank center (BB) straight up to the top of the head tube — DIY: (Floor → Head Tube Top) − (Floor → Crank Center).",
+        typical: "Road bikes: 495–625 mm (XS/S ~500–535 mm · M ~545–565 mm · L/XL ~575–620 mm).",
+      },
+      reach: {
+        title: "Frame Reach (mm) — How far forward the front is",
+        what: "Horizontal distance from the center of the crank bolt (bottom bracket) straight forward to the top-center of the head tube. Paired with stem length, it controls how stretched out or compact your upper body feels.",
+        how: "Check 'Reach' on your CAD drawing. To measure your bike: roll the rear tire flat against a vertical wall on a level floor, measure horizontally from the wall to the top-center of the head tube, then subtract the horizontal distance from the wall to the crank bolt center.",
+        shortHow: "Horizontal distance from crank center (BB) forward to top of head tube — DIY: push rear tire to a wall, then (Wall → Head Tube Top) − (Wall → Crank Center).",
+        typical: "Road bikes: 355–415 mm (XS ~360–372 mm · M ~380–392 mm · XL ~400–415 mm).",
+      },
+      hta: {
+        title: "Head Tube Angle / HTA (°) — Steering angle",
+        what: "The angle of the steering tube relative to level ground. Steeper angles (73°–73.5°) feel quicker and snappier in corners; slacker angles (70°–71.5°) calm steering and give extra toe clearance on smaller frames.",
+        how: "Read 'Head Angle / HTA' from your CAD drawing. To measure on your bike: park on a level floor and hold a smartphone digital level / clinometer app flat against the front edge of the head tube barrel.",
+        shortHow: "Angle of the head tube relative to level ground — DIY: park on a flat floor and hold a phone digital level app along the head tube.",
+        typical: "Road bikes: 70.0°–73.8° (XS/S often 70.5°–72° · M–XL usually 72.5°–73.5°).",
+      },
+      sta: {
+        title: "Seat Tube Angle / STA (°) — Saddle-tube tilt",
+        what: "The angle of the seat tube relative to level ground. Steeper angles (74°–75.5°) place the saddle farther forward over the pedals; slacker angles (72.5°–73.5°) shift it farther back and affect what seatpost offset you need.",
+        how: "Read 'Seat Angle / STA' from your CAD drawing. To measure on your bike: park on a level floor and hold a smartphone digital level app flat against a straight section of the seat tube (or exposed round seatpost).",
+        shortHow: "Angle of the seat tube from horizontal — DIY: park on a level floor and hold a phone level app flat against the seat tube.",
+        typical: "Road bikes: 72.5°–75.5° (smaller frames are often steeper at 74°–75.5°; larger frames 72.5°–73.5°).",
+      },
+      hs: {
+        title: "Headset Top Cover (mm) — Bearing cap above head tube",
+        what: "Height of the conical or flat headset bearing cover sitting directly on top of the head tube, underneath your spacer rings. It raises your handlebars before you add any spacers.",
+        how: "Measure vertically with a ruler or calipers from the top edge of the head tube frame to the flat surface where the first spacer ring sits (or check your headset spec sheet).",
+        shortHow: "Height of the bearing cap sitting on top of the head tube (below your spacers) — measure with a ruler from frame edge to first spacer.",
+        typical: "5–20 mm (low slam caps 5–8 mm · standard road covers 10–15 mm · tall conical caps 18–25 mm).",
+      },
+      maxsp: {
+        title: "Max Spacers (mm) — Maximum spacer stack under stem",
+        what: "Maximum total height of spacer rings safely allowed beneath the stem on your target fork/cockpit (or limited by a pre-cut steerer tube).",
+        how: "Check the frame/fork manual or measure the exposed steerer space if buying a bike with an already-cut steerer. Standard 1-1/8\" custom forks usually allow 35–40 mm; integrated aero cockpits often cap at 15–30 mm.",
+        shortHow: "Maximum spacer height allowed below the stem — check fork manual (typically 40 mm on standard 1-1/8\" custom forks).",
+        typical: "20–45 mm (standard custom road forks: 40 mm).",
+      },
+      bbd: {
+        title: "BB Drop (mm) — How low the crank sits",
+        what: "Vertical distance the center of the crank (bottom bracket) sits BELOW the straight line connecting the front and rear wheel axles. More drop lowers your center of gravity for stable cornering.",
+        how: "Read 'BB Drop' from your CAD sheet. To measure on your bike: on a level floor, measure floor-to-wheel-axle center (~340 mm on 700×28c) minus floor-to-crank-bolt center.",
+        shortHow: "How far the crank center sits below the wheel-axle centerline — DIY: (Floor → Wheel Axle) − (Floor → Crank Center).",
+        typical: "Road bikes: 68–76 mm (most modern road frames sit at 70–74 mm).",
+      },
+      fo: {
+        title: "Fork Offset / Rake (mm) — Front axle forward offset",
+        what: "Perpendicular distance the front wheel axle sits forward of the steering tube's centerline. Paired with HTA, it determines steering trail (nimble vs planted) and front-wheel toe clearance.",
+        how: "Read 'Fork Rake / Offset' from your builder's CAD drawing or fork spec sheet (ENVE, Columbus, No. 22, etc. always publish this). If unknown, leave blank or at 45 mm (50 mm for HTA under 71.5°).",
+        shortHow: "Perpendicular distance the front axle sits ahead of the steering axis — check your fork/CAD spec sheet (most road forks are 45 mm or 50 mm).",
+        typical: "Road forks: 43–55 mm (45 mm is standard on M–XL; 48–52 mm common on XS/S frames).",
+      },
+      cs: {
+        title: "Chainstay Length (mm) — Rear triangle length",
+        what: "Center-to-center distance from the rear wheel axle to the crank bolt center (BB). Shorter chainstays feel snappy under acceleration; longer stays improve stability and tire clearance.",
+        how: "Read 'Chainstay' from your CAD drawing, or measure straight center-to-center with a tape measure from the rear axle center to the crank bolt center.",
+        shortHow: "Straight center-to-center distance from rear wheel axle to crank bolt (BB) — measure directly with a tape measure.",
+        typical: "Road bikes: 405–420 mm (race frames 405–412 mm · endurance/all-road 414–425 mm).",
+      },
+      fc: {
+        title: "Front-Center (mm) — Crank to front axle",
+        what: "Straight center-to-center distance from the crank bolt center (BB) to the front wheel axle. It directly controls toe overlap (whether your front tire brushes your shoe on sharp slow turns) and wheelbase.",
+        how: "Read from your CAD sheet, measure straight from crank center to front axle with the wheel pointing dead straight, OR leave blank — our app auto-calculates it within ~0.2 mm from Stack, Reach, HTA, BB Drop, and Fork Offset.",
+        shortHow: "Straight distance from crank center (BB) to front wheel axle — point wheel dead straight to measure, or leave blank to auto-calculate.",
+        typical: "Road bikes: 570–635 mm (leave blank to auto-calculate accurately).",
+      },
+      ht: {
+        title: "Head Tube Length (mm) — Front steering barrel length",
+        what: "Physical length of the head tube barrel from its bottom edge (above the fork crown) to its top edge (below the headset cover). Used to render accurate frame proportions in the 3D/2D animation.",
+        how: "Measure straight along the front face of the head tube from bottom frame edge to top frame edge, or leave blank to auto-estimate from Stack.",
+        shortHow: "Length of the head tube barrel from bottom edge to top edge — measure directly with a ruler, or leave blank to auto-estimate.",
+        typical: "Road bikes: 95–220 mm (leave blank to auto-estimate from Stack).",
+      },
+      st: {
+        title: "Seat Tube Length C–T (mm) — Crank to seat collar",
+        what: "Distance along the seat tube from the center of the crank (BB) to the top of the seat tube collar (where the seatpost enters). Helps check seatpost extension limits and draw accurate top-tube slope.",
+        how: "Measure straight along the seat tube from the crank bolt center to the top of the seat-clamp collar, or leave blank to auto-estimate from Stack.",
+        shortHow: "Distance along the seat tube from crank center (BB) to the top of the seat collar — or leave blank to auto-estimate.",
+        typical: "Road bikes: 420–580 mm (compact sloping frames measure shorter than classic horizontal frames).",
+      },
+      so: {
+        title: "Standover Height (mm) — Top tube clearance",
+        what: "Vertical height from level ground to the top surface of the top tube at its midpoint (where you straddle the bike at stoplights). Compared against your inseam + cycling shoes so oversized frames are flagged Too Big.",
+        how: "With normal tires inflated on a level floor, measure straight up from the ground to the top of the top tube halfway between saddle and stem — or leave blank to auto-estimate.",
+        shortHow: "Vertical height from level floor to the middle top surface of the top tube — measure with tires inflated, or leave blank to auto-estimate.",
+        typical: "Road bikes: 700–850 mm (leave blank to auto-estimate from frame & tire size).",
+      },
     },
     vi: {
-      stack: ["Độ cao đầu khung xe (Stack)", "Khoảng cách thẳng đứng từ tâm trục giữa lên đến đỉnh ống cổ lái. Xe đua khí động (Aero) có Stack thấp hơn giúp tư thế cúi núp gió nhanh hơn."],
-      reach: ["Độ vươn về trước của khung (Reach)", "Khoảng cách ngang từ tâm trục giữa tới đỉnh ống cổ lái. Kết hợp cùng chiều dài pô-tăng, thông số này quyết định cảm giác rướn tay xa hay gần."],
-      standover: ["Độ thoáng gióng ngang khi đứng (Standover)", "Chiều cao từ mặt đất tới giữa gióng ngang. Nếu cao hơn đáng kể so với đáy quần + đế giày (~1.1 in / 28 mm), khung sẽ bị Quá Lớn khi dừng xe."],
-      spacers: ["Vòng đệm nâng cổ lái (Spacers)", "Các vòng chêm đặt dưới pô-tăng để nâng cao ghi-đông. Ghi-đông liền khối aero thường giới hạn tổng vòng đệm ở mức 0.6–1.2 in (15–30 mm)."],
+      stack: {
+        title: "Stack khung (mm) — Độ cao đầu khung xe",
+        what: "Khoảng cách thẳng đứng từ tâm trục giữa (BB) lên đến đỉnh tâm ống cổ lái. Stack thấp giúp tư thế cúi khí động nhanh hơn; Stack cao cho tư thế ngồi thẳng, thoải mái hơn.",
+        how: "Xem mục 'Stack' trên bản vẽ CAD của nhà sản xuất khung. Cách tự đo trên xe: dựng xe thẳng trên nền phẳng, đo thẳng đứng từ sàn tới đỉnh ống cổ lái (chỗ tiếp giáp nắp chén cổ), rồi trừ đi chiều cao từ sàn tới tâm ốc trục giữa.",
+        shortHow: "Chiều cao thẳng đứng từ tâm trục giữa (BB) lên đỉnh ống cổ lái — Tự đo: (Sàn → Đỉnh ống cổ) − (Sàn → Tâm BB).",
+        typical: "Xe đua: 495–625 mm (cỡ XS/S ~500–535 mm · M ~545–565 mm · L/XL ~575–620 mm).",
+      },
+      reach: {
+        title: "Reach khung (mm) — Độ vươn ngang về trước",
+        what: "Khoảng cách nằm ngang từ tâm trục giữa (BB) ra trước tới đỉnh tâm ống cổ lái. Kết hợp với chiều dài pô-tăng, thông số này quyết định cảm giác rướn tay xa hay gọn.",
+        how: "Xem mục 'Reach' trên bản vẽ CAD. Cách tự đo trên xe: ép sát lốp sau vào tường phẳng, đo ngang từ tường tới đỉnh tâm ống cổ lái, rồi trừ đi khoảng ngang từ tường tới tâm ốc trục giữa.",
+        shortHow: "Khoảng cách ngang từ tâm trục giữa (BB) ra tới đỉnh ống cổ — Tự đo: ép lốp sau vào tường, lấy (Tường → Đỉnh cổ) − (Tường → Tâm BB).",
+        typical: "Xe đua: 355–415 mm (XS ~360–372 mm · M ~380–392 mm · XL ~400–415 mm).",
+      },
+      hta: {
+        title: "Góc ống cổ lái / HTA (°) — Độ dốc cổ lái",
+        what: "Góc nghiêng của ống cổ lái so với mặt đất phẳng. Góc đứng (73°–73.5°) cho cảm giác lái nhanh, lanh lợi; góc thoai thoải (70°–71.5°) đầm lái hơn và giảm cạ mũi giày trên khung nhỏ.",
+        how: "Xem 'Head Tube Angle / HTA' trên bản vẽ CAD. Cách tự đo: đặt xe trên nền phẳng, mở ứng dụng thước thủy/đo góc trên điện thoại và áp sát cạnh trước thân ống cổ lái để đọc góc.",
+        shortHow: "Góc nghiêng của ống cổ lái so với mặt sàn phẳng — Tự đo: dùng app đo góc trên điện thoại áp sát thân ống cổ lái.",
+        typical: "Xe đua: 70.0°–73.8° (XS/S thường 70.5°–72° · M–XL thường 72.5°–73.5°).",
+      },
+      sta: {
+        title: "Góc ống yên / STA (°) — Độ nghiêng ống yên",
+        what: "Góc nghiêng của ống yên so với mặt đất phẳng. Góc đứng hơn (74°–75.5°) đưa yên về trước gần bàn đạp hơn; góc ngả hơn (72.5°–73.5°) đưa yên lùi về sau và ảnh hưởng tới độ lùi cọc yên cần dùng.",
+        how: "Xem 'Seat Tube Angle / STA' trên bản vẽ CAD. Cách tự đo: đặt xe trên nền phẳng, áp điện thoại mở app đo góc dọc theo đoạn thẳng của ống yên (hoặc cọc yên tròn).",
+        shortHow: "Góc nghiêng của ống yên so với mặt ngang — Tự đo: dùng app đo góc trên điện thoại áp thẳng vào thân ống yên.",
+        typical: "Xe đua: 72.5°–75.5° (khung nhỏ thường đứng hơn 74°–75.5°; khung lớn 72.5°–73.5°).",
+      },
+      hs: {
+        title: "Nắp chén cổ (mm) — Nắp che bạc đạn trên ống cổ",
+        what: "Chiều cao của nắp chén cổ (dạng nón hoặc phẳng) nằm ngay trên đỉnh ống cổ lái, phía dưới các vòng đệm cổ lái. Chiều cao này cộng thẳng vào độ cao ghi-đông trước khi thêm vòng đệm.",
+        how: "Dùng thước đo thẳng đứng từ mép trên cùng của khung ống cổ lái tới mặt phẳng nơi đặt vòng đệm đầu tiên (hoặc xem thông số bộ chén cổ).",
+        shortHow: "Chiều cao nắp chén cổ nằm giữa mép trên khung ống cổ và vòng đệm đầu tiên — đo thẳng đứng bằng thước.",
+        typical: "5–20 mm (nắp thấp 5–8 mm · tiêu chuẩn 10–15 mm · nắp nón cao 18–25 mm).",
+      },
+      maxsp: {
+        title: "Vòng đệm tối đa (mm) — Giới hạn chêm cổ lái",
+        what: "Tổng chiều cao vòng đệm tối đa cho phép đặt dưới pô-tăng trên khung/phuộc mới (hoặc giới hạn còn lại nếu ống phuộc đã bị cắt sẵn).",
+        how: "Xem hướng dẫn của hãng phuộc/khung (hoặc đo phần ống phuộc còn dư nếu mua xe cũ). Phuộc tròn 1-1/8\" tùy chỉnh thường cho phép 35–40 mm; ghi-đông liền khối aero thường giới hạn 15–30 mm.",
+        shortHow: "Tổng chiều cao vòng đệm tối đa cho phép dưới pô-tăng — xem sổ tay phuộc (thường 40 mm trên phuộc 1-1/8\" tiêu chuẩn).",
+        typical: "20–45 mm (phuộc xe đua đặt làm tiêu chuẩn: 40 mm).",
+      },
+      bbd: {
+        title: "Độ hạ trục giữa / BB Drop (mm)",
+        what: "Khoảng cách thẳng đứng mà tâm trục giữa (BB) nằm THẤP HƠN đường thẳng nối hai tâm trục bánh trước và sau. Hạ BB nhiều giúp hạ trọng tâm xe, vào cua đầm chắc hơn.",
+        how: "Xem 'BB Drop' trên bản vẽ CAD. Cách tự đo trên xe: trên nền phẳng, lấy (Chiều cao từ sàn đến tâm trục bánh ~340 mm với lốp 700×28c) trừ đi (Chiều cao từ sàn đến tâm ốc trục giữa).",
+        shortHow: "Độ thấp của tâm trục giữa (BB) so với đường nối 2 trục bánh — Tự đo: (Sàn → Trục bánh) − (Sàn → Tâm BB).",
+        typical: "Xe đua: 68–76 mm (đa số xe đua hiện đại nằm ở mức 70–74 mm).",
+      },
+      fo: {
+        title: "Độ lệch phuộc / Fork Offset (mm)",
+        what: "Khoảng cách vuông góc mà tâm trục bánh trước vươn ra phía trước trục ống cổ lái. Kết hợp cùng góc HTA, thông số này quyết định độ kéo lái (Trail) và khoảng thoáng mũi giày.",
+        how: "Xem 'Fork Offset / Rake' trên bản vẽ CAD hoặc thông số phuộc (ENVE, Columbus, No. 22... đều công bố rõ). Nếu không rõ, cứ để trống hoặc 45 mm (50 mm nếu HTA dưới 71.5°).",
+        shortHow: "Khoảng cách vuông góc từ trục cổ lái ra tới tâm trục bánh trước — xem thông số phuộc/CAD (phổ biến 45 mm hoặc 50 mm).",
+        typical: "Phuộc xe đua: 43–55 mm (45 mm phổ biến trên cỡ M–XL; 48–52 mm trên cỡ XS/S).",
+      },
+      cs: {
+        title: "Chiều dài đuôi / Chainstay (mm)",
+        what: "Khoảng cách thẳng từ tâm trục bánh sau tới tâm trục giữa (BB). Đuôi ngắn giúp tăng tốc bốc, lanh xe; đuôi dài giúp xe ổn định hơn và lắp được lốp rộng hơn.",
+        how: "Xem 'Chainstay' trên bản vẽ CAD, hoặc dùng thước dây đo thẳng từ tâm ốc trục bánh sau đến tâm ốc trục giữa.",
+        shortHow: "Khoảng cách thẳng từ tâm trục bánh sau tới tâm trục giữa (BB) — đo trực tiếp bằng thước dây.",
+        typical: "Xe đua: 405–420 mm (xe đua thuần 405–412 mm · xe đường dài 414–425 mm).",
+      },
+      fc: {
+        title: "Tâm trục trước / Front-Center (mm)",
+        what: "Khoảng cách thẳng từ tâm trục giữa (BB) tới tâm trục bánh trước. Thông số này quyết định trực tiếp nguy cơ cạ mũi giày vào lốp trước khi đánh lái gắt ở tốc độ chậm và tổng chiều dài cơ sở.",
+        how: "Xem trên bản vẽ CAD, đo thẳng từ tâm BB tới tâm trục bánh trước khi bánh hướng thẳng tắp, HOẶC để trống — ứng dụng tự tính chuẩn tới ~0.2 mm từ Stack, Reach, HTA, BB Drop và Fork Offset.",
+        shortHow: "Khoảng cách thẳng từ tâm trục giữa (BB) ra tâm trục bánh trước — để bánh thẳng khi đo, hoặc để trống để tự tính.",
+        typical: "Xe đua: 570–635 mm (để trống để tự động tính chính xác).",
+      },
+      ht: {
+        title: "Chiều dài ống cổ lái / Head Tube (mm)",
+        what: "Chiều dài thân ống cổ lái từ mép dưới (trên vai phuộc) tới mép trên (dưới nắp chén cổ). Chủ yếu giúp vẽ đúng tỷ lệ khung xe trong mô phỏng 3D/2D.",
+        how: "Đo dọc theo mặt trước ống cổ lái từ mép dưới đến mép trên của khung, hoặc để trống để ứng dụng tự ước tính từ Stack.",
+        shortHow: "Chiều dài thân ống cổ lái từ mép dưới lên mép trên — đo trực tiếp bằng thước hoặc để trống để tự tính.",
+        typical: "Xe đua: 95–220 mm (để trống để tự động ước tính theo Stack).",
+      },
+      st: {
+        title: "Chiều dài ống yên C–T / Seat Tube (mm)",
+        what: "Chiều dài dọc theo ống yên từ tâm trục giữa (BB) lên tới mép trên cùng của khóa ống yên (nơi cọc yên chui ra). Dùng để kiểm tra giới hạn nâng/hạ cọc yên và độ dốc gióng ngang.",
+        how: "Đo thẳng dọc theo ống yên từ tâm ốc trục giữa lên đến mép trên cổ khóa cọc yên, hoặc để trống để ứng dụng tự ước tính theo Stack.",
+        shortHow: "Chiều dài dọc ống yên từ tâm trục giữa (BB) lên mép trên cổ khóa yên — hoặc để trống để tự tính.",
+        typical: "Xe đua: 420–580 mm (khung gióng dốc hiện đại ngắn hơn khung gióng ngang cổ điển).",
+      },
+      so: {
+        title: "Chiều cao gióng ngang / Standover (mm)",
+        what: "Chiều cao thẳng đứng từ mặt đất lên mặt trên ở điểm giữa gióng ngang (nơi bạn đứng chống chân khi dừng đèn đỏ). Dùng so với chiều dài đáy quần + đế giày để cảnh báo khung Quá Lớn.",
+        how: "Bơm lốp căng bình thường trên nền phẳng, đo thẳng đứng từ sàn lên mặt trên điểm giữa gióng ngang — hoặc để trống để ứng dụng tự ước tính.",
+        shortHow: "Chiều cao thẳng đứng từ mặt sàn phẳng lên giữa mặt trên gióng ngang — hoặc để trống để tự ước tính.",
+        typical: "Xe đua: 700–850 mm (để trống để tự động ước tính theo khung và cỡ lốp).",
+      },
     }
   };
+  GLOSS.en.standover = GLOSS.en.so;
+  GLOSS.vi.standover = GLOSS.vi.so;
+  GLOSS.en.spacers = GLOSS.en.maxsp;
+  GLOSS.vi.spacers = GLOSS.vi.maxsp;
+
+  function renderCustomCadSvg(focus = "overview", idP = "g") {
+    const f = focus === "standover" ? "so" : focus === "spacers" ? "maxsp" : (focus || "overview");
+    const isOv = f === "overview";
+    const mk = (id, col) => `<marker id="${idP}-${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" fill="${col}"/></marker>`;
+    const cleanLbl = (k) => t(k).replace(/\s*\([^)]*\)/g, "");
+    const pill = (cx, cy, minW, txt, bg, stroke, fg) => {
+      const w = Math.min(516, Math.max(minW, Math.round(txt.length * 6.1 + 20)));
+      const x0 = Math.max(8, Math.min(532 - w, cx - w / 2));
+      const tx = x0 + w / 2;
+      return `<rect x="${x0}" y="${cy - 10}" width="${w}" height="20" rx="10" fill="${bg}" stroke="${stroke}" stroke-width="1.3"/>` +
+        `<text x="${tx}" y="${cy + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="${fg}">${escHtml(txt)}</text>`;
+    };
+
+    // Accurate road geometry anchors (BB=(242,178), RA=(138,162), FA=(378,162), ST=(213,80) [73.5°], HT_T=(334,62), HT_B=(344,94) [72.6°])
+    const baseBike = `
+      <line x1="42" y1="224" x2="498" y2="224" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+      <g stroke-linecap="round" stroke-linejoin="round" opacity="${isOv ? "0.48" : "0.42"}">
+        <!-- Rear Wheel -->
+        <circle cx="138" cy="162" r="60" fill="none" stroke="#334155" stroke-width="4.6"/>
+        <circle cx="138" cy="162" r="55" fill="none" stroke="#94A3B8" stroke-width="3.6"/>
+        <g stroke="#CBD5E1" stroke-width="0.8">
+          <line x1="138" y1="110" x2="138" y2="214"/><line x1="86" y1="162" x2="190" y2="162"/>
+          <line x1="101" y1="125" x2="175" y2="199"/><line x1="175" y1="125" x2="101" y2="199"/>
+        </g>
+        <circle cx="138" cy="162" r="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+        <!-- Front Wheel -->
+        <circle cx="378" cy="162" r="60" fill="none" stroke="#334155" stroke-width="4.6"/>
+        <circle cx="378" cy="162" r="55" fill="none" stroke="#94A3B8" stroke-width="3.6"/>
+        <g stroke="#CBD5E1" stroke-width="0.8">
+          <line x1="378" y1="110" x2="378" y2="214"/><line x1="326" y1="162" x2="430" y2="162"/>
+          <line x1="341" y1="125" x2="415" y2="199"/><line x1="415" y1="125" x2="341" y2="199"/>
+        </g>
+        <circle cx="378" cy="162" r="5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.4"/>
+        <!-- Frame Tubes -->
+        <line x1="138" y1="162" x2="242" y2="178" stroke="#64748B" stroke-width="3.6"/>
+        <line x1="138" y1="162" x2="218" y2="96" stroke="#64748B" stroke-width="2.4"/>
+        <line x1="242" y1="178" x2="213" y2="80" stroke="#475569" stroke-width="5"/>
+        <line x1="215" y1="86" x2="336" y2="68" stroke="#475569" stroke-width="4.8"/>
+        <line x1="242" y1="178" x2="342" y2="91" stroke="#475569" stroke-width="6"/>
+        <line x1="334" y1="62" x2="344" y2="94" stroke="#1E293B" stroke-width="7"/>
+        <path d="M 344 93 Q 360 128 378 162" fill="none" stroke="#475569" stroke-width="4.6"/>
+        <!-- Crankset -->
+        <circle cx="242" cy="178" r="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+        <!-- Seatpost & Saddle -->
+        <line x1="213" y1="80" x2="204" y2="50" stroke="#64748B" stroke-width="3.6"/>
+        <path d="M 176 42 Q 194 45 212 43 L 234 44 Q 238 45 234 47 L 208 47 Q 189 48 175 45 Z" fill="#334155"/>
+        <!-- Headset Cover, Spacers, Stem & Bar -->
+        <line x1="334" y1="62" x2="331" y2="52" stroke="#475569" stroke-width="6.5"/>
+        <line x1="331" y1="52" x2="326" y2="37" stroke="#94A3B8" stroke-width="5.2"/>
+        <line x1="326" y1="37" x2="354" y2="33" stroke="#334155" stroke-width="4.4"/>
+        <path d="M 354 33 L 374 33 C 387 33 388 56 372 61 L 356 61" fill="none" stroke="#334155" stroke-width="3.6"/>
+      </g>`;
+
+    let overlay = "";
+    const animLine = (x1, y1, x2, y2, w, col, mId) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" marker-start="url(#${idP}-${mId})" marker-end="url(#${idP}-${mId})"/>` +
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#FFFFFF" stroke-width="${Math.max(1, w * 0.36)}" stroke-dasharray="6 10" opacity="0.55" class="anim-dash"/>`;
+
+    if (isOv) {
+      overlay = `
+        <!-- Wheel Axle Centerline + BB Drop (Amber) -->
+        <line x1="138" y1="162" x2="378" y2="162" stroke="#B45309" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.78"/>
+        <line x1="242" y1="178" x2="276" y2="178" stroke="#B45309" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="268" y1="162" x2="268" y2="178" stroke="#B45309" stroke-width="2.6"/>
+        <line x1="268" y1="180" x2="268" y2="196" stroke="#B45309" stroke-width="1.2"/>
+        ${pill(268, 206, 84, cleanLbl("customBbDrop"), "#FEF3C7", "#B45309", "#92400E")}
+
+        <!-- Stack (Coral vertical BB -> HT Top level, ALWAYS visible!) -->
+        ${animLine(242, 173, 242, 67, 2.8, "#D94826", "r")}
+        ${pill(242, 120, 62, t("geoStack"), "#FFF7ED", "#D94826", "#C2410C")}
+
+        <!-- Reach (Emerald horizontal BB plumb -> HT Top, ALWAYS visible!) -->
+        ${animLine(247, 62, 329, 62, 2.8, "#137A48", "g")}
+        ${pill(288, 22, 66, t("geoReach"), "#ECFDF5", "#137A48", "#065F46")}
+        <line x1="288" y1="32" x2="288" y2="57" stroke="#137A48" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+        <!-- STA (Purple acute angle from rearward horizontal to seat tube) -->
+        <line x1="164" y1="94" x2="217" y2="94" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <path d="M 186 94 A 31 31 0 0 1 208 64" fill="none" stroke="#7C3AED" stroke-width="2.3"/>
+        <line x1="146" y1="74" x2="188" y2="79" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="2 2"/>
+        ${pill(104, 74, 88, cleanLbl("geoSTA") + " (°)", "#F5F3FF", "#7C3AED", "#6D28D9")}
+
+        <!-- HTA (Blue acute angle from forward horizontal to steerer axis) -->
+        <line x1="344" y1="94" x2="412" y2="94" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <line x1="334" y1="62" x2="366" y2="164" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>
+        <path d="M 380 94 A 36 36 0 0 1 355 128" fill="none" stroke="#2563EB" stroke-width="2.3"/>
+        <line x1="376" y1="114" x2="424" y2="114" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="2 2"/>
+        ${pill(464, 114, 88, cleanLbl("geoHTA") + " (°)", "#EFF6FF", "#2563EB", "#1D4ED8")}
+
+        <!-- Key Reference Pins (BB & Top of Head Tube) -->
+        <circle cx="242" cy="178" r="5" fill="#14171A" stroke="#FFFFFF" stroke-width="1.8"/>
+        <circle cx="334" cy="62" r="5.5" fill="#D94826" stroke="#FFFFFF" stroke-width="1.8"/>
+        <circle cx="334" cy="62" r="11" fill="none" stroke="#D94826" stroke-width="1.6" stroke-dasharray="3 2" class="anim-ring"/>
+      `;
+    } else if (f === "stack") {
+      overlay = `
+        <line x1="242" y1="62" x2="334" y2="62" stroke="#D94826" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="242" y1="178" x2="466" y2="178" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="334" y1="62" x2="466" y2="62" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <!-- Main Stack Arrow -->
+        ${animLine(242, 173, 242, 67, 3.2, "#D94826", "r")}
+        <!-- DIY Floor Comparison Guide on Right -->
+        <line x1="454" y1="221" x2="454" y2="65" stroke="#64748B" stroke-width="1.6" marker-start="url(#${idP}-s)" marker-end="url(#${idP}-s)"/>
+        <line x1="434" y1="221" x2="434" y2="181" stroke="#64748B" stroke-width="1.6" marker-start="url(#${idP}-s)" marker-end="url(#${idP}-s)"/>
+        <circle cx="242" cy="178" r="5.5" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="334" cy="62" r="5.5" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="334" cy="62" r="12" fill="none" stroke="#D94826" stroke-width="1.6" class="anim-ring"/>
+        ${pill(242, 120, 92, t("geoStack") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+        ${pill(144, 46, 134, t("cadTopHtLbl"), "#FFF7ED", "#D94826", "#C2410C")}
+        <line x1="211" y1="46" x2="328" y2="60" stroke="#D94826" stroke-width="1.2" stroke-dasharray="3 2"/>
+        ${pill(270, 236, 404, t("cadWallHint"), "#F1F5F9", "#CBD5E1", "#334155")}
+      `;
+    } else if (f === "reach") {
+      overlay = `
+        <!-- Virtual Vertical Wall against Rear Tire + Vertical Plumb from BB & HT -->
+        <rect x="66" y="34" width="12" height="190" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="242" y1="54" x2="242" y2="178" stroke="#137A48" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="334" y1="54" x2="334" y2="108" stroke="#137A48" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <!-- Main Reach Arrow -->
+        ${animLine(247, 62, 329, 62, 3.2, "#137A48", "g")}
+        <circle cx="242" cy="178" r="5.5" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="334" cy="62" r="5.5" fill="#137A48" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="334" cy="62" r="12" fill="none" stroke="#137A48" stroke-width="1.6" class="anim-ring"/>
+        ${pill(288, 22, 98, t("geoReach") + " (mm)", "#137A48", "#137A48", "#FFFFFF")}
+        <line x1="288" y1="32" x2="288" y2="57" stroke="#137A48" stroke-width="1.2" stroke-dasharray="2 2"/>
+        ${pill(278, 236, 434, t("cadReachHint"), "#ECFDF5", "#137A48", "#065F46")}
+      `;
+    } else if (f === "hta") {
+      overlay = `
+        <line x1="326" y1="36" x2="384" y2="224" stroke="#2563EB" stroke-width="2.8" stroke-dasharray="6 3"/>
+        <line x1="344" y1="94" x2="438" y2="94" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <path d="M 392 94 A 48 48 0 0 1 359 140" fill="none" stroke="#2563EB" stroke-width="3.2"/>
+        <path d="M 344 94 L 392 94 A 48 48 0 0 1 359 140 Z" fill="#2563EB" opacity="0.16"/>
+        <line x1="334" y1="62" x2="344" y2="94" stroke="#2563EB" stroke-width="7.5" stroke-linecap="round"/>
+        <circle cx="344" cy="94" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.8"/>
+        ${pill(454, 118, 128, cleanLbl("geoHTA") + " (70°–73.5°)", "#2563EB", "#2563EB", "#FFFFFF")}
+        <line x1="384" y1="118" x2="390" y2="118" stroke="#2563EB" stroke-width="1.4"/>
+        ${pill(144, 52, 124, t("cadSteererLbl"), "#EFF6FF", "#2563EB", "#1D4ED8")}
+        <line x1="206" y1="52" x2="330" y2="72" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3 2"/>
+      `;
+    } else if (f === "sta") {
+      overlay = `
+        <line x1="242" y1="178" x2="196" y2="26" stroke="#7C3AED" stroke-width="2.6" stroke-dasharray="6 3"/>
+        <line x1="242" y1="178" x2="213" y2="80" stroke="#7C3AED" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="142" y1="94" x2="217" y2="94" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <path d="M 173 94 A 44 44 0 0 1 204 52" fill="none" stroke="#7C3AED" stroke-width="3.2"/>
+        <path d="M 217 94 L 173 94 A 44 44 0 0 1 204 52 Z" fill="#7C3AED" opacity="0.16"/>
+        <circle cx="242" cy="178" r="5.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.8"/>
+        ${pill(104, 54, 134, cleanLbl("geoSTA") + " (72.5°–75.5°)", "#7C3AED", "#7C3AED", "#FFFFFF")}
+        <line x1="158" y1="64" x2="184" y2="76" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="2 2"/>
+      `;
+    } else if (f === "bbd") {
+      overlay = `
+        <line x1="94" y1="162" x2="432" y2="162" stroke="#B45309" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="242" y1="178" x2="314" y2="178" stroke="#D94826" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <line x1="292" y1="162" x2="292" y2="178" stroke="#D94826" stroke-width="3.4"/>
+        <circle cx="138" cy="162" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.8"/>
+        <circle cx="378" cy="162" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.8"/>
+        <circle cx="242" cy="178" r="6" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="242" cy="178" r="12" fill="none" stroke="#D94826" stroke-width="1.6" class="anim-ring"/>
+        ${pill(144, 128, 122, t("cadAxleLbl"), "#FEF3C7", "#B45309", "#92400E")}
+        <line x1="166" y1="138" x2="182" y2="160" stroke="#B45309" stroke-width="1.2"/>
+        ${pill(288, 206, 128, cleanLbl("customBbDrop") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+        <line x1="292" y1="180" x2="292" y2="196" stroke="#D94826" stroke-width="1.4"/>
+        ${pill(270, 236, 350, t("cadDropHint"), "#FEF3C7", "#B45309", "#92400E")}
+      `;
+    } else if (f === "fo") {
+      overlay = `
+        <!-- Steerer Axis extended past Front Axle -->
+        <line x1="328" y1="42" x2="375" y2="192" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <path d="M 344 93 Q 360 128 378 162" fill="none" stroke="#D94826" stroke-width="5.2" stroke-linecap="round"/>
+        <!-- Perpendicular Fork Offset gap between steerer axis (365,162) and FA (378,162) -->
+        <line x1="365" y1="162" x2="378" y2="162" stroke="#D94826" stroke-width="3.6"/>
+        <line x1="365" y1="162" x2="365" y2="122" stroke="#2563EB" stroke-width="1.1" stroke-dasharray="2 2"/>
+        <line x1="378" y1="162" x2="378" y2="122" stroke="#D94826" stroke-width="1.1" stroke-dasharray="2 2"/>
+        <line x1="362" y1="128" x2="381" y2="128" stroke="#D94826" stroke-width="2.6"/>
+        <circle cx="378" cy="162" r="5.5" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="378" cy="162" r="13" fill="none" stroke="#D94826" stroke-width="1.6" class="anim-ring"/>
+        ${pill(452, 102, 134, cleanLbl("customForkOffset") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+        <line x1="384" y1="126" x2="416" y2="112" stroke="#D94826" stroke-width="1.3"/>
+        ${pill(242, 48, 120, t("cadSteererLbl"), "#EFF6FF", "#2563EB", "#1D4ED8")}
+        <line x1="302" y1="48" x2="332" y2="58" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="2 2"/>
+      `;
+    } else if (f === "cs") {
+      overlay = `
+        ${animLine(142, 163, 238, 177, 3.6, "#137A48", "g")}
+        <circle cx="138" cy="162" r="6" fill="#137A48" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="242" cy="178" r="6" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
+        ${pill(192, 206, 132, cleanLbl("customChainstay") + " (mm)", "#137A48", "#137A48", "#FFFFFF")}
+        <line x1="192" y1="173" x2="192" y2="196" stroke="#137A48" stroke-width="1.3" stroke-dasharray="2 2"/>
+      `;
+    } else if (f === "fc") {
+      overlay = `
+        ${animLine(246, 177, 374, 163, 3.4, "#2563EB", "b")}
+        <circle cx="242" cy="178" r="6" fill="#14171A" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="378" cy="162" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="378" cy="162" r="13" fill="none" stroke="#2563EB" stroke-width="1.6" class="anim-ring"/>
+        ${pill(310, 206, 142, cleanLbl("customFrontCenter") + " (mm)", "#2563EB", "#2563EB", "#FFFFFF")}
+        <line x1="310" y1="173" x2="310" y2="196" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2 2"/>
+      `;
+    } else if (f === "ht") {
+      overlay = `
+        <line x1="334" y1="62" x2="344" y2="94" stroke="#D94826" stroke-width="8" stroke-linecap="round"/>
+        <line x1="336" y1="60" x2="364" y2="52" stroke="#D94826" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <line x1="346" y1="93" x2="374" y2="85" stroke="#D94826" stroke-width="1.3" stroke-dasharray="3 2"/>
+        ${animLine(358, 56, 368, 86, 2.6, "#D94826", "r")}
+        ${pill(446, 72, 130, cleanLbl("customHeadTube") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+        <line x1="366" y1="72" x2="381" y2="72" stroke="#D94826" stroke-width="1.3"/>
+      `;
+    } else if (f === "st") {
+      overlay = `
+        <line x1="242" y1="178" x2="213" y2="80" stroke="#7C3AED" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="213" y1="80" x2="184" y2="89" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <line x1="242" y1="178" x2="213" y2="187" stroke="#7C3AED" stroke-width="1.3" stroke-dasharray="3 2"/>
+        ${animLine(191, 90, 218, 182, 2.8, "#7C3AED", "p")}
+        <circle cx="242" cy="178" r="5.5" fill="#14171A" stroke="#FFFFFF" stroke-width="1.8"/>
+        <circle cx="213" cy="80" r="5.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.8"/>
+        ${pill(112, 128, 136, cleanLbl("customSeatTube") + " (mm)", "#7C3AED", "#7C3AED", "#FFFFFF")}
+        <line x1="180" y1="128" x2="202" y2="132" stroke="#7C3AED" stroke-width="1.3"/>
+      `;
+    } else if (f === "so") {
+      overlay = `
+        <line x1="215" y1="86" x2="336" y2="68" stroke="#D94826" stroke-width="5.5" stroke-linecap="round"/>
+        ${animLine(275, 80, 275, 220, 3.0, "#D94826", "r")}
+        <circle cx="275" cy="77" r="5.5" fill="#D94826" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="275" cy="77" r="12" fill="none" stroke="#D94826" stroke-width="1.6" class="anim-ring"/>
+        ${pill(275, 42, 132, cleanLbl("customStandover") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+        <line x1="275" y1="52" x2="275" y2="71" stroke="#D94826" stroke-width="1.3" stroke-dasharray="2 2"/>
+      `;
+    } else if (f === "hs") {
+      overlay = `
+        <line x1="334" y1="62" x2="331" y2="52" stroke="#D94826" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="332" cy="57" r="15" fill="none" stroke="#D94826" stroke-width="2" stroke-dasharray="4 2" class="anim-ring"/>
+        <line x1="348" y1="57" x2="386" y2="57" stroke="#D94826" stroke-width="1.5"/>
+        ${pill(452, 57, 134, cleanLbl("customHsCover") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+      `;
+    } else if (f === "maxsp") {
+      overlay = `
+        <line x1="331" y1="52" x2="326" y2="37" stroke="#D94826" stroke-width="8.5" stroke-linecap="round"/>
+        <circle cx="328" cy="44" r="15" fill="none" stroke="#D94826" stroke-width="2" stroke-dasharray="4 2" class="anim-ring"/>
+        <line x1="344" y1="44" x2="384" y2="44" stroke="#D94826" stroke-width="1.5"/>
+        ${pill(450, 44, 136, cleanLbl("customMaxSpacers") + " (mm)", "#D94826", "#D94826", "#FFFFFF")}
+      `;
+    }
+
+    return `<svg class="guide-anim-svg" viewBox="0 0 540 248" style="width:100%; max-width:540px; height:auto;" role="img" aria-label="Interactive bicycle frame geometry measurement diagram">
+      <defs>
+        ${mk("r", "#D94826")}${mk("g", "#137A48")}${mk("b", "#2563EB")}${mk("p", "#7C3AED")}${mk("s", "#64748B")}
+      </defs>
+      ${baseBike}
+      ${overlay}
+    </svg>`;
+  }
+
+  function openGlossaryModal(term) {
+    const dict = GLOSS[st.lang] || GLOSS.en;
+    const item = dict[term] || GLOSS.en[term];
+    if (!item) return;
+    document.getElementById("g-title").textContent = item.title;
+    document.getElementById("g-body").innerHTML = `
+      <div class="bg-[#F8FAFC] text-[#14171A] border border-[var(--border)] rounded-xl p-2 flex justify-center">
+        ${renderCustomCadSvg(term, "m")}
+      </div>
+      <div class="space-y-2 leading-relaxed">
+        <div><b class="text-[var(--foreground)]">${t("glossWhat")}:</b> <span class="text-[var(--foreground)]">${item.what}</span></div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <b class="text-[var(--primary)]">${t("glossHow")}:</b> <span class="text-[var(--foreground)]">${item.how}</span>
+        </div>
+        <div class="font-mono text-[11px] text-[var(--muted-foreground)]"><b>${t("glossTyp")}:</b> ${item.typical}</div>
+      </div>`;
+    document.getElementById("glossary-modal").classList.remove("hidden");
+  }
+
+  const CAD_GUIDE_CHIPS = [
+    ["overview", "cadChipAll"],
+    ["stack", "geoStack"],
+    ["reach", "geoReach"],
+    ["hta", "geoHTA"],
+    ["sta", "geoSTA"],
+    ["bbd", "customBbDrop"],
+    ["fo", "customForkOffset"],
+    ["cs", "customChainstay"],
+    ["fc", "customFrontCenter"],
+    ["ht", "customHeadTube"],
+    ["st", "customSeatTube"],
+    ["so", "customStandover"],
+    ["hs", "customHsCover"],
+  ];
+
+  function renderStep2CadVisual() {
+    const svgBox = document.getElementById("guide-svg-box");
+    if (!svgBox) return;
+    const active = st.cadFocus || "overview";
+    const dict = GLOSS[st.lang] || GLOSS.en;
+    const item = active !== "overview" ? (dict[active] || GLOSS.en[active]) : null;
+    const shortLbl = (key) => t(key).replace(/\s*\([^)]*\)/g, "");
+    const chipHtml = CAD_GUIDE_CHIPS.map(([id, k]) => {
+      const on = id === active;
+      const cls = on
+        ? "px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#D94826] text-white border border-[#D94826] cursor-pointer whitespace-nowrap"
+        : "px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-[#334155] border border-[#CBD5E1] hover:border-[#D94826] cursor-pointer whitespace-nowrap";
+      return `<button type="button" data-cad-chip="${id}" class="${cls}">${escHtml(shortLbl(k))}</button>`;
+    }).join("");
+    const hintHtml = item
+      ? `<div class="w-full text-[11px] leading-snug text-[#1E293B] bg-white border border-[#E2E8F0] rounded-lg px-2.5 py-1.5 flex items-start justify-between gap-2">
+           <span><b class="text-[#D94826]">${t("cadTipPrefix")}</b> ${escHtml(item.shortHow)}</span>
+           <button type="button" data-cad-more="${active}" class="shrink-0 w-4 h-4 rounded-full border border-[#CBD5E1] bg-[#F8FAFC] text-[10px] font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer leading-none flex items-center justify-center" aria-label="${escHtml(t("helpAria", { field: item.title }))}">?</button>
+         </div>`
+      : `<div class="w-full text-[11px] leading-snug text-[#475569] text-center px-1">${t("cadOverviewHint")}</div>`;
+
+    svgBox.innerHTML = `<div class="w-full flex flex-col items-center gap-2">
+      ${renderCustomCadSvg(active, "g")}
+      <div class="w-full flex flex-wrap justify-center gap-1">${chipHtml}</div>
+      ${hintHtml}
+    </div>`;
+    svgBox.querySelectorAll("[data-cad-chip]").forEach(btn => btn.addEventListener("click", () => {
+      st.cadFocus = btn.dataset.cadChip;
+      renderStep2CadVisual();
+    }));
+    svgBox.querySelector("[data-cad-more]")?.addEventListener("click", (e) => {
+      openGlossaryModal(e.currentTarget.dataset.cadMore);
+    });
+  }
 
   const st = {
     lang: "en", unit: "in", view: "fit", fmode: "guide", step: 0,
-    curMode: "catalog", targetMode: "catalog",
+    curMode: "catalog", targetMode: "catalog", cadFocus: "overview",
     label: "Hai's XDS X-Lab RS7 (XS)", curId: "xds-xlab-rs7", curSz: "XS",
     targetId: "cervelo-s5", targetSz: null,
     g: { height_mm:1600, inseam_mm:686, arm_span_mm:1600, shoe_size_us:7.5, saddle_height_mm:610, saddle_setback_mm:25, stem_length_mm:90, stem_angle_deg:-6, spacers_mm:30, crank_length_mm:165, tire_width_mm:28 },
@@ -2568,6 +3100,10 @@
     const keepOpen = prevDetails ? prevDetails.open : false;
     const built = buildCustomModel(cfg, opts.role);
     const valOrBlank = (v) => (v === null || v === undefined || v === "") ? "" : v;
+    const qBtn = (term, lblKey) =>
+      `<button type="button" data-gloss="${term}" aria-label="${escHtml(t("helpAria", { field: t(lblKey) }))}" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[var(--border)] bg-[var(--background)] text-[10px] font-bold text-[var(--link)] hover:bg-[var(--link)] hover:text-white hover:border-[var(--link)] cursor-pointer transition-colors shrink-0 leading-none">?</button>`;
+    const fLbl = (lblKey, unitHtml, term) =>
+      `<span class="font-semibold flex items-center justify-between gap-1 leading-tight"><span>${t(lblKey)} ${unitHtml}</span>${qBtn(term, lblKey)}</span>`;
 
     container.innerHTML = `
       <div class="space-y-3 text-xs">
@@ -2584,10 +3120,10 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end">
-          <label class="space-y-1"><span class="font-semibold block">${t("geoStack")} ${mmTag}</span><input id="${prefix}-stack" type="number" step="1" min="420" max="720" value="${cfg.stack_mm}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-          <label class="space-y-1"><span class="font-semibold block">${t("geoReach")} ${mmTag}</span><input id="${prefix}-reach" type="number" step="1" min="300" max="480" value="${cfg.reach_mm}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-          <label class="space-y-1"><span class="font-semibold block">${t("geoHTA")} (°)</span><input id="${prefix}-hta" type="number" step="0.1" min="68" max="76" value="${cfg.hta_deg}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
-          <label class="space-y-1"><span class="font-semibold block">${t("geoSTA")} (°)</span><input id="${prefix}-sta" type="number" step="0.1" min="69" max="78" value="${cfg.sta_deg}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1">${fLbl("geoStack", mmTag, "stack")}<input id="${prefix}-stack" data-cad-field="stack" type="number" step="1" min="420" max="720" value="${cfg.stack_mm}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1">${fLbl("geoReach", mmTag, "reach")}<input id="${prefix}-reach" data-cad-field="reach" type="number" step="1" min="300" max="480" value="${cfg.reach_mm}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1">${fLbl("geoHTA", "(°)", "hta")}<input id="${prefix}-hta" data-cad-field="hta" type="number" step="0.1" min="68" max="76" value="${cfg.hta_deg}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
+          <label class="space-y-1">${fLbl("geoSTA", "(°)", "sta")}<input id="${prefix}-sta" data-cad-field="sta" type="number" step="0.1" min="69" max="78" value="${cfg.sta_deg}" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono"/></label>
         </div>
 
         <div data-r="auto-cad" class="font-mono text-[11px] text-[var(--muted-foreground)] px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]"></div>
@@ -2595,15 +3131,15 @@
         <details ${keepOpen ? "open" : ""} class="rounded-lg border border-[var(--border)] bg-[var(--background)]/60">
           <summary class="px-3 py-2 cursor-pointer font-semibold select-none text-[var(--foreground)]">${t("customMoreSpecs")}</summary>
           <div class="p-3 pt-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5 items-end border-t border-[var(--border)]">
-            <label class="space-y-1"><span class="font-semibold block">${t("customHsCover")} ${mmTag}</span><input id="${prefix}-hs" type="number" step="1" min="0" max="45" value="${valOrBlank(cfg.headset_cover_mm)}" placeholder="10" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            ${opts.role === "tgt" ? `<label class="space-y-1"><span class="font-semibold block">${t("customMaxSpacers")} ${mmTag}</span><input id="${prefix}-maxsp" type="number" step="5" min="0" max="60" value="${valOrBlank(cfg.max_spacers_mm)}" placeholder="40" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>` : ""}
-            <label class="space-y-1"><span class="font-semibold block">${t("customBbDrop")} ${mmTag}</span><input id="${prefix}-bbd" type="number" step="0.5" min="45" max="95" value="${valOrBlank(cfg.bb_drop_mm)}" placeholder="70" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            <label class="space-y-1"><span class="font-semibold block">${t("customForkOffset")} ${mmTag}</span><input id="${prefix}-fo" type="number" step="0.5" min="30" max="70" value="${valOrBlank(cfg.fork_offset_mm)}" placeholder="45" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            <label class="space-y-1"><span class="font-semibold block">${t("customChainstay")} ${mmTag}</span><input id="${prefix}-cs" type="number" step="1" min="380" max="460" value="${valOrBlank(cfg.chainstay_mm)}" placeholder="412" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            <label class="space-y-1"><span class="font-semibold block">${t("customFrontCenter")} ${mmTag}</span><input id="${prefix}-fc" type="number" step="1" min="520" max="690" value="${valOrBlank(cfg.front_center_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.fc }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            <label class="space-y-1"><span class="font-semibold block">${t("customHeadTube")} ${mmTag}</span><input id="${prefix}-ht" type="number" step="1" min="70" max="260" value="${valOrBlank(cfg.ht_length_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.ht }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            <label class="space-y-1"><span class="font-semibold block">${t("customSeatTube")} ${mmTag}</span><input id="${prefix}-st" type="number" step="1" min="380" max="660" value="${valOrBlank(cfg.seat_tube_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.st }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
-            <label class="space-y-1"><span class="font-semibold block">${t("customStandover")} ${mmTag}</span><input id="${prefix}-so" type="number" step="1" min="640" max="920" value="${valOrBlank(cfg.standover_mm)}" placeholder="${escHtml(t("customAutoPh", { v: Math.round(estimateStandover({ ...built.sz, standover_mm: null }, st.fp.tire_width_mm)) }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customHsCover", mmTag, "hs")}<input id="${prefix}-hs" data-cad-field="hs" type="number" step="1" min="0" max="45" value="${valOrBlank(cfg.headset_cover_mm)}" placeholder="10" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            ${opts.role === "tgt" ? `<label class="space-y-1">${fLbl("customMaxSpacers", mmTag, "maxsp")}<input id="${prefix}-maxsp" data-cad-field="maxsp" type="number" step="5" min="0" max="60" value="${valOrBlank(cfg.max_spacers_mm)}" placeholder="40" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>` : ""}
+            <label class="space-y-1">${fLbl("customBbDrop", mmTag, "bbd")}<input id="${prefix}-bbd" data-cad-field="bbd" type="number" step="0.5" min="45" max="95" value="${valOrBlank(cfg.bb_drop_mm)}" placeholder="70" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customForkOffset", mmTag, "fo")}<input id="${prefix}-fo" data-cad-field="fo" type="number" step="0.5" min="30" max="70" value="${valOrBlank(cfg.fork_offset_mm)}" placeholder="45" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customChainstay", mmTag, "cs")}<input id="${prefix}-cs" data-cad-field="cs" type="number" step="1" min="380" max="460" value="${valOrBlank(cfg.chainstay_mm)}" placeholder="412" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customFrontCenter", mmTag, "fc")}<input id="${prefix}-fc" data-cad-field="fc" type="number" step="1" min="520" max="690" value="${valOrBlank(cfg.front_center_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.fc }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customHeadTube", mmTag, "ht")}<input id="${prefix}-ht" data-cad-field="ht" type="number" step="1" min="70" max="260" value="${valOrBlank(cfg.ht_length_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.ht }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customSeatTube", mmTag, "st")}<input id="${prefix}-st" data-cad-field="st" type="number" step="1" min="380" max="660" value="${valOrBlank(cfg.seat_tube_mm)}" placeholder="${escHtml(t("customAutoPh", { v: built.auto.st }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
+            <label class="space-y-1">${fLbl("customStandover", mmTag, "so")}<input id="${prefix}-so" data-cad-field="so" type="number" step="1" min="640" max="920" value="${valOrBlank(cfg.standover_mm)}" placeholder="${escHtml(t("customAutoPh", { v: Math.round(estimateStandover({ ...built.sz, standover_mm: null }, st.fp.tire_width_mm)) }))}" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/></label>
           </div>
         </details>
       </div>`;
@@ -2665,6 +3201,18 @@
     container.querySelectorAll("input").forEach(inp => {
       inp.addEventListener("input", commit);
       inp.addEventListener("change", commit);
+      if (inp.dataset.cadField && opts.onFieldFocus) {
+        inp.addEventListener("focus", () => opts.onFieldFocus(inp.dataset.cadField));
+      }
+    });
+    container.querySelectorAll("[data-gloss]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const term = btn.dataset.gloss;
+        if (opts.onFieldFocus) opts.onFieldFocus(term);
+        openGlossaryModal(term);
+      });
     });
     container.querySelectorAll("[data-copy]").forEach(btn => {
       btn.addEventListener("click", () => opts.onCopy(btn.dataset.copy));
@@ -2865,6 +3413,7 @@
         if (nextMode === st.curMode) return;
         st.curMode = nextMode;
         if (st.curMode === "custom") {
+          st.cadFocus = "overview";
           st.label = buildCustomModel(st.customCur, "cur").m.model;
         } else {
           const cm = curCatalogModelSz();
@@ -2877,6 +3426,7 @@
         document.getElementById("gi-br").addEventListener("change", e => {
           if (e.target.value === "__custom__") {
             st.curMode = "custom";
+            st.cadFocus = "overview";
             st.label = buildCustomModel(st.customCur, "cur").m.model;
             renderStep();
             deriveFromGuide();
@@ -2888,11 +3438,18 @@
         document.getElementById("gi-m").addEventListener("change", e => { st.curId = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.curSz = nm.sizes[0].size; st.label = `${nm.brand} ${nm.model} (${st.curSz})`; renderStep(); deriveFromGuide(); });
         document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; deriveFromGuide(); });
       } else {
+        renderStep2CadVisual();
         mountCustomForm(document.getElementById("guide-custom-host"), "cc", st.customCur, {
           role: "cur",
           namePh: t("customNamePhCur"),
           copyBtns: [{ id: "sel", label: t("customCopySel") }],
           chkEl: () => document.getElementById("guide-check"),
+          onFieldFocus: (field) => {
+            if (st.cadFocus !== field) {
+              st.cadFocus = field;
+              renderStep2CadVisual();
+            }
+          },
           onChange: () => {
             st.label = buildCustomModel(st.customCur, "cur").m.model;
             deriveFromGuide();
@@ -3460,12 +4017,8 @@
 
   document.getElementById("btn-close-gloss").addEventListener("click", () => document.getElementById("glossary-modal").classList.add("hidden"));
   document.getElementById("glossary-modal").addEventListener("click", e => { if (e.target.id === "glossary-modal") document.getElementById("glossary-modal").classList.add("hidden"); });
-  document.querySelectorAll(".term-btn").forEach(b => b.addEventListener("click", () => {
-    const dict = GLOSS[st.lang] || GLOSS.en;
-    const [title, desc] = dict[b.dataset.term] || GLOSS.en[b.dataset.term];
-    document.getElementById("g-title").textContent = title; document.getElementById("g-body").textContent = desc;
-    document.getElementById("glossary-modal").classList.remove("hidden");
-  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("glossary-modal").classList.add("hidden"); });
+  document.querySelectorAll(".term-btn").forEach(b => b.addEventListener("click", () => openGlossaryModal(b.dataset.term)));
 
   syncCoordInputs();
   syncAEInputs();
