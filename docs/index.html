@@ -796,6 +796,8 @@
       valRangeSB: "⚠ Check saddle setback: typical road bikes range from {lo} to {hi}.",
       valRangeStem: "⚠ Check stem length: typical road stems are 60–140 mm.",
       valRangeSp: "⚠ Check spacers: typical steerer stacks are {lo}–{hi}.",
+      valBikeTooTallSO: "⚠ {frame} looks too tall for your inseam (standover ~{so} vs your inseam + shoes ~{ins}) — double-check your frame size or inseam.",
+      valBikeSeatTubeTall: "⚠ Seat tube is too tall for your leg length — minimum physical saddle height on this size is {minSH} (legs cannot reach the pedals).",
       valCoordsRequired: "⚠ Please enter valid numbers for all coordinate and body fields.",
       valCoordsSadX: "⚠ Check Saddle Rail X: expected roughly {lo} to {hi} (behind BB is negative).",
       valCoordsSadY: "⚠ Check Saddle Rail Y: must sit above BB (roughly {lo}–{hi}).",
@@ -1034,6 +1036,8 @@
       valRangeSB: "⚠ Kiểm tra độ lùi mũi yên: xe đua thường trong khoảng {lo} đến {hi}.",
       valRangeStem: "⚠ Kiểm tra chiều dài pô-tăng: xe đua thường từ 60–140 mm.",
       valRangeSp: "⚠ Kiểm tra vòng đệm: chiều cao đệm cổ lái thường từ {lo}–{hi}.",
+      valBikeTooTallSO: "⚠ {frame} quá cao so với đáy quần của bạn (chiều cao gióng ~{so} so với đáy quần + giày ~{ins}) — hãy kiểm tra lại cỡ khung hoặc số đo đáy quần.",
+      valBikeSeatTubeTall: "⚠ Ống yên cỡ khung này quá cao so với chân bạn — độ cao yên tối thiểu vật lý là {minSH} (chân sẽ không đạp tới bàn đạp).",
       valCoordsRequired: "⚠ Vui lòng nhập số hợp lệ cho tất cả các ô tọa độ và cơ thể.",
       valCoordsSadX: "⚠ Kiểm tra tọa độ X ray yên: hợp lý khoảng {lo} đến {hi} (sau trục giữa là số âm).",
       valCoordsSadY: "⚠ Kiểm tra tọa độ Y ray yên: phải nằm trên trục giữa (khoảng {lo}–{hi}).",
@@ -1284,7 +1288,8 @@
     const inseamShoes = (fp.inseam_mm || 700) + 28;
     const standoverClr = Math.round((inseamShoes - standover) * 10) / 10;
     const curStandover = curSz ? estimateStandover(curSz, tireW) : null;
-    const standoverOkVsCur = curStandover !== null && standover <= curStandover + 2.0;
+    const curStandoverRideable = curStandover !== null && (inseamShoes - curStandover) >= -40;
+    const standoverOkVsCur = curStandoverRideable && standover <= curStandover + 2.0;
     const effStandoverClr = standoverOkVsCur ? Math.max(standoverClr, 0) : standoverClr;
 
     const stXAtY = -fp.saddle_y / Math.tan(staR);
@@ -1876,8 +1881,19 @@
           this.pill.textContent = this.baseLabel;
           this.pill.style.color = "";
         }
+      } else if (this.single) {
+        if (pose.maxPedalGapMm > 3) {
+          this.pill.textContent = t("stageAlertLeg", { gap: fmtL(pose.maxPedalGapMm) });
+          this.pill.style.color = alertCol;
+        } else if (pose.handGapMm > 3) {
+          this.pill.textContent = t("stageAlertHand", { gap: fmtL(pose.handGapMm) });
+          this.pill.style.color = alertCol;
+        } else {
+          this.pill.textContent = this.baseLabel;
+          this.pill.style.color = "";
+        }
       } else {
-        this.pill.textContent = this.single ? this.baseLabel : t("stageCurBike");
+        this.pill.textContent = t("stageCurBike");
         this.pill.style.color = "";
       }
 
@@ -2293,6 +2309,14 @@
 
       // 5. Near-side leg (translucent BikeApp hybrid with crisp internal skeleton)
       drawLeg(pose.rLeg, 64, 82, true);
+      if (pose.rLeg.gap > 2) {
+        seg(pose.rLeg.tip, pose.rLeg.p, 11, alertCol, 86, 86, [5, 4]);
+        const pMiss = proj(pose.rLeg.p.x, pose.rLeg.p.y, 88);
+        ctx.fillStyle = alertCol; ctx.beginPath(); ctx.arc(pMiss.x, pMiss.y, 4.2, 0, Math.PI * 2); ctx.fill();
+      }
+      if (pose.handGapMm > 3) {
+        seg(pose.hand, pose.hoodTgt, 10, alertCol, 188, 188, [5, 4]);
+      }
 
       // 6. Optional KOPS vertical plumb line (Knee Over Pedal Spindle!)
       if (this.showKops) {
@@ -2313,11 +2337,13 @@
 
       // 7. On-Canvas Biomechanics Joint-Angle Arcs (BikeViewer style!)
       if (this.showAngles) {
-        // Knee: green/amber window around BDC (160°–220°), calm blue elsewhere in stroke
+        // Knee: crimson if leg misses pedal, green/amber window around BDC (160°–220°), calm blue elsewhere
         const nearBdc = clockDeg >= 160 && clockDeg <= 220;
-        const kneeCol = nearBdc
-          ? (pose.kneeDeg >= 136 && pose.kneeDeg <= 152 ? "#16A34A" : "#D97706")
-          : "#2563EB";
+        const kneeCol = pose.rLeg.gap > 2
+          ? alertCol
+          : nearBdc
+            ? (pose.kneeDeg >= 136 && pose.kneeDeg <= 152 ? "#16A34A" : "#D97706")
+            : "#2563EB";
         drawJointArc(pose.rLeg.k, pose.hip, pose.rLeg.a, 96, pose.kneeDeg, kneeCol, 90, 1.48);
 
         // Back / Torso angle relative to horizontal reference ray from hip
@@ -2327,7 +2353,7 @@
         drawJointArc(pose.hip, hRef, pose.sh, 118, pose.backDeg, backCol, 26, 1.38);
 
         // Elbow bend angle
-        const elbCol = (pose.elbDeg >= 128 && pose.elbDeg <= 172) ? "#16A34A" : "#D97706";
+        const elbCol = pose.handGapMm > 3 ? alertCol : ((pose.elbDeg >= 128 && pose.elbDeg <= 172) ? "#16A34A" : "#D97706");
         drawJointArc(pose.elb, pose.sh, pose.hand, 68, pose.elbDeg, elbCol, 160, 1.65);
       }
 
@@ -3267,11 +3293,40 @@
   function curBikeCoords() {
     const { m, sz } = curModelSz();
     const bp = computeBarPos(sz.stack_mm, sz.reach_mm, sz.hta_deg, m.cockpit.headset_cover_mm, st.g.spacers_mm, m.cockpit.stem_clamp_height_mm, st.g.stem_length_mm, st.g.stem_angle_deg);
+    let sadX = st.fp.saddle_x;
+    let sadY = st.fp.saddle_y;
+    if (st.fmode === "guide") {
+      const staR = sz.sta_deg * Math.PI / 180;
+      const minSH = Math.max(m.seatpost.min_saddle_height_mm, (sz.seat_tube_mm || 455) + 125);
+      const minSadY = Math.round((minSH * Math.sin(staR) - 45) * 10) / 10;
+      if (sadY < minSadY) {
+        sadY = minSadY;
+        const stXAtY = -sadY / Math.tan(staR);
+        sadX = Math.max(stXAtY - 45, Math.min(stXAtY + 25, sadX));
+      }
+    }
     return {
-      saddle_x: st.fp.saddle_x, saddle_y: st.fp.saddle_y,
+      saddle_x: sadX, saddle_y: sadY,
       bar_x: st.fp.bar_x, bar_y: st.fp.bar_y,
       steerer_clamp_x: bp.steerer_clamp_x, steerer_clamp_y: bp.steerer_clamp_y,
     };
+  }
+
+  function curFrameBodyWarnings() {
+    const { m, sz } = curModelSz();
+    const out = [];
+    const standover = estimateStandover(sz, st.g.tire_width_mm || 28);
+    const inseamShoes = (st.g.inseam_mm || 700) + 28;
+    const fname = m.brand ? `${m.brand} ${m.model} (${sz.size})` : m.model;
+    if (standover - inseamShoes > 40) {
+      out.push(t("valBikeTooTallSO", { frame: fname, so: fmtL(standover), ins: fmtL(inseamShoes) }));
+    }
+    const minSH = Math.max(m.seatpost.min_saddle_height_mm, (sz.seat_tube_mm || 455) + 125);
+    const maxRiderSH = Math.max(st.g.saddle_height_mm || 610, (st.g.inseam_mm || 700) * 0.883);
+    if (minSH > maxRiderSH + 15) {
+      out.push(t("valBikeSeatTubeTall", { minSH: fmtL(minSH) }));
+    }
+    return out;
   }
 
   let curStage = null, targetStage = null;
@@ -3315,9 +3370,16 @@
     if (!chk) return;
     if (stepId === "bike" && st.curMode === "custom") {
       validateCustomInputs("cc", chk);
+      const bodyWarns = curFrameBodyWarnings();
+      if (bodyWarns.length) {
+        const prev = chk.classList.contains("hidden") ? [] : [chk.innerHTML];
+        chk.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--error)]/15 text-[var(--error)]";
+        chk.innerHTML = [...prev, ...bodyWarns].join("<br/>");
+      }
       return;
     }
     const warns = [];
+    let isSevere = false;
     if (stepId === "body") {
       const hEl = document.getElementById("gi-h"), iEl = document.getElementById("gi-i"), aEl = document.getElementById("gi-a"), sEl = document.getElementById("gi-s");
       const h = hEl ? parseDisp(hEl.value) : st.g.height_mm;
@@ -3330,6 +3392,9 @@
       else if (Number.isFinite(h) && h >= 1300 && ins >= h * 0.6) warns.push(t("valInsRatio"));
       if (Number.isFinite(h) && h >= 1300 && (!Number.isFinite(arm) || arm <= 0 || arm < h * 0.8 || arm > h * 1.2)) warns.push(t("valArmRatio"));
       if (!Number.isFinite(shoe) || shoe < 3 || shoe > 16) warns.push(t("valCoordsShoe"));
+    } else if (stepId === "bike") {
+      const bw = curFrameBodyWarnings();
+      if (bw.length) { warns.push(...bw); isSevere = true; }
     } else if (stepId === "sh") {
       const el = document.getElementById("gi-sh");
       const sh = el ? parseDisp(el.value) : st.g.saddle_height_mm;
@@ -3337,6 +3402,12 @@
       if (st.unit === "mm" && Number.isFinite(sh) && sh > 0 && sh < 120) warns.push(t("valCmHintSH"));
       else if (!Number.isFinite(sh) || sh < 450 || sh > 920) warns.push(t("valRangeSH", { lo: fmtL(450), hi: fmtL(920) }));
       else if (typ >= 450 && Math.abs(sh - typ) > 55) warns.push(t("valFarSH", { typ: fmtL(typ) }));
+      const { m, sz } = curModelSz();
+      const minSH = Math.max(m.seatpost.min_saddle_height_mm, (sz.seat_tube_mm || 455) + 125);
+      if (Number.isFinite(sh) && sh >= 450 && sh < minSH - 5) {
+        warns.push(t("valBikeSeatTubeTall", { minSH: fmtL(minSH) }));
+        isSevere = true;
+      }
     } else if (stepId === "sb") {
       const el = document.getElementById("gi-sb");
       const sb = el ? parseDisp(el.value) : st.g.saddle_setback_mm;
@@ -3349,7 +3420,9 @@
       if (!Number.isFinite(sp) || sp < 0 || sp > 70) warns.push(t("valRangeSp", { lo: fmtL(0), hi: fmtL(50) }));
     }
     if (warns.length) {
-      chk.className = "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)]";
+      chk.className = isSevere
+        ? "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--error)]/15 text-[var(--error)]"
+        : "text-xs font-semibold px-3 py-2 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)]";
       chk.innerHTML = warns.join("<br/>");
     } else {
       chk.className = "hidden text-xs font-semibold px-3 py-2 rounded-lg";
@@ -3440,7 +3513,7 @@
           if (first) { st.curId = first.model_id; st.curSz = first.sizes[0].size; st.label = `${first.brand} ${first.model} (${st.curSz})`; renderStep(); deriveFromGuide(); }
         });
         document.getElementById("gi-m").addEventListener("change", e => { st.curId = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.curSz = nm.sizes[0].size; st.label = `${nm.brand} ${nm.model} (${st.curSz})`; renderStep(); deriveFromGuide(); });
-        document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; deriveFromGuide(); });
+        document.getElementById("gi-sz").addEventListener("change", e => { st.curSz = e.target.value; const nm = MODELS.find(x=>x.model_id===st.curId); st.label = `${nm.brand} ${nm.model} (${st.curSz})`; validateGuideStep("bike"); deriveFromGuide(); });
       } else {
         renderStep2CadVisual();
         mountCustomForm(document.getElementById("guide-custom-host"), "cc", st.customCur, {
@@ -3456,6 +3529,7 @@
           },
           onChange: () => {
             st.label = buildCustomModel(st.customCur, "cur").m.model;
+            validateGuideStep("bike");
             deriveFromGuide();
           },
           onCopy: () => {

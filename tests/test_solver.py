@@ -410,3 +410,20 @@ def test_catalog_integrity_and_cervelo_generations():
             if m["category"] in ("climbing", "aero"):
                 assert not (s["bb_drop_mm"] >= 78 and s["chainstay_mm"] >= 420), f"Gravel geometry on {m['category']}: {mid}"
 
+
+def test_oversized_current_bike_cannot_bypass_standover():
+    """Picking an unrideably tall current bike (Canyon Ultimate AL SLX 2XL for a 160 cm / 686 mm inseam rider)
+    must NOT grant standover grace to oversized target frames like Cervélo S5 Size 54."""
+    fp = dict(flask_app.HAI_PRESET["fit_profile"])
+    _, canyon_2xl = find_frame("canyon-ultimate-al-slx", "2XL")
+    s5_m, s5_54 = find_frame("cervelo-s5", "54")
+    res = solve_frame_fit(s5_m, s5_54, fp, current_size=canyon_2xl)
+    assert res["grade"] == "too_big", f"Expected Too Big for S5 54 even with Canyon 2XL current, got {res['grade']}"
+    assert res["posture"]["standover_clearance_mm"] < -30
+
+    # Meanwhile, Canyon Ultimate AL SLX 2XL as a target for Hai on RS7 XS must also be Too Big
+    canyon_m, _ = find_frame("canyon-ultimate-al-slx", "2XL")
+    _, rs7_xs = find_frame("xds-xlab-rs7", "XS")
+    res2 = solve_frame_fit(canyon_m, canyon_2xl, fp, current_size=rs7_xs)
+    assert res2["grade"] == "too_big"
+

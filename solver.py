@@ -422,9 +422,11 @@ def solve_frame_fit(
     inseam_with_shoes_mm = inseam_mm + 28.0
     standover_clearance_mm = round(inseam_with_shoes_mm - standover_mm, 1)
     cur_standover_mm = estimate_standover_mm(current_size, tire_mm) if current_size else None
-    # If the rider already rides a bike with the same or taller standover (within 2 mm),
-    # don't downgrade a frame that matches or beats their current bike's standover.
-    standover_ok_vs_current = cur_standover_mm is not None and standover_mm <= cur_standover_mm + 2.0
+    # If the rider already rides a realistically rideable bike with the same or taller standover
+    # (within 2 mm, and current standover no more than 40 mm above inseam+shoes), don't downgrade
+    # a target frame that matches or beats their current bike's standover.
+    cur_standover_rideable = cur_standover_mm is not None and (inseam_with_shoes_mm - cur_standover_mm) >= -40.0
+    standover_ok_vs_current = cur_standover_rideable and standover_mm <= cur_standover_mm + 2.0
     eff_standover_clr = max(standover_clearance_mm, 0.0) if standover_ok_vs_current else standover_clearance_mm
 
     # 2. Saddle reachability
